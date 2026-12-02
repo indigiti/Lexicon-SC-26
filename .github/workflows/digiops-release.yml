@@ -20,7 +20,7 @@ jobs:
   release:
     name: Validate and package PHP split-webroot release
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -88,6 +88,13 @@ jobs:
             webhdp/browser-audit/
             webhdp/content/media-recovery-report.json
           if-no-files-found: warn
+      - name: Build Wagholi and Kalyani Nagar from verified source packs
+        run: |
+          python3 tools/build-campus-sites.py
+          python3 tools/check-campus-sites.py
+          find webwag/out/api webkln/out/api -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check campus-engine/campus.js
+          node webhdp/scripts/check-multi-campus-browser.mjs
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php
@@ -140,7 +147,23 @@ jobs:
           curl -fsS "$campus/api/integration-config.php" | grep -q '"campus":"hadapsar"'
           test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/api/integration-admin.php")" = 503
           test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/nonexistent/")" = 404
-          echo "PHP group and Hadapsar staging smoke tests passed"
+          for dir in webwag webkln; do
+            slug=wagholi
+            if [ "$dir" = webkln ]; then slug=kalyani-nagar; fi
+            campus="http://127.0.0.1:8765/lexiconschoolgroup/$dir"
+            for route in / contact/ programmes/ leadership/ buzz/ gallery/ mandatory-disclosure/general-information-2/ search/; do
+              if [ "$route" = / ]; then route=""; fi
+              curl -fsS "$campus/$route" > "$tmp/campus-page.html"
+              grep -q "data-campus=\"$slug\"" "$tmp/campus-page.html"
+            done
+            curl -fsS "$campus/assets/campus.css" > /dev/null
+            curl -fsS "$campus/api/health.php" | grep -q "\"campus\":\"$slug\""
+            curl -fsS "$campus/api/integration-config.php" | grep -q "\"campus\":\"$slug\""
+            test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/api/integration-admin.php")" = 503
+            test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/api/integration-defaults.json")" = 404
+            test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/nonexistent/")" = 404
+          done
+          echo "PHP group and all campus staging smoke tests passed"
       - name: Upload DigiOps deployable artifact
         uses: actions/upload-artifact@v4
         with:

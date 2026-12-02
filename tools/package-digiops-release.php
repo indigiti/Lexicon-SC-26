@@ -54,6 +54,10 @@ try {
     copyPackageDirectory($root . '/webhdp/out', $out . '/public/webhdp');
     $campusRules = "Options -Indexes -MultiViews\nDirectoryIndex index.html\nErrorDocument 404 /lexiconschoolgroup/webhdp/404.html\n";
     if (file_put_contents($out . '/public/webhdp/.htaccess', $campusRules) === false) throw new RuntimeException('Campus rules cannot be written');
+    foreach (['webwag', 'webkln'] as $campus) {
+        if (!is_file($root . '/' . $campus . '/out/index.html')) throw new RuntimeException('Build ' . $campus . ' before packaging');
+        copyPackageDirectory($root . '/' . $campus . '/out', $out . '/public/' . $campus);
+    }
     copyPackageDirectory($root . '/app', $out . '/private/app');
     copyPackageDirectory($root . '/content', $out . '/private/content');
 
@@ -81,7 +85,7 @@ PHP;
     $release = [
         'schema' => 'DIGIOPS-BUILD/1',
         'name' => 'LexiconSchoolGroup',
-        'version' => '0.4.1-staging-review',
+        'version' => '0.5.0-multi-campus-review',
         'path' => '/lexiconschoolgroup/',
         'public' => 'public',
         'private' => 'private',

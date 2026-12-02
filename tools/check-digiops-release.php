@@ -38,6 +38,17 @@ $campus = (string) file_get_contents($release . '/public/webhdp/index.html');
 if (!str_contains($campus, '/lexiconschoolgroup/webhdp/_next/') || !str_contains($campus, '/lexiconschoolgroup/webhdp/contact/')) {
     throw new RuntimeException('Campus export is missing its staging base path');
 }
+foreach (['webwag'=>'wagholi','webkln'=>'kalyani-nagar'] as $dir=>$slug) {
+    $base = $release . '/public/' . $dir;
+    foreach (['index.html','404.html','contact/index.html','leadership/index.html','buzz/index.html','assets/campus.css','assets/campus.js','api/health.php','api/integration-config.php','.htaccess'] as $relative) {
+        if (!is_file($base . '/' . $relative)) throw new RuntimeException('Missing campus release file: ' . $dir . '/' . $relative);
+    }
+    foreach (['source-pack','content','config','node_modules','.git','.env'] as $forbidden) {
+        if (file_exists($base . '/' . $forbidden)) throw new RuntimeException('Campus source exposed: ' . $dir . '/' . $forbidden);
+    }
+    $home = (string)file_get_contents($base . '/index.html');
+    if (!str_contains($home, 'data-campus="' . $slug . '"') || !str_contains($home, '/lexiconschoolgroup/' . $dir . '/assets/campus.css')) throw new RuntimeException('Campus scope mismatch: ' . $dir);
+}
 $index = (string) file_get_contents($release . '/public/index.php');
 if (!str_contains($index, "private_html/lexiconschoolgroup")
     || str_contains($index, "require dirname(__DIR__) . '/app/bootstrap.php';")) {

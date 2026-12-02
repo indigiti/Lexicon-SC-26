@@ -119,7 +119,7 @@ class Site:
         if slug=="leadership":
             raw = re.sub(r'<p>(“From the day we embarked[\s\S]*?nurture!”)</p>',lambda m:"<p>"+m.group(1).replace("</p><p>"," ")+"</p>",raw,count=1)
         # Captured image anchors can retain their exact source even when img src was stripped.
-        raw = re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>\s*(?:<figure>)?\s*<img\b[^>]*>\s*(?:</figure>)?\s*</a>',lambda m:self.image({"src":m.group(1),"original":m.group(1),"alt":"Campus photograph"}) if re.search(r'\.(?:png|jpe?g|webp)(?:\?|$)',m.group(1),re.I) else m.group(0),raw)
+        raw = re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>\s*(?:<figure>)?\s*<img\b[^>]*>\s*(?:</figure>)?\s*</a>',lambda m:'<img src="'+E(m.group(1))+'" alt="Campus photograph">' if re.search(r'\.(?:png|jpe?g|webp)(?:\?|$)',m.group(1),re.I) else m.group(0),raw)
         p = Clean(self,slug);p.feed(raw);return p.finish()
     def link(self, slug, label=None):
         return f'<a href="{E(self.path(slug))}">{E(label or self.routes[slug]["title"])}</a>'
