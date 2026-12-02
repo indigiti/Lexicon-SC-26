@@ -18,3 +18,25 @@ for(const p of leadership){
  assert(!/<br\s*\/?>/.test(p.html),p.title+' unexpected biography line break');
  if(p.roleHtml)assert(/^<p><strong>/.test(p.roleHtml),p.title+' malformed role');
 }
+
+// Leadership profile inventory regression: keep every published profile, image and list entry.
+const expectedLeadership=[
+ ['Shri S. D. Sharma',2,'Chairman'],
+ ['Late. Mrs Kamal Sharma',0,null],
+ ['Dr. Pankaj Sharma',5,'President &amp; Managing Trustee'],
+ ['Mr. Neeraj Sharma',1,'Vice Chairman'],
+ ['Mrs. Monisha Sharma',9,'Director'],
+ ['Mrs. Deepti Sharma',0,'Director'],
+ ['Mrs. Anju Luthra',9,'Deputy Director'],
+ ['Mrs. Manisha Navayath',0,'Lead Principal'],
+ ['Ms. Priyanka Samudre',0,'Principal'],
+];
+for(const [i,[name,listCount,role]] of expectedLeadership.entries()){
+ const p=leadership[i];
+ assert.equal(p.title,name,'Leadership order/name changed');
+ assert.equal((p.html.match(/<li>/g)||[]).length,listCount,name+' list entries changed');
+ if(role)assert(p.roleHtml?.includes('<strong>'+role),name+' designation missing');
+ else assert(!p.roleHtml,name+' designation must not be invented');
+}
+assert.equal(new Set(leadership.map(p=>p.image.src)).size,9,'Distinct leadership portraits required');
+console.log('Leadership inventory verified: all nine profiles, roles and list entries.');
