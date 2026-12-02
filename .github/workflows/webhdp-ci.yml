@@ -1,0 +1,44 @@
+name: Hadapsar website CI
+on:
+  push:
+    paths: ['webhdp/**', '.github/workflows/webhdp-ci.yml']
+  pull_request:
+    paths: ['webhdp/**', '.github/workflows/webhdp-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webhdp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/unpack-assets.mjs
+      - run: npm run check
+      - run: npm run typecheck
+      - run: npm run build
+      - run: php -l php/api/health.php && php -l php/api/search.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hadapsar-static
+          path: webhdp/out/
+          if-no-files-found: error
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webhdp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements.txt
+      - run: python -m py_compile backend/main.py
+      - run: python -c "from backend.main import app, pages; assert len(pages) == 27"

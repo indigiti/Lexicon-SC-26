@@ -1,0 +1,15 @@
+# The Lexicon School — Hadapsar
+
+Independent subdomain website (development preview). Next.js App Router + React + Tailwind CSS 4, shadcn/ui-compatible button and Lucide icons. Static export runs without Node in production. PHP 8.1+ provides optional same-origin integrations; Python/FastAPI supplies token-protected source retrieval, not a deployed generative AI system.
+
+## Development
+
+Node 22+, npm, PHP 8.1+ (cURL extension), Python 3.11+. From `webhdp/`: `npm install`, `node scripts/unpack-assets.mjs`, `npm run check`, `npm run typecheck`, `npm run build`. `npm run dev` for development. The root `index.html` and `lexicon-source-redesign-v3.html` in Git are original archival previews, NOT the deployment output. Deploy only `out/` to the Hadapsar subdomain's independent document root, with HTTPS, directory index `index.html` and PHP enabled for `/api/`. No basePath is configured. Do not deploy repository source or backend under webroot. Keep staging access restricted; noindex is not access control.
+
+## Optional Python service
+
+From `webhdp/`, create a venv, install `backend/requirements.txt`, set a strong `LEXICON_AI_TOKEN`, then `uvicorn backend.main:app --host 127.0.0.1 --port 8001`. Set `LEXICON_AI_URL` (trusted service address, e.g. http://127.0.0.1:8001) and matching token in the PHP runtime environment. Restrict backend access to the PHP service, configure hosting rate limits, and never expose secrets in the frontend. `/api/health.php` is independent; `/api/search.php` is an optional bounded retrieval proxy. The public search page works locally without the service. No LLM provider, live enquiry submission, user data collection or AI chat is configured.
+
+## Content and rollout
+
+`content/pages/` contains cleaned captured article content and source references; `content/routes.json` is the route registry; `content/site.json` stores public campus configuration. The original homepage redesign is carried into `content/home.html` and its CSS, with React-controlled carousel/testimonials and reusable navigation. 27 captured routes plus a derived About Us overview and search page. The press/media capture had no article; the page links to the source. Captured images are optimized/deduplicated; uncaptured images and document links remain external, including gallery items. Review `content/source-audit.json`. The existing admissions links lead to the original provider; careers submission was not replicated. Original dates and claims need school signoff; verify PDFs, image rights and external integrations before launch. No production DNS/SSL changes. The three campuses and group app remain isolated. For production, approve and verify domain, external media, SEO metadata, sitemap and indexing, accessibility and forms before removing noindex. A CI build is required before calling the site deploy-ready.
