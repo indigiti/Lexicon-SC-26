@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "campus": "hadapsar",
+  "enabled": true,
+  "providers": {
+    "scrm": {
+      "enabled": true,
+      "id": "a14b1cbb-8a03-462e-8a7c-da88197828da"
+    },
+    "gtm": {
+      "enabled": false,
+      "id": ""
+    },
+    "ga4": {
+      "enabled": false,
+      "id": ""
+    },
+    "googleAds": {
+      "enabled": false,
+      "id": ""
+    },
+    "meta": {
+      "enabled": false,
+      "id": ""
+    },
+    "clarity": {
+      "enabled": false,
+      "id": ""
+    },
+    "linkedin": {
+      "enabled": false,
+      "id": ""
+    }
+  },
+  "marketingPages": [
+    "/",
+    "/admission-policy/"
+  ],
+  "verification": {
+    "google": "",
+    "bing": "",
+    "meta": ""
+  }
+}
