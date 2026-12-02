@@ -95,6 +95,30 @@ jobs:
           find webwag/out/api webkln/out/api -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           node --check campus-engine/campus.js
           node webhdp/scripts/check-multi-campus-browser.mjs
+      - name: Build Wagholi and Kalyani Nagar for nested staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          for campus in webwag webkln; do
+            node tools/prepare-campus.mjs "$campus"
+            (
+              cd "$campus"
+              npm install --no-audit --no-fund
+              npm run recover-media
+              NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/$campus" npm run build
+              npm run typecheck
+              find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
+              node ../tools/check-campus-export.mjs "$campus"
+            )
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wag-kln-media-audit
+          path: |
+            webwag/content/media-recovery-report.json
+            webkln/content/media-recovery-report.json
+          if-no-files-found: warn
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php
