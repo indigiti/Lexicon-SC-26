@@ -32,3 +32,6 @@ Based on the approved Concept 5.3 HTML mockup. Full-bleed three-slide photograph
 
 ### 0.3.1 — stronger homepage artwork
 Decorative stroke groups use 50% opacity, 3px non-scaling strokes on desktop and 2–2.5px for smaller hero/mobile artwork. Original fills and brand colours are preserved. A local text scrim protects legibility. The About section resets a legacy outer grid collision and shares the homepage content width. Browser checks verify stroke styles and centered content at both viewport sizes.
+
+### 0.3.2 — bold decorative linework
+User-approved adjustment to 12px desktop / 10px mobile non-scaling SVG strokes at 85% opacity throughout the Compact Motion homepage. Brand colours, filled decorative elements, text scrims, compact layout and reduced-motion behaviour remain unchanged. Browser assertions require the exact new widths and opacity.

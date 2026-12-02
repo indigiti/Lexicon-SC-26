@@ -414,7 +414,7 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
 /* 0.3.1 — stronger decorative strokes. Keep artwork behind all text and controls.
    Apply opacity once per stroke group, not at every nested layer.
    Filled leaves, ribbons and particles retain their original treatment. */
-.compact-home { --art-stroke: 3px; --art-alpha: .5; }
+.compact-home { --art-stroke: 12px; --art-alpha: .85; }
 .compact-home .brand-art,
 .compact-home .brand-art.compact-art { opacity: 1 !important; }
 .compact-home .brand-art .far-plane,
@@ -439,9 +439,7 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
   opacity: var(--art-alpha);
   stroke-opacity: 1;
 }
-/* Hero artwork is stronger without obscuring the photographic caption. */
-.compact-home .hero { --art-stroke: 2.5px; }
-.compact-home .hero .threads { --art-stroke: 3px; }
+/* Hero inherits the same responsive stroke tokens. */
 /* Reset the legacy .intro grid on the outer section; its inner grid owns layout. */
 .compact-home .intro { display: block; grid-template-columns: none; gap: 0; }
 .compact-home .intro > .container { width: min(1320px, calc(100% - 112px)); margin-inline: auto; }
@@ -464,10 +462,8 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
   .compact-home .intro > .container { width: calc(100% - 64px); }
 }
 @media (max-width:760px) {
-  .compact-home { --art-stroke: 2.5px; }
+  .compact-home { --art-stroke: 10px; }
   .compact-home .intro > .container { width: calc(100% - 40px); }
-  .compact-home .hero { --art-stroke: 2px; }
-  .compact-home .hero .threads { --art-stroke: 2.5px; }
   .compact-home .purpose h2::before,
   .compact-home .purpose-foot::before,
   .compact-home .intro-layout > div:first-child::before { inset: -8px; }

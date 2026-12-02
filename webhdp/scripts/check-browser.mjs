@@ -24,7 +24,7 @@ const strokes=await page.evaluate(()=>{
     return {selector,alpha:group?Number(getComputedStyle(group).opacity):0,width:shape?parseFloat(getComputedStyle(shape).strokeWidth):0,artAlpha:art?Number(getComputedStyle(art).opacity):0};
   });
 });
-for(const s of strokes){assert.equal(s.alpha,.5,s.selector+' decorative stroke opacity');assert(s.width>=2,s.selector+' decorative stroke width');assert.equal(s.artAlpha,1,s.selector+' art wrapper opacity');}
+for(const s of strokes){assert.equal(s.alpha,.85,s.selector+' decorative stroke opacity');assert.equal(s.width,device==='desktop'?12:10,s.selector+' decorative stroke width');assert.equal(s.artAlpha,1,s.selector+' art wrapper opacity');}
 const intro=await page.locator('.compact-home #about > .container').boundingBox();
 assert(intro&&intro.width>viewport.width*.7&&Math.abs(intro.x-(viewport.width-intro.width)/2)<4,device+' about section should be centered '+JSON.stringify(intro));
 console.log('STROKE PASS',device,JSON.stringify(strokes));
