@@ -71,6 +71,10 @@ jobs:
           node scripts/unpack-assets.mjs
           npm run check
           npm run typecheck
+          cp config/integrations.json php/api/integration-defaults.json
+          npm run check:integrations
+          rm php/api/integration-defaults.json
+          find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
           npm run recover-media
           npm run build
           node scripts/check-staging-export.mjs
@@ -133,6 +137,8 @@ jobs:
           test -n "$asset"
           curl -fsS "http://127.0.0.1:8765$asset" > /dev/null
           curl -fsS "$campus/api/health.php" | grep -q '"campus":"hadapsar"'
+          curl -fsS "$campus/api/integration-config.php" | grep -q '"campus":"hadapsar"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/api/integration-admin.php")" = 503
           test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/nonexistent/")" = 404
           echo "PHP group and Hadapsar staging smoke tests passed"
       - name: Upload DigiOps deployable artifact

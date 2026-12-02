@@ -10,7 +10,8 @@
     "recover-media": "node scripts/recover-media.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "draft:import": "node scripts/import-draft.mjs"
+    "draft:import": "node scripts/import-draft.mjs",
+    "check:integrations": "php scripts/check-integrations.php"
   },
   "engines": {
     "node": ">=22"

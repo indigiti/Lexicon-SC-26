@@ -27,7 +27,7 @@ if ($path === '/webhdp' || str_starts_with($path, '/webhdp/')) {
         if (is_file($candidate)) {
             $ext = strtolower(pathinfo($candidate, PATHINFO_EXTENSION));
             if ($ext === 'php') {
-                if (in_array($candidate, [$campus . '/api/health.php', $campus . '/api/search.php'], true)) {
+                if (in_array($candidate, [$campus . '/api/health.php', $campus . '/api/search.php', $campus . '/api/integration-config.php', $campus . '/api/integration-admin.php'], true)) {
                     require $candidate;
                     return true;
                 }
