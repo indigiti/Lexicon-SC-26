@@ -5,7 +5,7 @@ import dimensions from '@/content/image-dimensions.json';
 import {siteHtml,sitePath} from '@/lib/site-path';
 export type MediaItem={src:string;alt:string;original?:string;width?:number;height?:number};
 export type LinkItem={title:string;href:string};
-export type CardItem={title:string;html?:string;name?:string;href?:string;image?:MediaItem|null};
+export type CardItem={title:string;html?:string;roleHtml?:string;name?:string;href?:string;image?:MediaItem|null};
 export type Album={title:string;items:MediaItem[]};
 export type Section={kind:string;title:string;html?:string;items?:unknown[]};
 export type PageExperience={slug:string;title:string;category:string;intro:string;source:string;sections:Section[]};
