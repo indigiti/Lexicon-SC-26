@@ -1,0 +1,4 @@
+import {ArrowUpRight,ArrowRight} from 'lucide-react';
+import {sitePath} from '@/lib/site-path';
+const images:Record<string,string>={'About Us':'eb33d5e4072fd6bee346','Our School':'30a510fc483988ee6ebd','Academics':'3bb67089b2874c6947c7'};
+export function VisualMenu({title,items}:{title:string;items:string[][]}){const img=images[title];return <div className="dropdown visual-menu"><div className="visual-menu-links">{items.map(([name,slug])=><a key={slug} href={sitePath('/'+slug+'/')}>{name}<ArrowRight size={15}/></a>)}</div>{img&&<div className="visual-menu-story"><img src={sitePath('/assets/images/'+img+'.webp')} alt="" width={320} height={180} loading="lazy"/><strong>Discover Lexicon Hadapsar</strong><a href={sitePath('/explore/')}>Explore our campus <ArrowUpRight size={15}/></a></div>}</div>}

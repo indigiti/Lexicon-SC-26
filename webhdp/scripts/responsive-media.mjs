@@ -1,0 +1,4 @@
+import fs from 'node:fs';import path from 'node:path';import sharp from 'sharp';
+const source=fs.readFileSync('content/compact-home.html','utf8');const urls=[...new Set([...source.matchAll(/src="(\/assets\/images\/[^"]+\.webp)"/g)].map(m=>m[1]))];const variants={};
+for(const url of urls){const input=path.join('public',url),meta=await sharp(input).metadata(),sets=[];for(const width of [480,768]){if((meta.width||0)<=width)continue;const newUrl=url.replace(/\.webp$/,'-'+width+'w.webp');await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:79}).toFile(path.join('public',newUrl));sets.push(newUrl+' '+width+'w')}if(sets.length){sets.push(url+' '+meta.width+'w');variants[url]=sets.join(', ')}}
+fs.writeFileSync('content/responsive-media.json',JSON.stringify(variants,null,2));console.log('Responsive WebP variants prepared for',Object.keys(variants).length,'homepage photographs.');

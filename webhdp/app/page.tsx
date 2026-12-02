@@ -10,7 +10,13 @@ import {AwardCards} from '@/components/award-cards';
 import {awardViews} from '@/lib/award-view';
 import {getExperience,type CardItem} from '@/lib/page-experience';
 import {sitePath} from '@/lib/site-path';
+import {PlatformLinks} from '@/components/platform-links';
+import {LearningPath} from '@/components/learning-path';
+import {SchoolPublications} from '@/components/school-publications';
+import {responsiveHome} from '@/lib/responsive-home';
+import {canonicalMetadata} from '@/lib/seo';
 import {SchoolStories} from '@/components/school-stories';
+export const metadata={...canonicalMetadata('')};
 export default function Home(){
  const html=fs.readFileSync(path.join(process.cwd(),'content/compact-home.html'),'utf8');
  const legacy=resolvedHomeHtml(fs.readFileSync(path.join(process.cwd(),'content/home.html'),'utf8'));
@@ -18,5 +24,5 @@ export default function Home(){
  const sections=legacy.match(/<section\b[\s\S]*?<\/section>/g)||[];
  const stories=sections.filter(s=>/id="buzz"|<div class="eyebrow">ADMISSIONS<\/div>/.test(s)).join('');
  const awards=(getExperience('awards-and-recognition')?.sections.find(s=>s.kind==='awards')?.items||[]) as CardItem[];
- return <><CompactMotion html={siteHtml(html)}/><div className="home-support"><ParentHub/><CampusGallery/><SchoolStories/><StudentVoices/><section className="section home-awards"><div className="wrap"><div className="sectionhead"><div><div className="eyebrow"><span/> CELEBRATING EXCELLENCE</div><h2>Awards &amp; recognition.</h2></div><a className="editorial-link" href={sitePath('/awards-and-recognition/')}>All awards ↗</a></div><AwardCards items={awardViews(awards.filter((_,i)=>[0,1,3].includes(i)))}/></div></section><div dangerouslySetInnerHTML={{__html:siteHtml(stories)}}/><ParentQuestions/></div></>;
+ return <><CompactMotion html={siteHtml(responsiveHome(html))}/><div className="home-support"><SchoolPublications/><ParentHub/><PlatformLinks/><section className="section"><div className="wrap"><LearningPath/></div></section><CampusGallery/><SchoolStories/><StudentVoices/><section className="section home-awards"><div className="wrap"><div className="sectionhead"><div><div className="eyebrow"><span/> CELEBRATING EXCELLENCE</div><h2>Awards &amp; recognition.</h2></div><a className="editorial-link" href={sitePath('/awards-and-recognition/')}>All awards ↗</a></div><AwardCards items={awardViews(awards.filter((_,i)=>[0,1,3].includes(i)))}/></div></section><div dangerouslySetInnerHTML={{__html:siteHtml(stories)}}/><SchoolPublications kind="news"/><ParentQuestions/></div></>;
 }
