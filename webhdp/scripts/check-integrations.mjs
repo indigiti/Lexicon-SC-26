@@ -1,0 +1,16 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const c=JSON.parse(fs.readFileSync('config/integrations.json','utf8')),routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));const known=new Set(['/',...routes.map(r=>'/'+r.slug+'/'),'/parents/','/explore/','/ask/','/search/']);
+const exact=(o,keys)=>assert.deepEqual(Object.keys(o).sort(),keys.split(' ').sort());
+const bool=v=>assert.equal(typeof v,'boolean');
+const val=(v,re,required)=>{assert.equal(typeof v,'string');assert((!v&&!required)||re.test(v),'Invalid integration identifier')};
+const pages=a=>{assert(Array.isArray(a)&&new Set(a).size===a.length);for(const p of a)assert(known.has(p),'Unknown page '+p)};
+exact(c,'schema campus enabled scrm googleTagManager googleAnalytics googleAds metaPixel microsoftClarity linkedin verification privacy');assert.equal(c.schema,1);assert.equal(c.campus,'hadapsar');bool(c.enabled);
+const guid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+exact(c.scrm,'enabled origin embedId campaignId pages excludePages');bool(c.scrm.enabled);assert.equal(c.scrm.origin,'https://stage.digiti.in');val(c.scrm.embedId,guid,c.scrm.enabled);val(c.scrm.campaignId,guid,false);if(c.scrm.pages!=='all')pages(c.scrm.pages);pages(c.scrm.excludePages);
+const rules=[['googleTagManager','containerId',/^GTM-[A-Z0-9]{4,20}$/,'reviewed'],['googleAnalytics','measurementId',/^G-[A-Z0-9]{4,20}$/],['googleAds','conversionId',/^AW-[0-9]{5,20}$/,'applyClickLabel'],['metaPixel','pixelId',/^\d{5,25}$/,'reviewed'],['microsoftClarity','projectId',/^[a-zA-Z0-9]{3,30}$/,'maskingReviewed'],['linkedin','partnerId',/^\d{3,20}$/,'reviewed']];
+for(const [name,id,re,extra] of rules){const v=c[name];exact(v,'enabled '+id+(extra?' '+extra:''));bool(v.enabled);val(v[id],re,v.enabled);if(extra==='applyClickLabel')val(v[extra],/^[A-Za-z0-9_-]{3,80}$/,false);else if(extra){bool(v[extra]);if(v.enabled)assert(v[extra],name+' review required')}}
+if(c.googleTagManager.enabled)for(const [name] of rules.slice(1))assert(!c[name].enabled,'GTM is exclusive; disable direct tags');
+exact(c.verification,'google bing meta');for(const v of Object.values(c.verification))val(v,/^[A-Za-z0-9_-]{5,200}$/,false);
+exact(c.privacy,'revision allowStagingMarketing adultConsentRequired remarketingEnabled marketingPages consentDays');assert(Number.isInteger(c.privacy.revision)&&c.privacy.revision>0);bool(c.privacy.allowStagingMarketing);assert.equal(c.privacy.adultConsentRequired,true);assert.equal(c.privacy.remarketingEnabled,false);pages(c.privacy.marketingPages);assert(c.privacy.marketingPages.every(p=>['/','/admission-policy/','/contact/','/about-us/','/explore/','/facilities/'].includes(p)),'Marketing pages must be parent-facing');assert(Number.isInteger(c.privacy.consentDays)&&c.privacy.consentDays>=1&&c.privacy.consentDays<=180);
+const events=JSON.parse(fs.readFileSync('config/tracking-events.json','utf8'));assert.deepEqual(Object.keys(events.events).sort(),['page_view','admission_view','apply_now_click','contact_click'].sort());assert(events.reserved.includes('generate_lead'));
+console.log('Integration configuration validated; fixed origins, provider IDs, consent and campus scope.');

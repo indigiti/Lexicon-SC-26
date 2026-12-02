@@ -1,14 +1,14 @@
 {
   "name": "lexicon-hadapsar",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "scripts": {
     "dev": "node scripts/unpack-assets.mjs && next dev",
-    "build": "node scripts/unpack-assets.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs",
-    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs && node scripts/check-publishing.mjs && node scripts/check-platform-source.mjs",
+    "build": "node scripts/unpack-assets.mjs && node scripts/responsive-media.mjs && node scripts/check-integrations.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs",
+    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs && node scripts/check-publishing.mjs && node scripts/check-platform-source.mjs && node scripts/check-integrations.mjs",
     "typecheck": "tsc --noEmit",
     "recover-media": "node scripts/recover-media.mjs",
-    "check:browser": "node scripts/check-browser.mjs",
+    "check:browser": "node scripts/check-browser.mjs && node scripts/check-integration-browser.mjs",
     "check:links": "node scripts/check-links.mjs",
     "draft:import": "node scripts/import-draft.mjs"
   },

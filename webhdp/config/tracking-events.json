@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "events": {
+    "page_view": "Eligible adult-consented page view",
+    "admission_view": "Admission information page viewed",
+    "apply_now_click": "Official Entab application link clicked; not a completed application",
+    "contact_click": "Telephone or email link clicked; not a lead"
+  },
+  "reserved": [
+    "enquiry_open",
+    "generate_lead",
+    "campus_visit_request",
+    "application_complete"
+  ],
+  "policy": "Reserved events require a documented, verified provider success signal; they are not emitted by this engine."
+}
