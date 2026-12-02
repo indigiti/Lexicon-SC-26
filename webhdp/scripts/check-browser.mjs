@@ -41,6 +41,31 @@ assert.equal(await page.locator('.recognition-item span').count(),0);
 for(const name of ['parent-voices','student-voices','home-awards'])await page.locator('.'+name).screenshot({path:path.join(output,device+'-'+name+'.png'),animations:'disabled'});
 await page.goto(url+'/awards-and-recognition/');const award=page.locator('.award-card').first();await award.getByRole('button',{name:/View award:/}).click();await page.locator('.award-dialog[open]').waitFor();assert.match(await page.locator('.award-dialog h2').textContent(),/2024/);await page.getByRole('button',{name:'Close award'}).click();assert.equal(await page.locator('.award-dialog[open]').count(),0);await page.locator('.awards-grid').first().screenshot({path:path.join(output,device+'-awards-detail.png'),animations:'disabled'});console.log('VISUAL POLISH PASS',device);
 
+// Leadership: all nine full biographies visible, including roles and awards.
+await page.goto(url+'/leadership/');
+const profiles=page.locator('.page-leadership .leadership-card');
+assert.equal(await profiles.count(),9);
+assert.equal(await profiles.locator('details').count(),0);
+assert.equal(await profiles.locator('.leadership-role').count(),8);
+for(let i=0;i<9;i++){
+ const profile=profiles.nth(i), bio=profile.locator('.leadership-biography .editorial-prose');
+ assert(await bio.isVisible(),'profile '+i+' biography hidden');
+ assert((await bio.innerText()).trim().length>100,'profile '+i+' empty biography');
+ assert.equal(await profile.locator('img').count(),1);
+ assert(await profile.locator('img').evaluate(img=>img.complete&&img.naturalWidth>0 || img.loading==='lazy'));
+ if(viewport.width<=1000){
+   const card=await profile.boundingBox(), text=await bio.boundingBox();
+   assert(card&&text&&text.width>card.width*.85,device+' profile '+i+' biography should span card width');
+ }
+}
+const chairman=profiles.first();
+assert.equal(await chairman.locator('.leadership-biography .editorial-prose > p').count(),2);
+assert.match(await chairman.locator('.leadership-biography .editorial-prose > p').first().textContent(),/mark in their lives\./);
+assert.match(await chairman.locator('.leadership-role').innerText(),/Chairman/);
+assert.equal(await profiles.nth(6).locator('.leadership-biography li').count(),9);
+await chairman.screenshot({path:path.join(output,device+'-leadership-card.png'),animations:'disabled'});
+console.log('LEADERSHIP PASS',device);
+ 
 // Explicit controls, independent of static visual layout checks.
 await page.goto(url+'/curriculum/');await page.getByRole('textbox',{name:'Search resources'}).fill('Class XII');await page.waitForFunction(()=>document.querySelectorAll('.resource-card').length===1);await page.goto(url+'/faqs/');await page.locator('.questions-list details summary').first().click();assert(await page.locator('.questions-list details').first().evaluate(x=>x.open));await page.goto(url+'/gallery/');await page.locator('.album-picker button').nth(1).click();assert.equal(await page.locator('.album-picker button').nth(1).getAttribute('aria-pressed'),'true');await page.locator('.album-picker button').first().click();const photo=page.locator('.page-photo').first();if(await photo.count()){await photo.click();await page.locator('dialog[open]').waitFor();await page.keyboard.press('Escape');assert.equal(await page.locator('dialog[open]').count(),0);}
 // Platform feature smoke tests; no third-party service requests.
