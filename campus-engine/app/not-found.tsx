@@ -1,0 +1,2 @@
+import {sitePath} from '@/lib/site-path';
+export default function NotFound(){return <section className="section"><div className="wrap"><h1>Page not found</h1><p>Return to the campus website or contact the school.</p><a className="btn gold" href={sitePath('/')}>Campus home</a></div></section>}

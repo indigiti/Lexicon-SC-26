@@ -1,0 +1,21 @@
+import type {Metadata} from 'next';
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/playfair-display/latin-400.css';
+import './globals.css';
+import './legacy-design.css';
+import './campus-experience.css';
+import './campus-gallery.css';
+import './editorial-pages.css';
+import './compact-motion.css';
+import './visual-polish.css';
+import './platform.css';
+import './integrations.css';
+import './campus-engine.css';
+import {Header} from '@/components/header';
+import {MobileActions} from '@/components/mobile-actions';
+import {IntegrationManager} from '@/components/integrations/integration-manager';
+import site from '@/content/site.json';
+import {sitePath} from '@/lib/site-path';
+export const metadata:Metadata={title:{default:site.name,template:'%s | '+site.name},description:'Explore academics, admissions and campus life at '+site.name,robots:{index:false,follow:false}};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main id="main-content">{children}</main><section className="section"><div className="wrap">{site.recognition.map(m=><img key={m.src} src={sitePath(m.src)} width={m.width} height={m.height} alt={m.alt} className="campus-recognition" loading="lazy"/>)}</div></section><footer className="footer"><div className="wrap footgrid"><div><b>{site.name}</b><p>Believe In Yourself</p><p>{site.address}</p><small>Independent redesign preview · not the live school website.</small></div><div><a href={'tel:'+site.phone}>{site.phone}</a><a href={'mailto:'+site.email}>{site.email}</a><a href={sitePath('/contact/')}>Contact</a></div><div><a href={sitePath('/mandatory-disclosure/general-information-2/')}>CBSE mandatory disclosure</a><a href={sitePath('/academic-calendar/')}>Academic calendar</a><a href={sitePath('/booklist/')}>Booklist</a></div><div><a href={sitePath('/parents/')}>Parent resource centre</a><a href={sitePath('/explore/')}>Explore campus</a><a href={sitePath('/ask/')}>Ask Lexicon</a><a href={sitePath('/search/')}>Search</a></div></div></footer><MobileActions/><IntegrationManager production={false}/></body></html>}

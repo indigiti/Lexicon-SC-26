@@ -54,4 +54,15 @@ if (($meta['name'] ?? '') !== 'LexiconSchoolGroup' || ($meta['path'] ?? '') !== 
     fwrite(STDERR, "Invalid artifact metadata\n");
     exit(1);
 }
+foreach (['webwag','webkln'] as $campusSlug) {
+    $dir = $release . '/public/' . $campusSlug;
+    foreach (['index.html','404.html','contact/index.html','leadership/index.html','buzz/index.html','api/health.php','api/integration-config.php','.htaccess'] as $file) {
+        if (!is_file($dir . '/' . $file)) throw new RuntimeException('Missing campus output: ' . $campusSlug . '/' . $file);
+    }
+    foreach (['app','content','backend','node_modules','source-pack','config','.env','.git'] as $forbidden) {
+        if (file_exists($dir . '/' . $forbidden)) throw new RuntimeException('Campus source exposed: ' . $campusSlug . '/' . $forbidden);
+    }
+    $html=(string)file_get_contents($dir . '/index.html');
+    if (!str_contains($html, '/lexiconschoolgroup/' . $campusSlug . '/_next/') || !str_contains($html, 'noindex')) throw new RuntimeException('Invalid campus preview: ' . $campusSlug);
+}
 echo "DigiOps release shape and private/public boundaries verified.\n";

@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const campus=process.argv[2];
+assert(['webwag','webkln'].includes(campus));
+const site=JSON.parse(fs.readFileSync('content/site.json','utf8'));
+const routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));
+const base='/lexiconschoolgroup/'+campus;
+const all=['',...routes.map(r=>r.slug),...Object.keys(site.aliases),'parents','explore','ask','search'];
+for(const slug of all){
+ const html=fs.readFileSync(path.join('out',slug,'index.html'),'utf8');
+ assert(html.includes('noindex'),slug+' indexing enabled');
+ assert(html.includes(site.campus),slug+' missing campus name');
+ assert(html.includes(base+'/_next/'),slug+' missing campus asset prefix');
+}
+for(const bad of ['app','content','source-pack','config','backend','node_modules','.git','.env'])assert(!fs.existsSync('out/'+bad),'Private source exposed: '+bad);
+const defaults=JSON.parse(fs.readFileSync('out/api/integration-defaults.json','utf8'));
+assert.equal(defaults.campus,site.slug);
+assert.equal(defaults.enabled,false);
+assert(Object.values(defaults.providers).every(p=>p.enabled===false));
+fs.writeFileSync('out/robots.txt','User-agent: *\nDisallow: /\n');
+console.log(campus+': '+new Set(all).size+' routes, campus and integration isolation verified');

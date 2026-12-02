@@ -54,6 +54,15 @@ try {
     copyPackageDirectory($root . '/webhdp/out', $out . '/public/webhdp');
     $campusRules = "Options -Indexes -MultiViews\nDirectoryIndex index.html\nErrorDocument 404 /lexiconschoolgroup/webhdp/404.html\n";
     if (file_put_contents($out . '/public/webhdp/.htaccess', $campusRules) === false) throw new RuntimeException('Campus rules cannot be written');
+    foreach (['webwag','webkln'] as $campus) {
+        if (!is_file($root . '/' . $campus . '/out/index.html') || !is_dir($root . '/' . $campus . '/out/_next')) {
+            throw new RuntimeException('Missing campus export: ' . $campus);
+        }
+        copyPackageDirectory($root . '/' . $campus . '/out', $out . '/public/' . $campus);
+        $rules = "Options -Indexes -MultiViews\nDirectoryIndex index.html\nErrorDocument 404 /lexiconschoolgroup/" . $campus . "/404.html\n";
+        $rules .= "<FilesMatch \"^(integration-defaults\\.json|integration-policy\\.php)$\">\nRequire all denied\n</FilesMatch>\n";
+        if (file_put_contents($out . '/public/' . $campus . '/.htaccess', $rules) === false) throw new RuntimeException('Campus rules cannot be written');
+    }
     copyPackageDirectory($root . '/app', $out . '/private/app');
     copyPackageDirectory($root . '/content', $out . '/private/content');
 
@@ -81,7 +90,7 @@ PHP;
     $release = [
         'schema' => 'DIGIOPS-BUILD/1',
         'name' => 'LexiconSchoolGroup',
-        'version' => '0.4.1-staging-review',
+        'version' => '0.5.0-multi-campus-review',
         'path' => '/lexiconschoolgroup/',
         'public' => 'public',
         'private' => 'private',

@@ -13,8 +13,8 @@ if ($base !== '') {
 }
 
 // Serve the independent static campus in the split-webroot smoke environment.
-if ($path === '/webhdp' || str_starts_with($path, '/webhdp/')) {
-    $campus = realpath(__DIR__ . '/webhdp');
+if (preg_match('~^/(webhdp|webwag|webkln)(?:/|$)~', $path, $match)) {
+    $campus = realpath(__DIR__ . '/' . $match[1]);
     $candidate = $campus === false ? false : realpath(__DIR__ . $path);
     if ($campus !== false && $candidate !== false && ($candidate === $campus || str_starts_with($candidate, $campus . DIRECTORY_SEPARATOR))) {
         if (is_dir($candidate)) {
@@ -31,7 +31,7 @@ if ($path === '/webhdp' || str_starts_with($path, '/webhdp/')) {
                     require $candidate;
                     return true;
                 }
-            } elseif (!str_starts_with(basename($candidate), '.')) {
+            } elseif (!str_starts_with(basename($candidate), '.') && basename($candidate) !== 'integration-defaults.json') {
                 $types = ['html'=>'text/html; charset=UTF-8','css'=>'text/css; charset=UTF-8','js'=>'text/javascript; charset=UTF-8','txt'=>'text/plain; charset=UTF-8','json'=>'application/json; charset=UTF-8','webp'=>'image/webp','png'=>'image/png','jpg'=>'image/jpeg','svg'=>'image/svg+xml','woff2'=>'font/woff2'];
                 header('Content-Type: ' . ($types[$ext] ?? 'application/octet-stream'));
                 readfile($candidate);
