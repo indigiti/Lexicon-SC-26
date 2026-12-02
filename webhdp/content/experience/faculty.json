@@ -1,0 +1,30 @@
+{
+  "slug": "faculty",
+  "title": "Faculty",
+  "category": "About our school",
+  "intro": "Meet the faculty and access the published staff list.",
+  "source": "https://hadapsar.lexiconedu.in/faculty/",
+  "sections": [
+    {
+      "kind": "gallery",
+      "title": "Staff photograph",
+      "items": [
+        {
+          "src": "/assets/images/eb33d5e4072fd6bee346.webp",
+          "alt": "School image",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "documents",
+      "title": "Staff information",
+      "items": [
+        {
+          "title": "Staff List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Staff-list.pdf"
+        }
+      ]
+    }
+  ]
+}

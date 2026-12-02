@@ -1,0 +1,68 @@
+{
+  "slug": "vision-mission-values",
+  "title": "Vision, Mission & Values",
+  "category": "About our school",
+  "intro": "Our shared vision, mission and values guide the school community.",
+  "source": "https://hadapsar.lexiconedu.in/vision-mission-values/",
+  "sections": [
+    {
+      "kind": "story",
+      "title": "Our Vision",
+      "html": "<p>We Are A Globally Admired Group Of Diverse Educational Institutions Enabling Students To Become Valued Citizens Of The World.</p>",
+      "items": [
+        {
+          "src": "/assets/images/30a510fc483988ee6ebd.webp",
+          "alt": "Lexicon school community",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "Our Mission",
+      "html": "<p>To develop an all-round personality of our students by:</p><ul><li>Providing child-centric learning</li><li>Encouraging critical thinking</li><li>Encouraging problem anticipating and problem-solving thinking</li><li>Celebrating diversity</li><li>Working towards every aspect, no matter how small</li><li>Working consistently as a team</li></ul>",
+      "items": [
+        {
+          "src": "/assets/images/0917cf441eb02c5880ea.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/174d17802336b1db1bc5.webp",
+          "alt": "Mission",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "values",
+      "title": "Our values · I ASSENT",
+      "items": [
+        {
+          "title": "Approachable",
+          "html": "<p>We are open and responsive to ideas and feedback from all our stakeholders.</p>"
+        },
+        {
+          "title": "Student Centric",
+          "html": "<p>Our students are our pride and central to all our efforts.</p>"
+        },
+        {
+          "title": "Secular",
+          "html": "<p>We respect and celebrate all faiths equally.</p>"
+        },
+        {
+          "title": "Empowering",
+          "html": "<p>We have the power to deliver on our responsibilities.</p>"
+        },
+        {
+          "title": "Nurturing",
+          "html": "<p>We have a safe and encouraging environment with opportunities to fulfil our potential.</p>"
+        },
+        {
+          "title": "Teamwork",
+          "html": "<p>We collaborate to bring out the best in each other and achieve common goals.</p>"
+        }
+      ]
+    }
+  ]
+}

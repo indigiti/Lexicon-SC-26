@@ -1,0 +1,79 @@
+{
+  "slug": "booklist",
+  "title": "Booklist",
+  "category": "Academics",
+  "intro": "Find the published class-wise documents for the academic session. Select a class or search the document title.",
+  "source": "https://hadapsar.lexiconedu.in/booklist/",
+  "sections": [
+    {
+      "kind": "documents",
+      "title": "Class-wise booklists",
+      "items": [
+        {
+          "title": "TLS Class NUR Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/NUR_TLSH_Booklist_2026-27.pdf"
+        },
+        {
+          "title": "TLS Class LKG Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/LKG_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class UKG Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/UKG_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class I Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-I_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class II Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-II_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class III Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-III_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class IV Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-IV_TLSH_Booklist_2026-27.pdf"
+        },
+        {
+          "title": "TLS Class V Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-V_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class VI Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-VI_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class VII Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-VII_TLSH_Booklist_2026-27.pdf"
+        },
+        {
+          "title": "TLS Class VIII Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-VIII_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class IX Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-IX_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class X Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-X_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class XI Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-XI_TLSH_Booklist_2026-27_compressed.pdf"
+        },
+        {
+          "title": "TLS Class XII Book List 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/CL-XII_TLSH_Booklist_2026-27.pdf"
+        },
+        {
+          "title": "Undertaking for Text Books",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/06/Undertaking-Booklist-HDP.pdf"
+        }
+      ]
+    }
+  ]
+}

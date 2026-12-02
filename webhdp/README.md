@@ -21,3 +21,7 @@ The group DigiOps workflow builds a separate export using `NEXT_PUBLIC_BASE_PATH
 ## Light experience update
 
 MILE-inspired parent journey switcher, quick actions, FAQ accordions, light theme, layered CSS motion and bounded parallax. Motion is disabled for reduced-motion users and parallax is disabled for coarse pointers. Uses supplied campus imagery only; no stock media, external animation runtime or dark-mode preference. Both staging and root exports use the same route helper.
+
+## Route-by-route redesign (0.2.0)
+
+See [PAGE-REVIEW.md](PAGE-REVIEW.md) for the 27 individually reviewed inner pages, asset and document audit, shared recognition strip and browser verification. `npm run check` validates original source digests and the reviewed presentation files. `npm run recover-media` optionally recovers exact source image URLs into local WebP; failed downloads are reported, not rendered as broken remote images. `npm run check:browser` runs the built site at desktop and mobile dimensions and writes page screenshots and metrics into `browser-audit/`; install Chromium with `npx playwright install --with-deps chromium` first. For the nested export, set NEXT_PUBLIC_BASE_PATH=/lexiconschoolgroup/webhdp for both build and browser validation. The standalone export uses no base path.

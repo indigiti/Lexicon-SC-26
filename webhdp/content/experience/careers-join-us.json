@@ -1,0 +1,44 @@
+{
+  "slug": "careers-join-us",
+  "title": "Careers",
+  "category": "Careers",
+  "intro": "Explore teaching and support opportunities published by the school. Confirm vacancies before applying.",
+  "source": "https://hadapsar.lexiconedu.in/careers-join-us/",
+  "sections": [
+    {
+      "kind": "story",
+      "title": "Work with us",
+      "html": "<p>Recognized as one of the top CBSE schools in Pune, The Lexicon School, Hadapsar is looking to engage enthusiastic and passionate individuals in various disciplines. Opportunities are available on the academic and administrative front. Fluency in spoken and written English with requisite subject appropriate qualifications and basic computer skills are mandatory.</p>",
+      "items": [
+        {
+          "src": "/assets/images/eb33d5e4072fd6bee346.webp",
+          "alt": "School image",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "values",
+      "title": "Published positions",
+      "items": [
+        {
+          "title": "School Counsellor",
+          "html": "<p id=\"thim-widget-tab-11796214304-1-35\"> Post Graduate - M.Sc/MA  in Psychology</p>"
+        },
+        {
+          "title": "PRT (Mother Teacher)",
+          "html": "<p id=\"thim-widget-tab-21796214304-1-35\">Graduate with B.Ed in English</p>"
+        },
+        {
+          "title": "Special Educator",
+          "html": "<p id=\"thim-widget-tab-31796214304-1-35\">Special Educator - Graduate with B.Ed. in Special Education.</p>"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "title": "How to apply",
+      "html": "<p>If you think you are a good fit for the opportunities available, kindly e-mail your resume and cover letter, clearly stating your subjects for B.Ed (where applicable) and the position you wish to apply for at admintls@lexiconedu.in</p><p><a href=\"mailto:admintls@lexiconedu.in\">Email your application</a></p>"
+    }
+  ]
+}

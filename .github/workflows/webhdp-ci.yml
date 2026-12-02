@@ -22,7 +22,18 @@ jobs:
       - run: node scripts/unpack-assets.mjs
       - run: npm run check
       - run: npm run typecheck
+      - run: npm run recover-media
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hadapsar-browser-audit
+          path: |
+            webhdp/browser-audit/
+            webhdp/content/media-recovery-report.json
+          if-no-files-found: warn
       - run: php -l php/api/health.php && php -l php/api/search.php
       - uses: actions/upload-artifact@v4
         with:

@@ -8,3 +8,7 @@ next-env.d.ts
 __pycache__/
 .venv/
 public/assets/images/
+
+content/recovered-media.json
+content/media-recovery-report.json
+browser-audit/

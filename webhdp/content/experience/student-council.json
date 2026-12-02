@@ -1,0 +1,207 @@
+{
+  "slug": "student-council",
+  "title": "Student Council",
+  "category": "Our school",
+  "intro": "Student Council 2026–27 · Published student leadership roles.",
+  "source": "https://hadapsar.lexiconedu.in/student-council/",
+  "sections": [
+    {
+      "kind": "council",
+      "title": "Head students",
+      "items": [
+        {
+          "title": "HEAD GIRL",
+          "name": "SAISHRIYA BALLA",
+          "image": {
+            "src": "/assets/images/04bb2b807fa4227dd977.webp",
+            "alt": "School image",
+            "original": ""
+          }
+        },
+        {
+          "title": "HEAD BOY",
+          "name": "SHUBHANKAR ADHAV",
+          "image": {
+            "src": "/assets/images/65248202470f64fc6e2e.webp",
+            "alt": "School image",
+            "original": ""
+          }
+        }
+      ]
+    },
+    {
+      "kind": "council",
+      "title": "School captains",
+      "items": [
+        {
+          "title": "Sports Captain",
+          "name": "SAKSHAM THORAT",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/52.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/52.png"
+          }
+        },
+        {
+          "title": "Discipline Captain",
+          "name": "SNIGDHA SATHYANARAYANAN",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/48-1.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/48-1.png"
+          }
+        },
+        {
+          "title": "Cultural Captain",
+          "name": "RUDRA UPADHYAY",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/55.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/55.png"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "council",
+      "title": "House captains",
+      "items": [
+        {
+          "title": "BLUE House Captain",
+          "name": "ARNAV WAGAJ",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/63.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/63.png"
+          }
+        },
+        {
+          "title": "Green House Captain",
+          "name": "SAMARTH SHETE",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/50-1.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/50-1.png"
+          }
+        },
+        {
+          "title": "Orange House Captain",
+          "name": "AYUSH MAGDUM",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/65.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/65.png"
+          }
+        },
+        {
+          "title": "MAROON House Captain",
+          "name": "AARTI PHADTARE",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/64.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/64.png"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "council",
+      "title": "Vice captains",
+      "items": [
+        {
+          "title": "Vice Captain- BLUE",
+          "name": "SWARA KSHIRSAGAR",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/49.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/49.png"
+          }
+        },
+        {
+          "title": "Vice Captain- GREEN",
+          "name": "RITESH BHANDALKAR",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/57.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/57.png"
+          }
+        },
+        {
+          "title": "Vice Captain- ORANGE",
+          "name": "KSHITIJ KUSHWAHA",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/60.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/60.png"
+          }
+        },
+        {
+          "title": "Vice Captain- MAROON",
+          "name": "DEVIKA KHADGE",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/62.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/62.png"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "council",
+      "title": "Prefects",
+      "items": [
+        {
+          "title": "Prefect",
+          "name": "NAVYA BACCHAV",
+          "image": {
+            "src": "/assets/images/c7658ad4a8a39cd25e7e.webp",
+            "alt": "School image",
+            "original": ""
+          }
+        },
+        {
+          "title": "Prefect",
+          "name": "DHRITI SHETTY",
+          "image": {
+            "src": "/assets/images/539244a73e62dc7a403f.webp",
+            "alt": "School image",
+            "original": ""
+          }
+        },
+        {
+          "title": "Prefect",
+          "name": "OJASVI REHEPADE",
+          "image": {
+            "src": "/assets/images/a0d055f61cef80441057.webp",
+            "alt": "School image",
+            "original": ""
+          }
+        }
+      ]
+    },
+    {
+      "kind": "council",
+      "title": "Prefects",
+      "items": [
+        {
+          "title": "Prefect",
+          "name": "RUMANI GAUD",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/54.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/54.png"
+          }
+        },
+        {
+          "title": "Prefect",
+          "name": "PRATTUSHA HALDER",
+          "image": {
+            "src": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/56.png",
+            "alt": "School image",
+            "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/56.png"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -71,8 +71,19 @@ jobs:
           node scripts/unpack-assets.mjs
           npm run check
           npm run typecheck
+          npm run recover-media
           npm run build
           node scripts/check-staging-export.mjs
+          npx playwright install --with-deps chromium
+          npm run check:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hadapsar-staging-page-audit
+          path: |
+            webhdp/browser-audit/
+            webhdp/content/media-recovery-report.json
+          if-no-files-found: warn
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php

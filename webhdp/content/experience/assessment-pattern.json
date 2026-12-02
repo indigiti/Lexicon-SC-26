@@ -1,0 +1,24 @@
+{
+  "slug": "assessment-pattern",
+  "title": "Assessment Pattern",
+  "category": "Academics",
+  "intro": "Understand the published promotion and assessment requirements.",
+  "source": "https://hadapsar.lexiconedu.in/assessment-pattern/",
+  "sections": [
+    {
+      "kind": "prose",
+      "title": "Promotion to the next class",
+      "html": "<p>For a student to be promoted to the next class, it will be mandatory for the student to secure 40% in the written and internal assessments individually</p><p>As per CBSE norms, 75 % attendance is mandatory for promotion to the next class. This applies even if the child has done extremely well academically.</p>"
+    },
+    {
+      "kind": "documents",
+      "title": "Assessment documents",
+      "items": [
+        {
+          "title": "ASSESSMENT PATTERN 1",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/ASSESSMENT-PATTERN-1.pdf"
+        }
+      ]
+    }
+  ]
+}

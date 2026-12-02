@@ -1,0 +1,19 @@
+{
+  "slug": "academic-calendar",
+  "title": "Academic Calendar",
+  "category": "Academics",
+  "intro": "Access the school’s published academic planner.",
+  "source": "https://hadapsar.lexiconedu.in/academic-calendar/",
+  "sections": [
+    {
+      "kind": "documents",
+      "title": "Academic planner 2026–27",
+      "items": [
+        {
+          "title": "Hadapsar academic planner 2026–27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/TLSH_ACADEMIC-PLANNER-_2026-27.pdf"
+        }
+      ]
+    }
+  ]
+}

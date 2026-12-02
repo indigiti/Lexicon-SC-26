@@ -1,0 +1,34 @@
+{
+  "slug": "contact",
+  "title": "Contact",
+  "category": "Contact",
+  "intro": "Connect directly with The Lexicon School, Hadapsar.",
+  "source": "https://hadapsar.lexiconedu.in/contact/",
+  "sections": [
+    {
+      "kind": "contacts",
+      "title": "School contact information",
+      "items": [
+        {
+          "title": "Visit the campus",
+          "html": "<p>Sr.No. 208, Pune Saswad Road, Hadapsar, Pune, Maharashtra 412308</p>",
+          "href": "https://www.google.com/maps/search/?api=1&query=The+Lexicon+School+Hadapsar+Pune"
+        },
+        {
+          "title": "Call the school",
+          "html": "<p>+91 9552315075</p>",
+          "href": "tel:+919552315075"
+        },
+        {
+          "title": "Email the school",
+          "html": "<p>Admissions and general information: <a href=\"mailto:info@lexiconedu.in\">info@lexiconedu.in</a></p><p>Head office: <a href=\"mailto:hmtls@lexiconedu.in\">hmtls@lexiconedu.in</a></p><p>Administration: <a href=\"mailto:admintls@lexiconedu.in\">admintls@lexiconedu.in</a></p>"
+        },
+        {
+          "title": "School affiliation",
+          "html": "<p>CBSE affiliation no. 1130583</p><p>UDISE no. 27250501934</p>",
+          "href": "/mandatory-disclosure/general-information-2/"
+        }
+      ]
+    }
+  ]
+}

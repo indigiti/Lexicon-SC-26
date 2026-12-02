@@ -1,0 +1,24 @@
+{
+  "slug": "mandatory-disclosure/staff",
+  "title": "Staff Details",
+  "category": "Mandatory disclosure",
+  "intro": "Official school information and supporting documents from the supplied source capture.",
+  "source": "https://hadapsar.lexiconedu.in/mandatory-disclosure/staff/",
+  "sections": [
+    {
+      "kind": "table",
+      "title": "Part D",
+      "html": "<table><tbody><tr><th>SR NO.</th><th>STAFF (TEACHING)</th><th>DETAILS</th></tr><tr><td>1</td><td><b>Principal</b></td><td>01</td></tr><tr><td>2</td><td><b>Total no.of Teachers</b></td><td>81</td></tr><tr></tr><tr><td></td><td><b>i) PGT</b></td><td>11</td></tr><tr><td></td><td><b>ii) TGT</b></td><td> 30</td></tr><tr><td></td><td><b>iii) PRT</b></td><td>26</td></tr><tr><td></td><td><b>iv) PET/PTI</b></td><td>3</td></tr><tr><td></td><td><b>v) Other Teaching Staff</b></td><td>11</td></tr><tr><td>3</td><td><b>Teacher Section Ratio</b></td><td>1:1.5</td></tr><tr><td>4</td><td><b>Details of Counsellor and Wellness Teacher</b></td><td> <a href=\"https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/06/Details-of-Counsellor-Wellness-Teacher-2026-2027.pdf\">View</a></td></tr></tbody></table>"
+    },
+    {
+      "kind": "documents",
+      "title": "Supporting documents",
+      "items": [
+        {
+          "title": "Staff list",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Staff-list.pdf"
+        }
+      ]
+    }
+  ]
+}

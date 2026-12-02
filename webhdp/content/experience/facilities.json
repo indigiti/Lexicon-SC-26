@@ -1,0 +1,106 @@
+{
+  "slug": "facilities",
+  "title": "Facilities",
+  "category": "Our school",
+  "intro": "Explore the school’s facilities and learning environment.",
+  "source": "https://hadapsar.lexiconedu.in/facilities/",
+  "sections": [
+    {
+      "kind": "story",
+      "title": "Infrastructure",
+      "html": "<p>A state-of-the-art infrastructure and a conducive environment encouraging learning, The Lexicon School, Hadapsar is equipped with the latest facilities for our students.</p><p>Vibrant, well-lit, and digitally advanced classrooms make learning interesting for both our teachers and students. The ambience of our classrooms is an inviting one, encouraging curiosity, collaboration and concentration. We have installed smart boards to aid our teachers and to encourage the use of technology to stimulate young minds through multisensory learning.</p><p>Our furniture and teaching aids are child-friendly and age-appropriate, ensuring that we can rightly address each developmental stage of a child’s mind.</p>",
+      "items": [
+        {
+          "src": "/assets/images/754a31afef6333d40078.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/44.png"
+        },
+        {
+          "src": "/assets/images/db6244d35304a059ecf9.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/45.png"
+        },
+        {
+          "src": "/assets/images/663b8d0e969b66250b17.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/46.png"
+        },
+        {
+          "src": "/assets/images/3668f2dc8ac252a803b1.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/39.png"
+        },
+        {
+          "src": "/assets/images/38a565855078404c020e.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/40.png"
+        },
+        {
+          "src": "/assets/images/5e9a218a693eadb67457.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/41.png"
+        },
+        {
+          "src": "/assets/images/b119300fe6f7d22a91c7.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/42.png"
+        },
+        {
+          "src": "/assets/images/90ad87af6174e97587be.webp",
+          "alt": "School image",
+          "original": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/43.png"
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "Transport & Bus Routes",
+      "html": "<p>The school owns a fleet of buses enabled with speed governors monitoring the speed of each driver. All the buses have fire extinguishers, medical safety kits, and a lady attendant who looks into the safety of the children. The buses also have CCTV surveillance which is monitored by the school as well as a GPS Tracking System that provides updates in real time to the parents. There is also an active and vigilant transport committee to ensure the safety of students.</p>",
+      "items": [
+        {
+          "src": "/assets/images/2323e927b943d7aea4b5.webp",
+          "alt": "School image",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "ERP",
+      "html": "<p>The Lexicon Schools are a digitally advanced group of schools, with the latest technology integrated into our curriculum with conscious thought and mindfulness. A key element of this advancement has been our brand new ERP system, enabling us to make communication and management as efficient as possible.</p><p>Our ERP system allows us to record, monitor, and share details of staff and student progress, attendance, assignments, and various other elements of their time at The Lexicon Schools. This ensures transparency for all our stakeholders- the Management, the administration, the faculty, the students and the parents.</p>",
+      "items": [
+        {
+          "src": "/assets/images/0e3f1fb678a0518b1a0d.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/468522abcc3beeca674d.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/ef62bf0732fc4a2d32d9.webp",
+          "alt": "School image",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "Smart board",
+      "html": "<p>To help in creating a nurturing environment, the school has installed smart boards to be abreast with the latest in the technology which further helps in electronically aided learning.</p>",
+      "items": []
+    },
+    {
+      "kind": "documents",
+      "title": "Transport route information",
+      "items": [
+        {
+          "title": "Published Hadapsar bus routes",
+          "href": "https://hadapsar.lexiconedu.in/bus-routes/index.html?school=hadapsar"
+        }
+      ]
+    }
+  ]
+}

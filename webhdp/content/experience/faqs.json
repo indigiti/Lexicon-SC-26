@@ -1,0 +1,105 @@
+{
+  "slug": "faqs",
+  "title": "Frequently Asked Questions",
+  "category": "Our school",
+  "intro": "Find answers to commonly asked questions from the published school FAQ.",
+  "source": "https://hadapsar.lexiconedu.in/faqs/",
+  "sections": [
+    {
+      "kind": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "title": "Which board is the school affiliated to?",
+          "html": "<p>The CBSE –  Central Board of Secondary Education</p>"
+        },
+        {
+          "title": "Which classes does the school cater to?",
+          "html": "<p>Pre School to Class XII with Science, and Commerce</p>"
+        },
+        {
+          "title": "What is the Student - Teacher ratio?",
+          "html": "<p>40:1</p>"
+        },
+        {
+          "title": "How is drinking water made available to the children?",
+          "html": "<p>We have water dispensers/coolers on every floor. Children can refill their water bottles, whenever needed.</p>"
+        },
+        {
+          "title": "How is sanitation need taken care of?",
+          "html": "<p>The school has a number of support staff and a cleaning agency has been appointed to clean the washrooms regularly during the day</p><p>We have separate washrooms for girls and boys across the school, each washroom has a dedicated maid deployed to ensure that it is clean</p>"
+        },
+        {
+          "title": "How do you communicate with parents?",
+          "html": "<p>Primarily through the Lexicon ERP. Emails and Phone Calls are also used for communication.</p>"
+        },
+        {
+          "title": "Is the school particular about employing only qualified teachers?",
+          "html": "<p>- Yes, the school employs teachers as per the guidelines laid down by CBSE.</p><p>- CTET qualified teachers are given preference.</p>"
+        },
+        {
+          "title": "What are the Co-Curricular activities offered by the school?",
+          "html": "<p>Music, Dance, Art &amp; Craft, Coding, Sports - Games &amp; P.E. The school also offers a wide range of After School Activities</p>"
+        },
+        {
+          "title": "How many Science Labs does the school have?",
+          "html": "<p>The school has 3 Laboratories: Physics, Chemistry &amp; Biology Lab</p>"
+        },
+        {
+          "title": "Does the school have ICT Labs?",
+          "html": "<p>The school has 2 ICT Labs</p>"
+        },
+        {
+          "title": "Is Coding taken up in the school?",
+          "html": "<p>Yes, Coding and Scratch are taken up across the school as part of the curriculum</p>"
+        },
+        {
+          "title": "Is it mandatory to opt for school transportation?",
+          "html": "<p>No, the transport facility is provided to those who would like to avail of the same on first come first serve basis.</p>"
+        },
+        {
+          "title": "Will my child surely get a seat in the school bus?",
+          "html": "<p>The school provides the transport facility based on a first-come-first-served basis, depending on the availability of seats.</p>"
+        },
+        {
+          "title": "If I avail of the school transport facility, will my child be picked up from the doorstep?",
+          "html": "<p>The school buses ply on pre-determined routes with fixed stops. It is not possible to customize the stops to meet the needs of every individual.</p>"
+        },
+        {
+          "title": "Is there a Day Boarding facility?",
+          "html": "<p>No</p>"
+        },
+        {
+          "title": "Does the School provide any Canteen Facility?",
+          "html": "<p>No</p>"
+        },
+        {
+          "title": "Does the school engage students in SEWA Programmes?",
+          "html": "<p>Yes, every year the school ensures SEWA Programmes are taken up so that our children remain connected to society and contribute to the same. Life Skills classes are also conducted across the school.</p>"
+        },
+        {
+          "title": "What are the Language options available at School?",
+          "html": "<p>First Language: English</p><p>Second Language: Hindi</p><p>Third language: Marathi</p>"
+        },
+        {
+          "title": "How often does the School have PTMs?",
+          "html": "<p>We have a minimum of 6 PTMs - distributed evenly throughout the year.</p>"
+        },
+        {
+          "title": "Are retests conducted?",
+          "html": "<p>No, retests/ re-exams are not conducted under any given situation.</p>"
+        }
+      ]
+    },
+    {
+      "kind": "documents",
+      "title": "Still have a question?",
+      "items": [
+        {
+          "title": "Call the school: +91-20-26655812",
+          "href": "tel:+912026655812"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "buzz",
+  "title": "Lexicon Buzz",
+  "category": "Campus life",
+  "intro": "The ‘Buzz’ is a monthly video that is shared with the parents. It encompasses the activities that were covered during the month, thereby giving parents a sneak peek into the classrooms. The activities include scholastic as well as co-scholastic activities in addition to being a record of the assemblies, celebrations as well as workshops conducted in the school. Student and teacher achievements also form an integral part of the Buzz.",
+  "source": "https://hadapsar.lexiconedu.in/buzz/",
+  "sections": [
+    {
+      "kind": "videos",
+      "title": "School Buzz videos",
+      "items": [
+        {
+          "title": "Lexicon Buzz · Video 01",
+          "href": "https://youtu.be/JgvCBxXdt8w"
+        },
+        {
+          "title": "Lexicon Buzz · Video 02",
+          "href": "https://youtu.be/CCrh7MOAmXA"
+        },
+        {
+          "title": "Lexicon Buzz · Video 03",
+          "href": "https://youtu.be/JBOlKj6HPhw"
+        },
+        {
+          "title": "Lexicon Buzz · Video 04",
+          "href": "https://youtu.be/_2LZpY_T30A"
+        },
+        {
+          "title": "Lexicon Buzz · Video 05",
+          "href": "https://youtu.be/OvGdbn1UBkw"
+        },
+        {
+          "title": "Lexicon Buzz · Video 06",
+          "href": "https://youtu.be/OGC4MDufNI4"
+        },
+        {
+          "title": "Lexicon Buzz · Video 07",
+          "href": "https://youtu.be/9sS2csoZHuo"
+        },
+        {
+          "title": "Lexicon Buzz · Video 08",
+          "href": "https://youtu.be/DI_E8LlAE0M"
+        },
+        {
+          "title": "Lexicon Buzz · Video 09",
+          "href": "https://youtu.be/oJT0zFxBNkw"
+        },
+        {
+          "title": "Lexicon Buzz · Video 10",
+          "href": "https://youtu.be/tZsX_CiDvMg"
+        },
+        {
+          "title": "Lexicon Buzz · Video 11",
+          "href": "https://youtu.be/PhTuCLy2Mqw"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "holiday-calendar",
+  "title": "Holiday Calendar",
+  "category": "Academics",
+  "intro": "Access the published holiday list.",
+  "source": "https://hadapsar.lexiconedu.in/holiday-calendar/",
+  "sections": [
+    {
+      "kind": "documents",
+      "title": "Holiday calendar",
+      "items": [
+        {
+          "title": "Holiday List",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/06/Holiday-List.pdf"
+        }
+      ]
+    }
+  ]
+}

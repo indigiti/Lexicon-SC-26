@@ -1,0 +1,75 @@
+{
+  "slug": "curriculum",
+  "title": "Curriculum",
+  "category": "Academics",
+  "intro": "Find the published class-wise documents for the academic session. Select a class or search the document title.",
+  "source": "https://hadapsar.lexiconedu.in/curriculum/",
+  "sections": [
+    {
+      "kind": "documents",
+      "title": "Class-wise curriculum",
+      "items": [
+        {
+          "title": "Class NUR Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/00_TLS_MWC_NUR_2026-27.pdf"
+        },
+        {
+          "title": "Class LKG Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/00_TLS_MWC_LKG_2026-27.pdf"
+        },
+        {
+          "title": "Class UKG Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/00_TLS_MWC_UKG_2026-27.pdf"
+        },
+        {
+          "title": "Class I Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/01_TLS_MWC_Class-I_2026-27.pdf"
+        },
+        {
+          "title": "Class II Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/02_TLS_MWC_Class-II_2026-27.pdf"
+        },
+        {
+          "title": "Class III Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/03_TLS_MWC_Class-III_2026-27-1.pdf"
+        },
+        {
+          "title": "Class IV Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/04_TLS__MWC_Class-IV_2026-27-1.pdf"
+        },
+        {
+          "title": "Class V Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/05_TLS_MWC_Class-V_2026-27.pdf"
+        },
+        {
+          "title": "Class VI Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/06_TLS_MWC_Class-VI_2026-27.pdf"
+        },
+        {
+          "title": "Class VII Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/07_TLS_MWC_Class-VII_2026-27.pdf"
+        },
+        {
+          "title": "Class VIII Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/08_TLS_MWC_Class-VIII_2026-27.pdf"
+        },
+        {
+          "title": "Class IX Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/09_TLS_MWC_Class-IX_2026-27.pdf"
+        },
+        {
+          "title": "Class X Monthly Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/10_TLS_MWC_Class-X_2026-27.pdf"
+        },
+        {
+          "title": "Class XI Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/11_TLS_Class-XI_MWC_2026-27.pdf"
+        },
+        {
+          "title": "Class XII Curriculum 2026-27",
+          "href": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/12_TLS_Cl-XII_MWC_2026-27.pdf"
+        }
+      ]
+    }
+  ]
+}

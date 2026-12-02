@@ -1,0 +1,100 @@
+{
+  "slug": "lexicon-edge",
+  "title": "The Lexicon Edge",
+  "category": "Our school",
+  "intro": "Explore the school’s approach to technology, teaching and experiential learning.",
+  "source": "https://hadapsar.lexiconedu.in/lexicon-edge/",
+  "sections": [
+    {
+      "kind": "story",
+      "title": "The Tech Edge",
+      "html": "<p>Our students are the citizens of the 21st century and it is a time of rapidly growing digital advancements. In this age of technology, teaching, learning and education cannot be limited to textbooks alone. At The Lexicon Schools, our pedagogical design is one that is advanced by the conscious and mindful integration of technology. To facilitate electronic learning and to develop digital and technological skills, all our School campuses are equipped with IT labs with computers, projectors and internet connections. We also have highly advanced Smart Boards to aid teachers in providing a multisensory, engaging and exciting method of teaching and learning.</p><p>In addition to the general IT education, The Lexicon Schools lay strong emphasis on Coding and ensure that it is integrated from Class I itself. Our coding syllabus is designed for age-appropriate learning and ensures that we can develop a unique way of logical thinking and digital education.</p>",
+      "items": [
+        {
+          "src": "/assets/images/c12bbf6ee96e2d1ee8ce.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/2cb903422b8758c4990e.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/c54d15c6211189940857.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/823c8d51d12abe982a74.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/f795bb0ed8b2d06a97a2.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/b6acf9069af265c897fe.webp",
+          "alt": "Teaching",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/60516f55cbe693b1d1aa.webp",
+          "alt": "School image",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/ef768d058299a8471811.webp",
+          "alt": "School image",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "Teaching Methodology",
+      "html": "<p>The Lexicon Schools are affiliated with the CBSE National Board and abides by the guidelines as instructed by the Board. Our Schools follow teaching methodologies which place the student at the centre of learning and follow an inquiry-based and interdisciplinary curriculum involving teamwork, motivation and collaboration of students, teachers, staff and parents.</p><p>The primary focus is on encouraging enquiry, exploration and in inculcating growing confidence in key learning skills like reading, writing, listening, speaking, information technology, problem-solving, management skills and observation skills by incorporating various methods like games, songs, creative projects, debates, quiz, graphic organizers, group discussions, role-plays, jolly phonics etc.</p>",
+      "items": []
+    },
+    {
+      "kind": "story",
+      "title": "Experiential Learning",
+      "html": "<p>Learning at The Lexicon Schools is not limited to just the classroom or the textbooks; our innovative pedagogical design has ensured that we provide multi-disciplinary, multi-sensory and a multi-faceted form of learning at our Schools. Through various activities, excursions, seminars and projects, we facilitate children to delve deep into new concepts in unique ways and go beyond the conventional methods of classroom-based learning.</p><p>As our students gain deeper and clearer understanding, they are able to apply and remember their academic concepts better and are thus able to excel in all their examinations.</p><p>This form of teaching methodology also encourages curiosity and critical thinking as it pushes the students beyond their existing limitations.</p>",
+      "items": [
+        {
+          "src": "/assets/images/5bce960f636c27f00df2.webp",
+          "alt": "Experemential",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/a64a805be5514c41b817.webp",
+          "alt": "Experemential (2)",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/51f09f23338bb463fb5d.webp",
+          "alt": "Training (3)",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/dadd3bf699d5e275469d.webp",
+          "alt": "Training",
+          "original": ""
+        },
+        {
+          "src": "/assets/images/f3d3c8282f872c686304.webp",
+          "alt": "Training (2)",
+          "original": ""
+        }
+      ]
+    },
+    {
+      "kind": "story",
+      "title": "Teacher Training",
+      "html": "<p>All the teachers of The Lexicon Schools are required to attend regular workshops and seminars organised by the CBSE Board, the School and several other educational bodies as deemed fit by the Management of the School. This is essential as our teachers must be exposed to platforms to widen their knowledge of the latest trends in education and be adept at the most effective ways of delivering their respective content. As a norm, every teacher teaching in a CBSE school has to complete 50 hours of training, in a year, as mandated by CBSE. At Lexicon, every teacher has to complete 30 additional hours of training to enhance their teaching skills as well as their awareness about the changes in the education system thereby ensuring professional and personal growth. The Quality Assurance Team and the Senior Leadership Team at Lexicon conduct Training Programmes regularly to ensure that the teachers are well versed with the Lexicon standards and expectations.</p>",
+      "items": []
+    }
+  ]
+}

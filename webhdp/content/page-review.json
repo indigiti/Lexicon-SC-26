@@ -1,0 +1,836 @@
+{
+  "routes": [
+    {
+      "slug": "vision-mission-values",
+      "originalImageOccurrences": 7,
+      "distinctNonFooterImages": 4,
+      "duplicateImageOccurrences": 2,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Our Vision",
+          "items": 1
+        },
+        {
+          "kind": "story",
+          "title": "Our Mission",
+          "items": 2
+        },
+        {
+          "kind": "values",
+          "title": "Our values · I ASSENT",
+          "items": 6
+        }
+      ]
+    },
+    {
+      "slug": "leadership",
+      "originalImageOccurrences": 10,
+      "distinctNonFooterImages": 9,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "profiles",
+          "title": "Leadership profiles",
+          "items": 9
+        }
+      ]
+    },
+    {
+      "slug": "awards-and-recognition",
+      "originalImageOccurrences": 17,
+      "distinctNonFooterImages": 16,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "awards",
+          "title": "Awards and recognition",
+          "items": 16
+        }
+      ]
+    },
+    {
+      "slug": "faculty",
+      "originalImageOccurrences": 2,
+      "distinctNonFooterImages": 1,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 1,
+      "sections": [
+        {
+          "kind": "gallery",
+          "title": "Staff photograph",
+          "items": 1
+        },
+        {
+          "kind": "documents",
+          "title": "Staff information",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "media",
+      "originalImageOccurrences": 0,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 0,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "press",
+          "title": "Media coverage",
+          "items": 127
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/general-information-2",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "table",
+          "title": "Part A",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/important-documents",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 8,
+      "sections": [
+        {
+          "kind": "table",
+          "title": "Part B",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/information",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 5,
+      "sections": [
+        {
+          "kind": "table",
+          "title": "Part C",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/staff",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 2,
+      "sections": [
+        {
+          "kind": "table",
+          "title": "Part D",
+          "items": 0
+        },
+        {
+          "kind": "documents",
+          "title": "Supporting documents",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/school-infrastructure",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "table",
+          "title": "Part E",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "mandatory-disclosure/mandatory-disclosure-2",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 1,
+      "sections": [
+        {
+          "kind": "documents",
+          "title": "School disclosure documents",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "lexicon-edge",
+      "originalImageOccurrences": 22,
+      "distinctNonFooterImages": 13,
+      "duplicateImageOccurrences": 8,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "The Tech Edge",
+          "items": 8
+        },
+        {
+          "kind": "story",
+          "title": "Teaching Methodology",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Experiential Learning",
+          "items": 5
+        },
+        {
+          "kind": "story",
+          "title": "Teacher Training",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "facilities",
+      "originalImageOccurrences": 21,
+      "distinctNonFooterImages": 12,
+      "duplicateImageOccurrences": 8,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Infrastructure",
+          "items": 8
+        },
+        {
+          "kind": "story",
+          "title": "Transport & Bus Routes",
+          "items": 1
+        },
+        {
+          "kind": "story",
+          "title": "ERP",
+          "items": 3
+        },
+        {
+          "kind": "story",
+          "title": "Smart board",
+          "items": 0
+        },
+        {
+          "kind": "documents",
+          "title": "Transport route information",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "student-council",
+      "originalImageOccurrences": 20,
+      "distinctNonFooterImages": 19,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "council",
+          "title": "Head students",
+          "items": 2
+        },
+        {
+          "kind": "council",
+          "title": "School captains",
+          "items": 3
+        },
+        {
+          "kind": "council",
+          "title": "House captains",
+          "items": 4
+        },
+        {
+          "kind": "council",
+          "title": "Vice captains",
+          "items": 4
+        },
+        {
+          "kind": "council",
+          "title": "Prefects",
+          "items": 3
+        },
+        {
+          "kind": "council",
+          "title": "Prefects",
+          "items": 2
+        }
+      ]
+    },
+    {
+      "slug": "faqs",
+      "originalImageOccurrences": 0,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 0,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "faq",
+          "title": "Frequently asked questions",
+          "items": 20
+        },
+        {
+          "kind": "documents",
+          "title": "Still have a question?",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "admission-policy",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 2,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Application information",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Guidelines for filling the online application form",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Minority Preference",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Admission for General Applicants",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "List of Documents",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Admission to Class XI (Science & Commerce)",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Age Criteria for Session 2026-27",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Age Criteria for Session 2027-28",
+          "items": 0
+        },
+        {
+          "kind": "story",
+          "title": "Subjects offered in Class XI (2026-27) ANNEXURE",
+          "items": 0
+        },
+        {
+          "kind": "table",
+          "title": "Published fee structure · 2026–27",
+          "items": 0
+        },
+        {
+          "kind": "table",
+          "title": "Published fee structure · 2027–28",
+          "items": 0
+        },
+        {
+          "kind": "documents",
+          "title": "Admission documents",
+          "items": 2
+        }
+      ]
+    },
+    {
+      "slug": "programmes",
+      "originalImageOccurrences": 13,
+      "distinctNonFooterImages": 6,
+      "duplicateImageOccurrences": 6,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Learning philosophy",
+          "items": 4
+        },
+        {
+          "kind": "story",
+          "title": "Course Overview",
+          "items": 2
+        }
+      ]
+    },
+    {
+      "slug": "assessment-pattern",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 1,
+      "sections": [
+        {
+          "kind": "prose",
+          "title": "Promotion to the next class",
+          "items": 0
+        },
+        {
+          "kind": "documents",
+          "title": "Assessment documents",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "academic-calendar",
+      "originalImageOccurrences": 5,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 5,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "documents",
+          "title": "Academic planner 2026–27",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "holiday-calendar",
+      "originalImageOccurrences": 5,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 5,
+      "originalPdfLinks": 1,
+      "sections": [
+        {
+          "kind": "documents",
+          "title": "Holiday calendar",
+          "items": 1
+        }
+      ]
+    },
+    {
+      "slug": "booklist",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 16,
+      "sections": [
+        {
+          "kind": "documents",
+          "title": "Class-wise booklists",
+          "items": 16
+        }
+      ]
+    },
+    {
+      "slug": "curriculum",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 15,
+      "sections": [
+        {
+          "kind": "documents",
+          "title": "Class-wise curriculum",
+          "items": 15
+        }
+      ]
+    },
+    {
+      "slug": "buzz",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "videos",
+          "title": "School Buzz videos",
+          "items": 11
+        }
+      ]
+    },
+    {
+      "slug": "gallery",
+      "originalImageOccurrences": 237,
+      "distinctNonFooterImages": 236,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "albums",
+          "title": "School activity albums",
+          "items": 22
+        }
+      ]
+    },
+    {
+      "slug": "careers-join-us",
+      "originalImageOccurrences": 2,
+      "distinctNonFooterImages": 1,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Work with us",
+          "items": 1
+        },
+        {
+          "kind": "values",
+          "title": "Published positions",
+          "items": 3
+        },
+        {
+          "kind": "prose",
+          "title": "How to apply",
+          "items": 0
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "originalImageOccurrences": 1,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 1,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "contacts",
+          "title": "School contact information",
+          "items": 4
+        }
+      ]
+    },
+    {
+      "slug": "about-us",
+      "originalImageOccurrences": 0,
+      "distinctNonFooterImages": 0,
+      "duplicateImageOccurrences": 0,
+      "decorativeImageOccurrencesRemoved": 0,
+      "originalPdfLinks": 0,
+      "sections": [
+        {
+          "kind": "story",
+          "title": "Lexicon — Beyond Borders",
+          "items": 1
+        },
+        {
+          "kind": "documents",
+          "title": "Discover our school",
+          "items": 3
+        }
+      ]
+    }
+  ],
+  "sourceGitBlobs": {
+    "vision-mission-values": "edf6d4c28a023c420c8b5ff0819ee0bdc01953a0",
+    "leadership": "0af7fad85441ba5a576d9cbae620ed7ab80a34e0",
+    "awards-and-recognition": "a993abbbfb393282f8018301c16eb73f7f2ae808",
+    "faculty": "9200b0ab11e8ff9777cbae7cba1198d7bf75c47f",
+    "media": "9102095768892839e3efd627a212e1a2dd0e64b3",
+    "mandatory-disclosure/general-information-2": "79ce751917650137297cd5a17abe39c18c5d4bb5",
+    "mandatory-disclosure/important-documents": "4d4791a85fad10f7c6506be571be1defc7acb025",
+    "mandatory-disclosure/information": "a7a5f8f7cfe307f501d2296c1c86e34074320173",
+    "mandatory-disclosure/staff": "9f9b52f0623e7db90ecc63e2a2fcf2eaae20e65b",
+    "mandatory-disclosure/school-infrastructure": "bf636763ac253db10c39b7f61dd3f8987167ec60",
+    "mandatory-disclosure/mandatory-disclosure-2": "06f28464c7e3a2ed822ac72215cc7c01005c1e81",
+    "lexicon-edge": "9c27d4ff25c4f5b7cdb0818c74358d0b5d4233a6",
+    "facilities": "b56ad193b4965fdee9816d73a11d3380f8863e40",
+    "student-council": "00f759ba2fe3491c5f6426c19620e7bd4add4a73",
+    "faqs": "36b01001d4c9917a2949392ee0a442e9b8e5e74f",
+    "admission-policy": "6fcf172d17c78056a6776de343437e317051d8b6",
+    "programmes": "87ce9f70035577fe1f813964e2da567e65a71b0b",
+    "assessment-pattern": "f9aaa9eece2fb0b3d8d285e05c390ad77438d734",
+    "academic-calendar": "7a0698733be3e90093301127e23857d76fddca81",
+    "holiday-calendar": "49254fc866e915369f2c011ccac89a25ec4b59bd",
+    "booklist": "c7a3deb179b3604a99f2d13740ee59fac49f1f39",
+    "curriculum": "22ddda85afe1eb770bfa48ca6583b194712deb62",
+    "buzz": "7ccd0c4dee81b0331320f80422bfe79a326000d7",
+    "gallery": "280d08cdc843134257c4813fb73fefd145bf65ff",
+    "careers-join-us": "db24a28bd992eb558fcc17643fe708f31b44da69",
+    "contact": "c541beb89ec2b78d946e99861b32db76e98c7ea9",
+    "about-us": "9de9f2598de0f41750665c4da6a218a8334d37eb"
+  },
+  "recoveredAcademicCalendar": "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/TLSH_ACADEMIC-PLANNER-_2026-27.pdf",
+  "recoveredBuzzVideos": 11,
+  "recoveredPressLinks": 127,
+  "externalImageReferences": [
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/4-1.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/5-1.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Monisha-Sharma.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Mr.-Abdul-Nasir-Shaikh.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Mr.-Pankaj-Sharma.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Mr.-S.D.-Sharma.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Mrs.-Anju-Luthra.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Mrs.-Petronella-Eates.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/WhatsApp-Image-2022-12-29-at-1.54.42-PM.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/WhatsApp-Image-2023-01-05-at-2.05.54-PM.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/WhatsApp-Image-2023-01-05-at-5.06.51-PM.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-1-5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-10-1-298x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-10-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-10-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-11-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-11-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-11-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-12-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-12-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-12-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-13-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-13-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-14-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-15-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-16-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-17-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-2-5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-4-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-5-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-5-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-5-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-6-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-6-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-6-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-6-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-7-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-7-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-7-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-7-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-8-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-8-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-8-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-9-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-9-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/1-9-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-1-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-10-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-11-320x227.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-12-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-13-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-14-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-15-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-16-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-17-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-18-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-19-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-2-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-2-320x232.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-2-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-20-320x185.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-21-320x200.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-3-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-3-309x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-3-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-4-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-4-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-4-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-5-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-5-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-5-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-6-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-6-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-7-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-8-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/2-9-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-10-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-11-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-3-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-4-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-6-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-7-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-8-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/3-9-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/4-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/4-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/4-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/4-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-10-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-10-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-11-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-12-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-3-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-4-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-5-320x237.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-6-320x218.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-6-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-7-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-7-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-8-295x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-8-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/5-9-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-2-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-3-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-4-308x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-4-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-5-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-6-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-6-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-7-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-7-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-8-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/6-9-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/7-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/7-2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/7-3-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/7-8-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/7-9-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Buzz-Feb-26-1160x654.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/PHOTO-1-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture10-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture11-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture11-320x213.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture12-1-319x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture13-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture14-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture15-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture23-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture24-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture25-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture26-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture4-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture5-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture8-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture9-1-320x240.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Picture9-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/Times-School-Survey-2024-800x499-1.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/05/e-Shield-1-scaled.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/06/course-2.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/06/course.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/1.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/2.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/41a1ae6d-26d0-451e-8e75-b03f01f2ed70-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/48-1.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/49.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/4f513008-8d2b-4434-a6bf-e7a00ba32edd-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/50-1.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/52.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/54.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/55.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/56.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/57.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/59920908-e267-4ec7-9e19-ef21427a6c09-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/5f514da0-bca7-4af3-9a5e-15c0eeea97b2-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/60.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/62.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/63.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/64.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/65.png",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/83c23094-c079-40b0-a13d-a444cc47438a-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG-20260410-WA0005-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG-20260410-WA0008-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG-20260410-WA0009-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG-20260410-WA0011-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG20260615112128-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG20260615112152-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG20260615112209-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG20260615112440-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_092705-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_092716-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_092737-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_092834-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_093455-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_093531-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_111745-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_111912-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_111928-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/IMG_20260615_111931-320x240.jpg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.23-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.24-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.24-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.25-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.25-2-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.25-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.26-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.27-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-04-11-at-10.00.27-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.24.54-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.24.54-2-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.24.54-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.05-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.06-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.06-e1784192474850-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.07-1-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.07-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/WhatsApp-Image-2026-07-16-at-08.26.08-320x240.jpeg",
+    "https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2026/07/c7bb3bf8-b421-4e94-a652-726643a75851-320x240.jpg"
+  ]
+}
