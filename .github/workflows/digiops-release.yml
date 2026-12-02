@@ -59,6 +59,20 @@ jobs:
         run: php tools/check-campus-images.php
       - name: Verify campus contact directories
         run: php tools/check-campus-contacts.php
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Hadapsar for nested staging
+        working-directory: webhdp
+        env:
+          NEXT_PUBLIC_BASE_PATH: /lexiconschoolgroup/webhdp
+        run: |
+          npm install --no-audit --no-fund
+          node scripts/unpack-assets.mjs
+          npm run check
+          npm run typecheck
+          npm run build
+          node scripts/check-staging-export.mjs
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php
@@ -97,7 +111,19 @@ jobs:
           curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/assets/styles/apply-now-premium.css > /dev/null
           curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/assets/scripts/apply-now-premium.js > /dev/null
           curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/build/assets/app.js > /dev/null
-          echo "PHP staging path and split-root smoke test passed"
+          campus=http://127.0.0.1:8765/lexiconschoolgroup/webhdp
+          curl -fsS "$campus/" > "$tmp/campus.html"
+          grep -q 'Hadapsar' "$tmp/campus.html"
+          for route in contact/ programmes/ mandatory-disclosure/general-information-2/ search/; do
+            curl -fsS "$campus/$route" > "$tmp/campus-page.html"
+            grep -q 'Hadapsar' "$tmp/campus-page.html"
+          done
+          asset=$(grep -oE '/lexiconschoolgroup/webhdp/_next/[^" ]+\.js' "$tmp/campus.html" | head -1 || true)
+          test -n "$asset"
+          curl -fsS "http://127.0.0.1:8765$asset" > /dev/null
+          curl -fsS "$campus/api/health.php" | grep -q '"campus":"hadapsar"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/nonexistent/")" = 404
+          echo "PHP group and Hadapsar staging smoke tests passed"
       - name: Upload DigiOps deployable artifact
         uses: actions/upload-artifact@v4
         with:

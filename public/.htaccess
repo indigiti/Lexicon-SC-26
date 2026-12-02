@@ -1,6 +1,8 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.php
 RewriteEngine On
+# The independent campus has its own static directory index and 404.
+RewriteRule ^webhdp(?:/|$) - [L]
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]

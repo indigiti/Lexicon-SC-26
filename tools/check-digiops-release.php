@@ -4,6 +4,11 @@ $release = dirname(__DIR__) . '/release';
 $required = [
     'RELEASE.json',
     'public/index.php',
+    'public/webhdp/index.html',
+    'public/webhdp/404.html',
+    'public/webhdp/contact/index.html',
+    'public/webhdp/api/health.php',
+    'public/webhdp/.htaccess',
     'public/.htaccess',
     'public/router.php',
     'public/build/assets/app.css',
@@ -25,6 +30,13 @@ foreach (['app', 'content', 'storage', '.git', '.env'] as $forbidden) {
         fwrite(STDERR, "Private resource copied to web root: $forbidden\n");
         exit(1);
     }
+}
+foreach (['app','content','backend','node_modules','asset-packs','.env','.git'] as $forbidden) {
+    if (file_exists($release . '/public/webhdp/' . $forbidden)) throw new RuntimeException('Campus source exposed: ' . $forbidden);
+}
+$campus = (string) file_get_contents($release . '/public/webhdp/index.html');
+if (!str_contains($campus, '/lexiconschoolgroup/webhdp/_next/') || !str_contains($campus, '/lexiconschoolgroup/webhdp/contact/')) {
+    throw new RuntimeException('Campus export is missing its staging base path');
 }
 $index = (string) file_get_contents($release . '/public/index.php');
 if (!str_contains($index, "private_html/lexiconschoolgroup")

@@ -47,6 +47,13 @@ try {
     }
     if (is_dir($out)) clearPackageDirectory($out);
     copyPackageDirectory($root . '/public', $out . '/public');
+    // Only generated public output enters the group staging webroot.
+    if (!is_file($root . '/webhdp/out/index.html') || !is_dir($root . '/webhdp/out/_next')) {
+        throw new RuntimeException('Build Hadapsar with NEXT_PUBLIC_BASE_PATH=/lexiconschoolgroup/webhdp before packaging');
+    }
+    copyPackageDirectory($root . '/webhdp/out', $out . '/public/webhdp');
+    $campusRules = "Options -Indexes -MultiViews\nDirectoryIndex index.html\nErrorDocument 404 /lexiconschoolgroup/webhdp/404.html\n";
+    if (file_put_contents($out . '/public/webhdp/.htaccess', $campusRules) === false) throw new RuntimeException('Campus rules cannot be written');
     copyPackageDirectory($root . '/app', $out . '/private/app');
     copyPackageDirectory($root . '/content', $out . '/private/content');
 
@@ -74,7 +81,7 @@ PHP;
     $release = [
         'schema' => 'DIGIOPS-BUILD/1',
         'name' => 'LexiconSchoolGroup',
-        'version' => '0.4.0-staging-review',
+        'version' => '0.4.1-staging-review',
         'path' => '/lexiconschoolgroup/',
         'public' => 'public',
         'private' => 'private',
