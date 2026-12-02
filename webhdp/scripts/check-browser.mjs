@@ -13,6 +13,22 @@ await page.locator('#prev').click();await page.waitForFunction(()=>document.quer
 for(let i=0;i<4;i++){await page.locator('.ascent-tabs button').nth(i).click();assert.equal(await page.locator('#ascent').getAttribute('data-chapter'),String(i));assert.equal(await page.locator('.journey-shot.active').count(),1);assert.equal(await page.locator('.scene-'+i).evaluate(x=>getComputedStyle(x).opacity),'1');}
 const compact=await page.locator('#ascent').boundingBox();assert(compact&&compact.height<(device==='desktop'?900:1050),device+' compact journey height '+JSON.stringify(compact));
 await page.locator('#ascent').screenshot({path:path.join(output,device+'-compact-journey.png'),animations:'disabled'});
+
+const strokes=await page.evaluate(()=>{
+  const sections=['#hero','#purpose','#ascent','#about','#learning'];
+  return sections.map(selector=>{
+    const section=document.querySelector(selector);
+    const group=section?.querySelector(selector==='#ascent'?'.scene-3 g[stroke]':'.brand-art g[stroke],.brand-art svg > path[stroke]');
+    const shape=group?.tagName.toLowerCase()==='g'?group.querySelector('path,ellipse,circle,line'):group;
+    const art=group?.closest('.brand-art');
+    return {selector,alpha:group?Number(getComputedStyle(group).opacity):0,width:shape?parseFloat(getComputedStyle(shape).strokeWidth):0,artAlpha:art?Number(getComputedStyle(art).opacity):0};
+  });
+});
+for(const s of strokes){assert.equal(s.alpha,.5,s.selector+' decorative stroke opacity');assert(s.width>=2,s.selector+' decorative stroke width');assert.equal(s.artAlpha,1,s.selector+' art wrapper opacity');}
+const intro=await page.locator('.compact-home #about > .container').boundingBox();
+assert(intro&&intro.width>viewport.width*.7&&Math.abs(intro.x-(viewport.width-intro.width)/2)<4,device+' about section should be centered '+JSON.stringify(intro));
+console.log('STROKE PASS',device,JSON.stringify(strokes));
+
 console.log('COMPACT MOTION PASS',device,Math.round(compact.height)+'px', 'all 4 chapters and slider');
 
 // Explicit controls, independent of static visual layout checks.

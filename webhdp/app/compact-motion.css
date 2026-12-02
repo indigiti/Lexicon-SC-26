@@ -410,3 +410,65 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
 .compact-home.motion-enabled .purpose h2 span:not(.lit){color:#606183}.compact-home .hero .hero-content h1{font:600 clamp(72px,9.3vw,138px)/.91 Arial,Helvetica,sans-serif;letter-spacing:-.07em}.compact-home .hero .hero-content h1 em{font-family:Georgia,serif;font-weight:400}.compact-home .hero .camera img{border-radius:0}.compact-home .hero .hero-content .mask{overflow:hidden}.compact-home .hero .hero-bottom .round{display:grid}.compact-home .hero .hero-content .eyebrow{color:#ffcfba}.compact-home .ascent h2,.compact-home .ascent h3{color:var(--navy)}.compact-home .ascent h3{color:var(--chapter)}.compact-home .ascent-photo{min-width:0}.compact-home .hero .hero-content .secondary{border-color:#ffffff9c}.compact-home .hero .hero-content .primary{background:white;color:#2f3080}.compact-home .hero .hero-content .primary:hover{background:#fff0e9}.compact-home .ascent .container{position:relative;z-index:2}.compact-home .purpose h2 span{display:inline}.compact-home .hero .chapter{border-radius:0}.compact-home .hero .round:focus-visible{outline-color:#fff}.home-support .btn.gold{background:#2f3080;color:white}.home-support .testimonials-light{background:radial-gradient(ellipse at 15% 20%,#fff3ed,transparent 60%),#f1f1f8}.home-support .section .eyebrow{color:#2f3080}
 @media(max-width:760px){.compact-home .hero .hero-content h1{font-size:clamp(44px,12vw,68px)}.compact-home .hero{min-height:600px}.compact-home .hero .round{width:36px;height:36px}.compact-home .hero .hero-bottom{gap:8px}.compact-home .hero .hero-content .primary,.compact-home .hero .hero-content .secondary{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.compact-home .hero .hero-content.reveal .mask span{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* 0.3.1 — stronger decorative strokes. Keep artwork behind all text and controls.
+   Apply opacity once per stroke group, not at every nested layer.
+   Filled leaves, ribbons and particles retain their original treatment. */
+.compact-home { --art-stroke: 3px; --art-alpha: .5; }
+.compact-home .brand-art,
+.compact-home .brand-art.compact-art { opacity: 1 !important; }
+.compact-home .brand-art .far-plane,
+.compact-home .brand-art .near-plane,
+.compact-home .hero .threads { opacity: 1; }
+.compact-home .brand-art svg g[stroke]:not([stroke="none"]),
+.compact-home .threads g[stroke]:not([stroke="none"]) { opacity: var(--art-alpha); stroke-opacity: 1; }
+.compact-home .brand-art svg g[stroke]:not([stroke="none"]) :is(path,ellipse,circle,line,polyline,polygon),
+.compact-home .threads g[stroke]:not([stroke="none"]) :is(path,ellipse,circle,line,polyline,polygon) {
+  stroke-width: var(--art-stroke);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 1;
+  stroke-opacity: 1;
+}
+.compact-home .brand-art svg > :is(path,ellipse,circle,line,polyline,polygon)[stroke]:not([stroke="none"]) {
+  stroke-width: var(--art-stroke);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--art-alpha);
+  stroke-opacity: 1;
+}
+/* Hero artwork is stronger without obscuring the photographic caption. */
+.compact-home .hero { --art-stroke: 2.5px; }
+.compact-home .hero .threads { --art-stroke: 3px; }
+/* Reset the legacy .intro grid on the outer section; its inner grid owns layout. */
+.compact-home .intro { display: block; grid-template-columns: none; gap: 0; }
+.compact-home .intro > .container { width: min(1320px, calc(100% - 112px)); margin-inline: auto; }
+.compact-home .intro .intro-layout { position: relative; }
+.compact-home .purpose h2,
+.compact-home .purpose-foot,
+.compact-home .intro-layout > div:first-child,
+.compact-home .ascent-copy { position: relative; isolation: isolate; }
+.compact-home .purpose h2::before,
+.compact-home .purpose-foot::before,
+.compact-home .intro-layout > div:first-child::before {
+  content: ""; position: absolute; inset: -14px -18px; z-index: -1;
+  background: radial-gradient(ellipse at center, #ffffffd9 0%, #ffffff99 55%, transparent 82%);
+  pointer-events: none;
+}
+.compact-home .ascent-copy::before {
+  background: radial-gradient(ellipse at 46% 47%, #fffffff0 0%, #ffffffb3 52%, transparent 82%);
+}
+@media (max-width:1100px) {
+  .compact-home .intro > .container { width: calc(100% - 64px); }
+}
+@media (max-width:760px) {
+  .compact-home { --art-stroke: 2.5px; }
+  .compact-home .intro > .container { width: calc(100% - 40px); }
+  .compact-home .hero { --art-stroke: 2px; }
+  .compact-home .hero .threads { --art-stroke: 2.5px; }
+  .compact-home .purpose h2::before,
+  .compact-home .purpose-foot::before,
+  .compact-home .intro-layout > div:first-child::before { inset: -8px; }
+}
