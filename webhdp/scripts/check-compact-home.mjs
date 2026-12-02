@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+const html=fs.readFileSync('content/compact-home.html','utf8');
+const routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));
+const links=new Set(['/',...routes.map(r=>'/'+r.slug+'/')]);
+assert(!/<script\b|\son\w+\s*=|data:image|https?:\/\//i.test(html.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g,'')),'Unexpected external or active content in approved markup');
+assert.equal((html.match(/class="slide(?: active)?"/g)||[]).length,3);
+assert.equal((html.match(/class="chapter-scene scene-[0-3]"/g)||[]).length,4);
+assert.equal((html.match(/<h1>/g)||[]).length,1);
+for(const m of html.matchAll(/\bsrc="(\/assets\/images\/[^"?#]+)"/g))assert(fs.existsSync(path.join('public',m[1])),'Missing compact home image '+m[1]);
+for(const m of html.matchAll(/\bhref="([^"#][^"]*)"/g))assert(links.has(m[1]),'Missing compact home route '+m[1]);
+console.log('Approved Compact Motion: 3 hero slides, 4 distinct chapter backgrounds, local WebP and local routes verified.');

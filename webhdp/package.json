@@ -1,11 +1,11 @@
 {
   "name": "lexicon-hadapsar",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/unpack-assets.mjs && next dev",
     "build": "node scripts/unpack-assets.mjs && next build && node scripts/package-static.mjs",
-    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs",
+    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs",
     "typecheck": "tsc --noEmit",
     "recover-media": "node scripts/recover-media.mjs",
     "check:browser": "node scripts/check-browser.mjs"

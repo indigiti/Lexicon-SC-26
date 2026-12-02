@@ -1,0 +1,6 @@
+'use client';
+import {useState} from 'react';
+import testimonials from '@/content/testimonials.json';
+import {sitePath} from '@/lib/site-path';
+import {ChevronLeft,ChevronRight} from 'lucide-react';
+export function SchoolStories(){const [current,setCurrent]=useState(0);const t=testimonials[current];return <section className="section testimonials-light" aria-labelledby="stories-heading"><div className="wrap"><div className="eyebrow"><span/> PARENT VOICES</div><h2 id="stories-heading">What parents say about us.</h2><div className="quote"><div aria-hidden="true" style={{font:'60px Georgia',color:'#ad2024',lineHeight:1}}>“</div><blockquote>{t.quote}</blockquote><strong>{t.name}</strong><div className="qcontrols"><button className="round" aria-label="Previous testimonial" type="button" onClick={()=>setCurrent((current+testimonials.length-1)%testimonials.length)}><ChevronLeft size={19}/></button><span aria-live="polite">{current+1} / {testimonials.length}</span><button className="round" aria-label="Next testimonial" type="button" onClick={()=>setCurrent((current+1)%testimonials.length)}><ChevronRight size={19}/></button></div></div><a className="editorial-link" href={sitePath('/contact/')}>Connect with our school ↗</a></div></section>}
