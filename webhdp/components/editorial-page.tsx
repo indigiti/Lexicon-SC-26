@@ -1,3 +1,5 @@
+import {AwardCards} from './award-cards';
+import {awardViews} from '@/lib/award-view';
 import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,FileText,GraduationCap,ImageIcon,Mail,MapPin,Phone,ShieldCheck,Trophy,UserRound,Users} from 'lucide-react';
 import {sitePath} from '@/lib/site-path';
 import {contentHtml,resolveImage,type PageExperience,type Section,type MediaItem,type LinkItem,type Album,type CardItem} from '@/lib/page-experience';
@@ -13,7 +15,7 @@ function Block({section:s,source}:{section:Section;source:string}){const cards=(
  case 'gallery':return <PhotoGallery items={((s.items||[]) as MediaItem[]).map(resolveImage)} source={source}/>;
  case 'story':{const photos=((s.items||[]) as MediaItem[]).map(resolveImage);return <div className={'editorial-story '+(photos.length?'with-media':'')}><Prose html={s.html}/>{photos.length>0&&<PhotoGallery items={photos} source={source} compact/>}</div>}
  case 'profiles':return <div className="profile-list">{cards.map((c,i)=><article key={c.title} className="profile-card"><MediaCard image={c.image} title={c.title} portrait/><div className="profile-content"><h3>{c.title}</h3><details open={i===0}><summary>Biography &amp; achievements</summary><Prose html={c.html}/></details></div></article>)}</div>;
- case 'awards':return <div className="editorial-card-grid awards-grid">{cards.map(c=><article key={c.title} className="editorial-card"><MediaCard image={c.image} title={c.title}/><div className="editorial-card-body"><h3>{c.title}</h3><Prose html={c.html}/>{c.image&&!resolveImage(c.image).src&&c.image.original&&<a className="editorial-link" href={c.image.original} target="_blank" rel="noopener noreferrer">Original photograph <ArrowUpRight size={15}/></a>}</div></article>)}</div>;
+ case 'awards':return <AwardCards items={awardViews(cards)}/>;
  case 'council':return <div className="editorial-card-grid council-grid">{cards.map((c,i)=><article key={c.title+'-'+i} className="editorial-card"><MediaCard image={c.image} title={c.name||c.title} portrait/><div className="editorial-card-body"><p className="card-kicker">{c.title}</p><h3>{c.name}</h3></div></article>)}</div>;
  case 'values':case 'contacts':return <div className="editorial-card-grid value-grid">{cards.map((c,i)=>{const Icon=s.kind==='contacts'?[MapPin,Phone,Mail,ShieldCheck][i%4]:BookOpen;return <article key={c.title} className="editorial-card editorial-card-body"><span className="resource-icon"><Icon size={23}/></span><h3>{c.title}</h3><Prose html={c.html}/>{c.href&&<a className="editorial-link" href={sitePath(c.href)}> {c.href.startsWith('tel:')?'Call now':c.href.includes('google.com')?'Get directions':'View details'} <ArrowUpRight size={16}/></a>}</article>})}</div>;
  case 'table':return <div className="editorial-table" tabIndex={0} role="region" aria-label={s.title+' table; scroll horizontally if needed'}><Prose html={s.html}/></div>;

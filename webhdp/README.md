@@ -35,3 +35,6 @@ Decorative stroke groups use 50% opacity, 3px non-scaling strokes on desktop and
 
 ### 0.3.2 — bold decorative linework
 User-approved adjustment to 12px desktop / 10px mobile non-scaling SVG strokes at 85% opacity throughout the Compact Motion homepage. Brand colours, filled decorative elements, text scrims, compact layout and reduced-motion behaviour remain unchanged. Browser assertions require the exact new widths and opacity.
+
+### 0.3.3 — visual polish
+Homepage artwork remains 12px desktop/10px mobile, with 5% stroke opacity. Parent voices use a compact excerpt, original full testimonial on demand and accessible manual selection. Student voices replace the legacy black background with a local school-photo poster and an opt-in YouTube privacy-enhanced player using the two original video IDs; external playback depends on YouTube. Recognition tiles show images only (accessible labels remain). Awards share bounded image frames, text underneath and a native detail dialog. Shared editorial image containers are constrained and browser checks audit image containment and card text intersections on every route. 

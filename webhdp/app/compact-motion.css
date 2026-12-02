@@ -414,7 +414,7 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
 /* 0.3.1 — stronger decorative strokes. Keep artwork behind all text and controls.
    Apply opacity once per stroke group, not at every nested layer.
    Filled leaves, ribbons and particles retain their original treatment. */
-.compact-home { --art-stroke: 12px; --art-alpha: .85; }
+.compact-home { --art-stroke: 12px; --art-alpha: .05; }
 .compact-home .brand-art,
 .compact-home .brand-art.compact-art { opacity: 1 !important; }
 .compact-home .brand-art .far-plane,

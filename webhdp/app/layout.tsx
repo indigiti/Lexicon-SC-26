@@ -5,6 +5,7 @@ import './campus-experience.css';
 import './campus-gallery.css';
 import './editorial-pages.css';
 import './compact-motion.css';
+import './visual-polish.css';
 import {RecognitionStrip} from '@/components/recognition-strip';
 import {MobileActions} from '@/components/mobile-actions';
 import {Header} from '@/components/header';
