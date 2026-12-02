@@ -7,6 +7,15 @@ const pages=['index.html','search/index.html','parents/index.html','ask/index.ht
 let count=0;
 for(const file of pages){
   const html=fs.readFileSync(path.join('out',file),'utf8');
+  for(const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)){
+    for(const candidate of match[1].split(',')){
+      const url=candidate.trim().split(/\s+/)[0];
+      if(!url.startsWith('/'))continue;
+      assert(url.startsWith(base+'/'),file+' srcset escapes staging: '+url);
+      assert(fs.existsSync(path.join('out',url.slice(base.length+1))),file+' missing srcset '+url);
+      count++;
+    }
+  }
   for(const match of html.matchAll(/(?:href|src|poster)=["'](\/(?!\/)[^"'#?]*)/gi)){
     const url=match[1];
     assert(url.startsWith(base+'/'),file+' escapes staging: '+url+' near '+html.slice(Math.max(0,match.index-100),match.index+160));
