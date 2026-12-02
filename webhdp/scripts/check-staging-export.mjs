@@ -9,7 +9,7 @@ for(const file of pages){
   const html=fs.readFileSync(path.join('out',file),'utf8');
   for(const match of html.matchAll(/(?:href|src|poster)=["'](\/(?!\/)[^"'#?]*)/gi)){
     const url=match[1];
-    assert(url.startsWith(base+'/'),file+' escapes staging: '+url);
+    assert(url.startsWith(base+'/'),file+' escapes staging: '+url+' near '+html.slice(Math.max(0,match.index-100),match.index+160));
     const target=path.join('out',url.slice(base.length+1));
     assert(fs.existsSync(target),file+' missing '+url);
     count++;

@@ -14,9 +14,9 @@ import {PlatformLinks} from '@/components/platform-links';
 import {LearningPath} from '@/components/learning-path';
 import {SchoolPublications} from '@/components/school-publications';
 import {responsiveHome} from '@/lib/responsive-home';
-import {pageCanonical} from '@/lib/seo';
+import {canonicalMetadata} from '@/lib/seo';
 import {SchoolStories} from '@/components/school-stories';
-export const metadata={alternates:{canonical:pageCanonical('')}};
+export const metadata={...canonicalMetadata('')};
 export default function Home(){
  const html=fs.readFileSync(path.join(process.cwd(),'content/compact-home.html'),'utf8');
  const legacy=resolvedHomeHtml(fs.readFileSync(path.join(process.cwd(),'content/home.html'),'utf8'));
