@@ -10,7 +10,7 @@ execFileSync('python3',[path.join(root,'tools/restore-campus-source.py'),campus]
 const target=path.join(root,campus), source=path.join(root,'webhdp'), templates=path.join(root,'campus-engine');
 const site=JSON.parse(fs.readFileSync(path.join(target,'content/site.json'),'utf8'));
 const copy=(name)=>{const to=path.join(target,name);fs.mkdirSync(path.dirname(to),{recursive:true});fs.cpSync(path.join(source,name),to,{recursive:true});};
-for(const dir of ['app','components','lib','php','scripts'])fs.rmSync(path.join(target,dir),{recursive:true,force:true});
+for(const dir of ['app','components','lib','php','scripts','out','.next'])fs.rmSync(path.join(target,dir),{recursive:true,force:true});
 for(const name of ['package.json','tsconfig.json','postcss.config.mjs','components/ui','components/header.tsx','components/mobile-actions.tsx','components/editorial-page.tsx','components/page-interactions.tsx','components/values-wheel.tsx','components/video-library.tsx','components/award-cards.tsx','components/search-panel.tsx','components/ask-lexicon.tsx','components/resource-centre.tsx','components/campus-explorer.tsx','components/integrations','lib/site-path.ts','lib/content.ts','lib/page-experience.ts','lib/award-view.ts','lib/navigation.ts','lib/utils.ts','lib/platform-content.ts','app/globals.css','app/legacy-design.css','app/campus-experience.css','app/campus-gallery.css','app/editorial-pages.css','app/compact-motion.css','app/visual-polish.css','app/platform.css','app/integrations.css','php/api','scripts/package-static.mjs','scripts/recover-media.mjs'])copy(name);
 const edit=(name,fn)=>{const p=path.join(target,name);fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8')));};
 const code=campus==='webwag'?'WAG':'KLN';
