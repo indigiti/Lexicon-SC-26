@@ -1,4 +1,9 @@
 import type {Metadata} from 'next';
+import integrations from '@/config/integrations.json';
+import routes from '@/content/routes.json';
+import {sitePath} from '@/lib/site-path';
+import {IntegrationRouteGuard} from '@/components/integrations/route-guard';
+import './integrations.css';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-600.css';
 import '@fontsource/playfair-display/latin-400.css';
@@ -15,5 +20,5 @@ import {RecognitionStrip} from '@/components/recognition-strip';
 import {MobileActions} from '@/components/mobile-actions';
 import {Header} from '@/components/header';
 import {Footer} from '@/components/footer';
-export const metadata:Metadata={title:{default:'The Lexicon School, Hadapsar',template:'%s | The Lexicon School, Hadapsar'},description:'Explore academics, admissions, campus life and school information at The Lexicon School, Hadapsar.',...(productionOrigin?{metadataBase:new URL(productionOrigin)}:{}),robots:{index:!!productionOrigin,follow:!!productionOrigin},openGraph:{type:'website',siteName:'The Lexicon School, Hadapsar'}};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main id="main-content">{children}</main><RecognitionStrip/><Footer/><MobileActions/></body></html>}
+export const metadata:Metadata={title:{default:'The Lexicon School, Hadapsar',template:'%s | The Lexicon School, Hadapsar'},description:'Explore academics, admissions, campus life and school information at The Lexicon School, Hadapsar.',...(productionOrigin?{metadataBase:new URL(productionOrigin)}:{}),robots:{index:!!productionOrigin,follow:!!productionOrigin},openGraph:{type:'website',siteName:'The Lexicon School, Hadapsar'},...(productionOrigin&&integrations.enabled?{verification:{google:integrations.verification.google||undefined,other:{...(integrations.verification.bing?{'msvalidate.01':integrations.verification.bing}:{}),...(integrations.verification.meta?{'facebook-domain-verification':integrations.verification.meta}:{})}}}:{})};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main id="main-content">{children}</main><RecognitionStrip/><Footer/><MobileActions/><div id="lexicon-privacy-controls" className="lx-consent-host" hidden/><script id="lexicon-integration-config" type="application/json" dangerouslySetInnerHTML={{__html:JSON.stringify({...integrations,basePath:process.env.NEXT_PUBLIC_BASE_PATH||'',routes:['/',...routes.map(r=>'/'+r.slug+'/'),'/parents/','/explore/','/ask/','/search/']}).replace(/</g,'\\u003c')}}/><script id="lexicon-integration-engine" defer src={sitePath('/assets/integrations/engine.js')}/><IntegrationRouteGuard/></body></html>}

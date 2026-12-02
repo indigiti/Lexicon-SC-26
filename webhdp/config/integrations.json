@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "campus": "hadapsar",
+  "enabled": true,
+  "scrm": {
+    "enabled": true,
+    "origin": "https://stage.digiti.in",
+    "embedId": "a14b1cbb-8a03-462e-8a7c-da88197828da",
+    "campaignId": "",
+    "pages": "all",
+    "excludePages": []
+  },
+  "googleTagManager": {
+    "enabled": false,
+    "containerId": "",
+    "reviewed": false
+  },
+  "googleAnalytics": {
+    "enabled": false,
+    "measurementId": ""
+  },
+  "googleAds": {
+    "enabled": false,
+    "conversionId": "",
+    "applyClickLabel": ""
+  },
+  "metaPixel": {
+    "enabled": false,
+    "pixelId": "",
+    "reviewed": false
+  },
+  "microsoftClarity": {
+    "enabled": false,
+    "projectId": "",
+    "maskingReviewed": false
+  },
+  "linkedin": {
+    "enabled": false,
+    "partnerId": "",
+    "reviewed": false
+  },
+  "verification": {
+    "google": "",
+    "bing": "",
+    "meta": ""
+  },
+  "privacy": {
+    "revision": 1,
+    "allowStagingMarketing": false,
+    "adultConsentRequired": true,
+    "remarketingEnabled": false,
+    "marketingPages": [
+      "/",
+      "/contact/",
+      "/admission-policy/"
+    ],
+    "consentDays": 180
+  }
+}
