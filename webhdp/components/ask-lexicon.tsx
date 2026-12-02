@@ -1,0 +1,12 @@
+'use client';
+import {useState} from 'react';
+import {Search,ArrowUpRight,Sparkles} from 'lucide-react';
+export type SearchEntry={title:string;href:string;text:string};
+const stop=new Set(['the','a','an','is','are','can','i','my','to','how','do','does','of','for','what','where','and','in','please','me','school','lexicon']);
+function words(s:string){return [...new Set((s.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>1&&!stop.has(w)))]}
+function rank(entries:SearchEntry[],q:string){const w=words(q);if(!w.length)return [];return entries.map(e=>{const title=words(e.title),body=words(e.text);return {...e,score:w.reduce((n,x)=>n+(title.includes(x)?5:0)+(body.includes(x)?1:0),0)}}).filter(e=>e.score>0).sort((a,b)=>b.score-a.score).slice(0,5)}
+export function AskLexicon({entries}:{entries:SearchEntry[]}){
+ const [query,setQuery]=useState(''),[submitted,setSubmitted]=useState('');
+ const results=rank(entries,submitted);
+ return <div className="ask-panel"><div className="ask-intro"><Sparkles size={25}/><p>Search published school information. Answers are source excerpts, not generated advice. Please do not enter a student's name, date of birth or other personal information.</p></div><form onSubmit={e=>{e.preventDefault();setSubmitted(query.trim())}}><label htmlFor="ask-query">Your school question</label><div className="ask-input"><input id="ask-query" value={query} maxLength={200} onChange={e=>setQuery(e.target.value)} placeholder="Where can I find the Class XII curriculum?"/><button className="btn gold" type="submit"><Search size={18}/> Find information</button></div></form><div className="ask-suggestions">{['Admission age criteria','Academic calendar','Transport facilities','Class XII curriculum'].map(q=><button key={q} type="button" onClick={()=>{setQuery(q);setSubmitted(q)}}>{q}</button>)}</div><div aria-live="polite">{submitted&&<h2>{results.length?'Relevant school information':'No matching information found'}</h2>}{results.map((r,i)=><article className="ask-result" key={r.href+i}><h3>{r.title}</h3><p>{r.text.length>480?r.text.slice(0,480).replace(/\s+\S*$/,'')+'…':r.text}</p><a className="editorial-link" href={r.href}>Read source <ArrowUpRight size={15}/></a></article>)}</div><p className="platform-note">Confirm time-sensitive policies, fees and availability with the school office. This local search sends no queries to an external AI service.</p></div>
+}

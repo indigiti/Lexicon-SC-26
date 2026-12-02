@@ -1,0 +1,3 @@
+import {ArrowUpRight,BookOpen,Compass,Sparkles} from 'lucide-react';
+import {sitePath} from '@/lib/site-path';
+export function PlatformLinks(){return <section className="section platform-links"><div className="wrap"><div className="eyebrow">DISCOVER MORE</div><h2>Your school, at your fingertips.</h2><div className="parent-resource-links">{([['Parent resources','parents',BookOpen],['Explore our campus','explore',Compass],['Ask Lexicon','ask',Sparkles]] as const).map(([label,slug,Icon])=><a className="platform-panel" key={slug} href={sitePath('/'+slug+'/')}><Icon size={30}/><strong>{label}</strong><ArrowUpRight size={19}/></a>)}</div></div></section>}

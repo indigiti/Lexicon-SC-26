@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const base='/lexiconschoolgroup/webhdp';
 const routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));
-const pages=['index.html','search/index.html','404.html',...routes.map(r=>r.slug+'/index.html')];
+const pages=['index.html','search/index.html','parents/index.html','ask/index.html','explore/index.html','404.html',...routes.map(r=>r.slug+'/index.html')];
 let count=0;
 for(const file of pages){
   const html=fs.readFileSync(path.join('out',file),'utf8');

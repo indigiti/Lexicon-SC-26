@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+import {ArrowUpRight,ChevronLeft,ChevronRight} from 'lucide-react';
+import type {MediaItem} from '@/lib/page-experience';
+import {sitePath} from '@/lib/site-path';
+export type CampusArea={title:string;html:string;photos:MediaItem[]};
+export function CampusExplorer({areas}:{areas:CampusArea[]}){
+ const [active,setActive]=useState(0),[photo,setPhoto]=useState(0);const a=areas[active];const images=a.photos.filter(x=>x.src);const current=images[photo];return <div className="campus-explorer"><div className="platform-tabs" role="group" aria-label="Campus area">{areas.map((item,i)=><button type="button" key={i} aria-pressed={i===active} onClick={()=>{setActive(i);setPhoto(0)}}>{item.title}</button>)}</div><div className="platform-two campus-view"><div><div className="campus-view-image">{current?<img src={current.src} alt={a.title+' — school source photograph '+(photo+1)} width={current.width} height={current.height}/>:<p>Explore the published information for this facility.</p>}</div>{images.length>1&&<div className="voice-controls"><button type="button" aria-label="Previous campus photo" onClick={()=>setPhoto((photo+images.length-1)%images.length)}><ChevronLeft/></button><span aria-live="polite">{photo+1} / {images.length}</span><button type="button" aria-label="Next campus photo" onClick={()=>setPhoto((photo+1)%images.length)}><ChevronRight/></button></div>}</div><div className="platform-panel"><h2>{a.title}</h2><div className="editorial-prose" dangerouslySetInnerHTML={{__html:a.html}}/><a className="editorial-link" href={sitePath('/facilities/')}>Full facilities information <ArrowUpRight size={16}/></a></div></div><p className="platform-note">Photographic campus explorer using supplied school images; a true 360° tour requires panoramic footage.</p></div>
+}

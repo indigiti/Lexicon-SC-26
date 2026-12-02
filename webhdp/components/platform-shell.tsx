@@ -1,0 +1,2 @@
+import {sitePath} from '@/lib/site-path';
+export function PlatformShell({title,intro,children}:{title:string;intro:string;children:React.ReactNode}){return <div className="platform-page"><header className="platform-hero"><div className="wrap"><nav aria-label="Breadcrumb"><a href={sitePath('/')}>Home</a> / {title}</nav><div className="eyebrow">THE LEXICON SCHOOL · HADAPSAR</div><h1>{title}</h1><p>{intro}</p></div></header><div className="wrap platform-body">{children}</div></div>}

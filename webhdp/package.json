@@ -1,14 +1,16 @@
 {
   "name": "lexicon-hadapsar",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "private": true,
   "scripts": {
     "dev": "node scripts/unpack-assets.mjs && next dev",
-    "build": "node scripts/unpack-assets.mjs && next build && node scripts/package-static.mjs",
-    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs",
+    "build": "node scripts/unpack-assets.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs",
+    "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs && node scripts/check-publishing.mjs && node scripts/check-platform-source.mjs",
     "typecheck": "tsc --noEmit",
     "recover-media": "node scripts/recover-media.mjs",
-    "check:browser": "node scripts/check-browser.mjs"
+    "check:browser": "node scripts/check-browser.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "draft:import": "node scripts/import-draft.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -21,7 +23,9 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.3.0",
-    "lucide-react": "^0.468.0"
+    "lucide-react": "^0.468.0",
+    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/playfair-display": "^5.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",

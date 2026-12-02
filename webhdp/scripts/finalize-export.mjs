@@ -1,0 +1,7 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import path from 'node:path';
+const origin='https://hadapsar.lexiconedu.in';const enabled=process.env.LEXICON_PRODUCTION_ORIGIN===origin&&!process.env.NEXT_PUBLIC_BASE_PATH&&process.env.LEXICON_PRODUCTION_APPROVED==='yes';
+const routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));const all=['',...routes.map(r=>r.slug),'parents','explore','ask','search'];
+for(const slug of all){const html=fs.readFileSync(path.join('out',slug,'index.html'),'utf8');assert(html.includes('<html'));if(!enabled)assert(/name="robots" content="[^"]*noindex/.test(html),'Preview not noindex: '+slug);}
+fs.writeFileSync('out/robots.txt',enabled?'User-agent: *\nDisallow: /api/\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
+if(enabled){const urls=all.filter(s=>s!=='search'&&s!=='ask').map(s=>'<url><loc>'+origin+(s?'/'+s+'/':'/')+'</loc></url>');fs.writeFileSync('out/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('')+'</urlset>\n');}else if(fs.existsSync('out/sitemap.xml'))fs.unlinkSync('out/sitemap.xml');
+for(const forbidden of ['staff','content','backend','.git','node_modules','asset-packs'])assert(!fs.existsSync('out/'+forbidden),'Private source exposed: '+forbidden);console.log('Export indexing:',enabled?'approved production':'disabled for preview');
