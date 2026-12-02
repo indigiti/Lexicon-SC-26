@@ -17,3 +17,7 @@ From `webhdp/`, create a venv, install `backend/requirements.txt`, set a strong 
 ## DigiOps group staging preview
 
 The group DigiOps workflow builds a separate export using `NEXT_PUBLIC_BASE_PATH=/lexiconschoolgroup/webhdp`, validates exported paths, and includes only `out/` in `release/public/webhdp/`. Deploy the normal `digiops-release` artifact to the existing LexiconSchoolGroup application. Preview at https://stage.digiti.in/lexiconschoolgroup/webhdp/. The independent Hadapsar workflow still builds with no base path for eventual subdomain hosting. Never deploy the staging export at a subdomain root. The optional AI backend is not included in the public artifact.
+
+## Light experience update
+
+MILE-inspired parent journey switcher, quick actions, FAQ accordions, light theme, layered CSS motion and bounded parallax. Motion is disabled for reduced-motion users and parallax is disabled for coarse pointers. Uses supplied campus imagery only; no stock media, external animation runtime or dark-mode preference. Both staging and root exports use the same route helper.
