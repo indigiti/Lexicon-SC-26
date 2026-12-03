@@ -47,3 +47,12 @@ jobs:
             curl --fail --silent --show-error "http://127.0.0.1:8765${path}" -o /tmp/lexicon-page.html
             grep -q '</html>' /tmp/lexicon-page.html
           done
+          curl --fail --silent --show-error http://127.0.0.1:8765/ -o /tmp/lexicon-group-home.html
+          for logo in hadapsar kalyani-nagar wagholi; do
+            grep -q "/assets/images/brand/campuses/${logo}-light.png" /tmp/lexicon-group-home.html
+            curl --fail --silent --show-error "http://127.0.0.1:8765/assets/images/brand/campuses/${logo}-light.png" -o /dev/null
+          done
+          grep -q '/assets/images/brand/lexicon-schools-light.png' /tmp/lexicon-group-home.html
+          grep -q 'group-premium.css' /tmp/lexicon-group-home.html
+          grep -q 'future-ready generation' /tmp/lexicon-group-home.html
+          curl --fail --silent --show-error http://127.0.0.1:8765/assets/styles/group-premium.css -o /dev/null

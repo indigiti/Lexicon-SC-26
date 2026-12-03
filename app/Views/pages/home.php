@@ -1,22 +1,72 @@
-<section class="hero-section" id="top"><div class="container-xl hero-grid"><div class="hero-copy"><div class="section-label">The Lexicon Schools</div><h1>A stronger<br/>tomorrow for<br/>every child.</h1><p>Academic excellence. Real-world learning.<br/>Values for life.</p><div class="hero-actions"><a class="btn btn-lexicon" href="#schools">Explore Our Schools ↗</a><a class="btn btn-outline-lexicon" href="/lex360">Discover LEX360</a></div></div><div class="hero-visual"><img alt="Student in a classroom" decoding="async" height="924" src="/assets/images/home/hero-student.webp" width="1344"/></div></div><div class="container-xl stats-row"><div><strong>3</strong><span>Pune campuses</span></div><div><strong>CBSE</strong><span>Affiliated school communities</span></div><div><strong>Since 2006</strong><span>The wider Lexicon education journey</span></div><div><strong>16,000+</strong><span>Students and growing</span></div></div></section><section class="container-xl" id="lex360"><div class="lex360-panel maximus-rings"><div class="lex360-copy"><div class="lex360-brand"><span class="dash"></span>LEX360</div><h2><span class="value-learning">Learning</span>, <span class="value-growing">Growing</span>,<br class="lex360-desktop-break"/> <span class="value-innovating">Innovating</span> and <span class="value-excelling">Excelling</span><br class="lex360-desktop-break"/> in Every Dimension.</h2><p>LEX360 brings together academic excellence, real-world exposure, and a focus on the whole child — inspired by the Lexicon Schools’ belief in Learning, Growing, Innovating and Excelling.</p><a class="btn btn-outline-light custom-outline" href="/lex360">Explore LEX360 ↗</a></div><div class="orbit-wrap"><div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div><a class="orbit-center" href="/lex360" aria-label="Explore the LEX360 learning framework"><strong>LEX360</strong><span>Learning, Growing,<br/>Innovating and Excelling</span></a><a class="pillar pillar-1" href="/lex360#lexicore" aria-label="Explore LexiCore academic excellence"><div class="pillar-icon orange">✥</div><div class="pillar-text"><b>Learn</b><strong>LexiCore</strong><span>Academic Excellence</span></div></a><a class="pillar pillar-2" href="/lex360#lexifit" aria-label="Explore LexiFit health and wellbeing"><div class="pillar-icon mint">♡</div><div class="pillar-text"><b>Move</b><strong>LexiFit</strong><span>Health &amp; Wellbeing</span></div></a><a class="pillar pillar-3" href="/lex360#lexiexpression" aria-label="Explore LexiExpression arts and culture"><div class="pillar-icon rose">✧</div><div class="pillar-text"><b>Express</b><strong>LexiExpression</strong><span>Arts, Communication &amp; Culture</span></div></a><a class="pillar pillar-4" href="/lex360#lexithrive" aria-label="Explore LexiThrive personal growth"><div class="pillar-icon violet">♧</div><div class="pillar-text"><b>Grow</b><strong>LexiThrive</strong><span>Personal Growth &amp; Values</span></div></a><a class="pillar pillar-5" href="/lex360#lexiinnovate" aria-label="Explore LexiInnovate technology and future skills"><div class="pillar-icon sky">◉</div><div class="pillar-text"><b>Create</b><strong>LexiInnovate</strong><span>Technology &amp; Future Skills</span></div></a><a class="lex360-bottom-card left" href="/lex360#lexiconnect" aria-label="Explore LexiConnect"><span class="emoji">⌘</span><span><b>LexiConnect</b><small>Beyond the Classroom</small></span></a><a class="lex360-bottom-card right" href="/lex360#lexitrack" aria-label="Explore LexiTrack"><span class="emoji">▥</span><span><b>LexiTrack</b><small>Growth Made Visible</small></span></a></div></div></section>
-<section class="schools-section" id="schools"><div class="container-xl">
-  <div class="schools-heading-row"><div><div class="section-label">Our Schools</div><h2>3 Campuses.<br/>1 Vision.</h2></div>
-    <p>Shared values. Distinct personalities.<br/>Choose the environment that fits your child best.</p></div>
-  <div class="row">
-  <?php foreach (content('schools') as $school): ?>
-    <div class="col col-4">
-      <a class="school-card school-card-link" href="/schools/<?= e($school['slug']) ?>" aria-label="Explore <?= e($school['name']) ?>">
-        <img src="<?= e($school['cardImage'] ?? $school['image']) ?>" alt="<?= e($school['name']) ?> main entrance" width="320" height="158" loading="lazy" decoding="async">
-        <div class="school-card-body"><div>
-          <h3><?= e($school['name']) ?></h3>
-          <p><?= e($school['grades']) ?> · <?= e($school['board']) ?></p>
-          <p class="school-identifiers">CBSE affiliation: <strong><?= e($school['affiliation']) ?></strong></p>
-          <p class="school-identifiers">UDISE: <strong><?= e($school['udise']) ?></strong></p>
-        </div><span class="circle-arrow" aria-hidden="true">→</span></div>
-      </a>
+
+<?php
+$groupSchools = array_column(content('schools'), null, 'slug');
+$groupLogos = ['hadapsar'=>'hadapsar-light.png','kalyani-nagar'=>'kalyani-nagar-light.png','wagholi'=>'wagholi-light.png'];
+$groupPillars = [
+ ['LexiCore','Academic excellence','lexicore','book-open','#30347f'],
+ ['LexiFit','Health & wellbeing','lexifit','heart','#08783e'],
+ ['LexiExpression','Arts & communication','lexiexpression','music','#b11d28'],
+ ['LexiThrive','Personal growth & values','lexithrive','sprout','#7950a2'],
+ ['LexiInnovate','Technology & future skills','lexiinnovate','bulb','#235b9e'],
+ ['LexiConnect','Beyond the classroom','lexiconnect','users','#087b79'],
+ ['LexiTrack','Growth made visible','lexitrack','chart','#ad520e'],
+];
+?>
+<section class="group-hero" id="top">
+  <div class="group-hero-media"><img src="/assets/images/home/hero-student.webp" alt="Student in a classroom" width="1344" height="924" fetchpriority="high" decoding="async"></div>
+  <div class="group-shell group-hero-inner">
+    <div class="group-hero-copy">
+      <p class="group-kicker">THE LEXICON SCHOOLS · PUNE</p>
+      <h1>A holistic CBSE education for a <em>future-ready generation.</em></h1>
+      <p>Three campuses. One shared vision. Academic excellence, wellbeing, creativity and real-world learning through LEX360.</p>
+      <div class="group-buttons"><a class="group-button" href="#schools">Explore Our Schools <span aria-hidden="true">→</span></a><a class="group-button group-button-outline" href="/about#story">Discover Our Story <span aria-hidden="true">↗</span></a></div>
     </div>
+  </div>
+</section>
+<section class="group-discovery" id="schools">
+  <div class="group-shell group-discovery-grid">
+    <div class="group-section-intro"><p class="group-kicker">OUR SCHOOLS IN PUNE</p><h2>Discover a Lexicon School near you.</h2><p>Shared values. Distinct school communities. Explore the campus that fits your family.</p><a class="group-link" href="/admissions#schools">Compare our schools →</a></div>
+    <?php foreach ($groupLogos as $slug=>$logo): $school=$groupSchools[$slug]; ?>
+      <article class="group-campus-card" data-campus="<?= e($slug) ?>">
+        <a href="/schools/<?= e($slug) ?>" class="group-campus-photo" aria-label="Explore <?= e($school['name']) ?>">
+          <img src="<?= e($school['cardImage'] ?? $school['image']) ?>" alt="<?= e($school['name']) ?> campus entrance" width="320" height="158" loading="lazy" decoding="async">
+          <span class="group-campus-location"><?= e($school['short']) ?> · Pune</span>
+        </a>
+        <div class="group-campus-body">
+          <a href="/schools/<?= e($slug) ?>" class="group-campus-brand"><img src="/assets/images/brand/campuses/<?= e($logo) ?>" alt="<?= e($school['name']) ?> — Believe in Yourself" width="240" height="104" loading="lazy" decoding="async"></a>
+          <h3><?= e($school['name']) ?></h3>
+          <p><?= e($school['grades']) ?> · CBSE</p>
+          <div class="group-campus-links"><a href="/schools/<?= e($slug) ?>">Campus overview</a><a href="<?= e($school['website']) ?>">School website ↗</a></div>
+        </div>
+      </article>
+    <?php endforeach; ?>
+  </div>
+</section>
+<section class="group-learning" id="lex360"><div class="group-shell group-learning-grid">
+  <div class="group-section-intro"><p class="group-kicker">THE LEXICON DIFFERENCE</p><h2>LEX<span>360</span></h2><p>Our holistic educational framework connects learning, growing, innovating and excelling.</p><a class="group-link" href="/lex360">Explore LEX360 →</a></div>
+  <div class="group-pillar-grid">
+  <?php foreach ($groupPillars as [$name,$description,$anchor,$icon,$color]): ?>
+    <a class="group-pillar" href="/lex360#<?= e($anchor) ?>" style="--pillar-color:<?= e($color) ?>">
+      <span class="group-pillar-icon" aria-hidden="true">
+      <?php $paths=['book-open'=>'M3 5c4-1 7 0 9 3 2-3 5-4 9-3v14c-4-1-7 0-9 3-2-3-5-4-9-3z M12 8v14','heart'=>'M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12z','music'=>'M9 18V5l12-2v13 M9 18a3 3 0 1 1-3-3h3 M21 16a3 3 0 1 1-3-3h3','sprout'=>'M12 22V12 M12 14C3 14 2 7 3 3c6 0 9 4 9 11 M12 11c0-5 4-8 9-8 1 5-2 10-9 10','bulb'=>'M9 18h6 M9 21h6 M8 15c-2-2-3-4-3-6a7 7 0 0 1 14 0c0 2-1 4-3 6l-1 3H9z','users'=>'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4a4 4 0 0 1 0 8 M20 21v-2a4 4 0 0 0-3-4','chart'=>'M3 3v18h18 M7 16l5-5 4 3 5-7 M17 7h4v4']; ?>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="<?= e($paths[$icon]) ?>"/></svg></span>
+      <strong><?= e($name) ?></strong><small><?= e($description) ?></small>
+    </a>
   <?php endforeach; ?>
   </div>
+</div></section>
+<section class="group-shell group-impact-strip" aria-label="The Lexicon Schools at a glance">
+  <div><strong>3</strong><span>Campuses in Pune</span></div><div><strong>CBSE</strong><span>Affiliated schools</span></div><div><strong>Since 2006</strong><span>Lexicon education journey</span></div><div><strong>7 pillars</strong><span>LEX360 framework</span></div>
+</section>
+<section class="group-stories" id="latest"><div class="group-shell group-stories-grid">
+  <div class="group-section-intro"><p class="group-kicker">LIFE AT LEXICON</p><h2>Lexicon Stories.</h2><p>Highlights and experiences across our school communities.</p><a class="group-link" href="/achievements">View achievements →</a></div>
+  <article><img src="/assets/images/achievements/ach-featured-main.webp" alt="Lexicon recognition" loading="lazy" decoding="async"><div><small>Recognition</small><h3>A legacy of learning.</h3><a href="/achievements#highlights">Explore highlights →</a></div></article>
+  <article><img src="/assets/images/achievements/ach-moment2.webp" alt="Education conclave" loading="lazy" decoding="async"><div><small>Thought leadership</small><h3>Ideas that move education forward.</h3><a href="/achievements#moments">Explore milestones →</a></div></article>
+  <article><img src="/assets/images/lex360/lex-innovate-main.webp" alt="Learning through innovation" loading="lazy" decoding="async"><div><small>LEX360</small><h3>Learning to create what's next.</h3><a href="/lex360#lexiinnovate">Discover LexiInnovate →</a></div></article>
+</div></section>
+<section class="group-admission-band" id="admissions"><div class="group-shell group-admission-inner">
+  <div><p class="group-kicker">YOUR LEXICON JOURNEY</p><h2>Begin their next chapter.</h2><p>Explore current admission information, eligibility and availability with your chosen school.</p></div>
+  <div class="group-buttons"><a class="group-button group-button-white" href="/apply-now">Apply Now →</a><a class="group-button group-button-outline" href="/book-a-visit">Book a Campus Visit</a><a class="group-button group-button-outline" href="/admissions#schools">Compare Our Schools</a></div>
 </div></section>
 <section class="impact-section" id="impact"><div class="container-xl"><div class="row align-center"><div class="col col-5"><img alt="Student writing at a desk" class="impact-image" decoding="async" height="591" src="/assets/images/home/impact-student.webp" width="1008"/></div><div class="col col-7 impact-copy"><div class="section-label">Our Impact</div><h2>Learning that<br/>evolves with every child.</h2><p>From early years to senior school, we meet children where they are and help them grow into confident, compassionate and capable individuals — ready for the future.</p></div></div><div class="stage-grid"><div><b>Early Years</b><span>Belong · Explore · Express</span></div><div><b>Primary</b><span>Foundation · Curiosity · Confidence</span></div><div><b>Middle School</b><span>Connect · Question · Create</span></div><div><b>Senior School</b><span>Lead · Innovate · Make an Impact</span></div></div></div></section><section class="testimonial-section" id="voices"><div class="container-xl testimonial-grid"><div><div class="section-label">Parent Voices</div><h2>What families<br/>notice.</h2><p>Real experiences from parents across our school communities.</p></div><div class="quotes-wrap">
   <article class="quote-card review-card">
@@ -33,8 +83,6 @@
   </article>
   <a class="story-link" href="/achievements#parents"><span>→</span>Read<br/>More Stories</a>
 </div></div></section>
-<section class="home-editorial-section" id="latest"><div class="container-xl"><div class="section-label">Latest From Lexicon</div><div class="editorial-head"><h2>Highlights worth sharing.</h2><a href="/achievements">View all recognition →</a></div><div class="editorial-grid"><article><img alt="Lexicon recognition" src="/assets/images/achievements/ach-featured-main.webp"/><div><small>Recognition</small><h3>A legacy of learning. A record of excellence.</h3><a href="/achievements#highlights">Read highlight →</a></div></article><article><img alt="Education conclave" src="/assets/images/achievements/ach-moment2.webp"/><div><small>Thought Leadership</small><h3>Ideas that move education forward.</h3><a href="/achievements#moments">Explore milestone →</a></div></article><article><img alt="Students learning through innovation" src="/assets/images/lex360/lex-innovate-main.webp"/><div><small>LEX360</small><h3>Learning to create what’s next.</h3><a href="/lex360#lexiinnovate">Discover LexiInnovate →</a></div></article></div></div></section>
 <section class="home-editorial-section warm" id="hear-from-us"><div class="container-xl"><div class="section-label">Hear From Us</div><div class="editorial-head"><h2>Leadership perspectives.</h2><a href="/about#leadership">Meet our leadership →</a></div><div class="leadership-quotes"><article><img alt="Lexicon leadership" src="/assets/images/about/about-leader3.webp"/><blockquote>Education should expand a child’s possibilities — not narrow them to marks alone.</blockquote><a href="/about#leadership">Our philosophy →</a></article><article><img alt="Lexicon education leadership" src="/assets/images/about/about-leader7.webp"/><blockquote>Great schools make learning visible in confidence, character and capability.</blockquote><a href="/about#educators">Our educators →</a></article></div></div></section>
 <section class="home-editorial-section" id="insights"><div class="container-xl"><div class="section-label">Insights</div><div class="editorial-head"><h2>From the Lexicon journal.</h2><a href="/achievements#media">Explore all →</a></div><div class="blog-grid"><article><small>Parent Guide</small><h3>How to choose the right learning environment for your child.</h3><p>Start with values, classroom experience, wellbeing and the way progress is made visible.</p><a href="/admissions#schools">Choose a school →</a></article><article><small>Learning</small><h3>Why a whole-child framework matters beyond academics.</h3><p>LEX360 connects academic foundations with wellness, expression, growth and innovation.</p><a href="/lex360">Read about LEX360 →</a></article><article><small>Admissions</small><h3>A clear, parent-friendly path from enquiry to application.</h3><p>Compare campuses, check eligibility, prepare documents and book a campus visit.</p><a href="/admissions">Admission guide →</a></article></div></div></section>
 <section class="parent-portal-cta container-xl" aria-label="Existing parents"><div><div class="section-label">For Existing Parents</div><h2>Your school. Your updates.</h2><p>Choose your campus to find the current parent ERP login information and school support contacts.</p></div><a class="btn btn-lexicon" href="/parent-portal">Parent ERP Access ↗</a></section>
-<section class="container-xl" id="admissions"><div class="admission-banner maximus-rings"><div><div class="admission-label"><span></span>Admissions 2026–27</div><h2>Begin their next chapter.</h2><p>We’re now accepting applications for the 2026–27 academic year.<br/>Schedule a campus visit and experience the Lexicon difference.</p></div><div class="admission-actions"><a class="btn apply-btn" href="/apply-now">Apply Now ↗</a><div><a href="/book-a-visit">Book a Campus Visit</a><span>|</span><a href="/enquire">Speak to Our Team</a></div></div><span class="decor-dot"></span></div></section>
