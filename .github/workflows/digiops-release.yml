@@ -112,6 +112,18 @@ jobs:
             webwag/content/media-recovery-report.json
             webkln/content/media-recovery-report.json
           if-no-files-found: warn
+      - name: Apply and validate shared campus SEO
+        run: |
+          set -euo pipefail
+          for campus in webhdp webwag webkln; do
+            NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/$campus" node tools/campus-seo.mjs "$campus"
+          done
+          node tools/check-campus-seo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus-seo-audit
+          path: seo-audit/
+          if-no-files-found: error
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php
