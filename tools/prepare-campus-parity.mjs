@@ -58,6 +58,8 @@ const recognition=page('awards-and-recognition').sections.filter(s=>s.kind==='aw
 const videos=home.sections.filter(s=>s.kind==='videos').flatMap(s=>s.items||[]).filter(v=>/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(v.href)).map((v,i)=>({id:new URL(v.href).searchParams.get('v'),title:'School-published student video '+(i+1)}));
 assert(videos.length>0);
 write('content/parity-media.json',JSON.stringify({photos:selected,recognition,videos},null,2));
+const highlights=[...new Map([...homeHtml.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>\s*<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>[plain(m[1]),{title:plain(m[1]),body:plain(m[2])}])).values()];
+write('content/campus-highlights.json',JSON.stringify(highlights,null,2));
 for(const p of ['components/compact-motion.tsx','components/admission-guide.tsx','components/learning-path.tsx','components/parent-hub.tsx','components/school-stories.tsx','components/student-voices.tsx','components/recognition-strip.tsx','components/campus-gallery.tsx','components/platform-links.tsx','lib/responsive-home.ts','lib/seo.ts','scripts/responsive-media.mjs','scripts/finalize-export.mjs','lib/publishing.ts','components/school-publications.tsx'])copy(p);
 let k=0;
 let compact=fs.readFileSync(path.join(hdp,'content/compact-home.html'),'utf8').replace(/<img\b[^>]*>/gi,tag=>{
@@ -88,5 +90,21 @@ fs.copyFileSync(path.join(root,'campus-engine/scripts/recover-media.mjs'),path.j
 edit('lib/seo.ts',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin));
 edit('scripts/finalize-export.mjs',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin).replace("'parents','explore','ask','search'];","'parents','explore','ask','search',..."+JSON.stringify(Object.keys(site.aliases))+"];"));
 edit('package.json',s=>{const p=JSON.parse(s);p.scripts.build='node scripts/upgrade-campus-media.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs';return JSON.stringify(p,null,2)+'\n'});
+// Supply responsive variants to all reused gallery, award and learning components.
+write('lib/campus-responsive.ts',"import variants from '@/content/responsive-media.json';\nimport {sitePath} from '@/lib/site-path';\nconst base=process.env.NEXT_PUBLIC_BASE_PATH||'';\nexport function campusSrcSet(src:string){const key=base&&src.startsWith(base+'/')?src.slice(base.length):src;const set=(variants as Record<string,string>)[key];return set?.split(', ').map(s=>sitePath(s)).join(', ');}\n");
+// The generated variant manifest is replaced by the build script before TypeScript compilation.
+write('content/responsive-media.json','{}');
+const images=['components/campus-gallery.tsx','components/learning-path.tsx','components/student-voices.tsx','components/video-library.tsx','components/visual-menu.tsx','components/recognition-strip.tsx','components/editorial-page.tsx','components/page-interactions.tsx','components/award-cards.tsx','components/campus-explorer.tsx'];
+for(const file of images)edit(file,src=>{
+ let changed=false;
+ const next=src.replace(/<img\b[^>]*>/g,tag=>{
+  const m=tag.match(/\bsrc=\{([^{}]+)\}/);
+  if(!m||tag.includes('srcSet=')||!(/^(?:sitePath\(|[A-Za-z_$][\w.$]*(?:\[[^\]]+\])?\.src|src$)/.test(m[1])))return tag;
+  changed=true;return tag.replace(m[0],m[0]+' srcSet={campusSrcSet('+m[1]+')} sizes="(max-width: 760px) 100vw, 50vw"');
+ });
+ if(!changed)return next;
+ const statement="import {campusSrcSet} from '@/lib/campus-responsive';\n";
+ return /^'use client';/.test(next)?next.replace("'use client';","'use client';\n"+statement):statement+next;
+});
 assert(json('config/integrations.json').campus===site.slug);
 console.log(campus+': verified age tables, '+documents.length+' checklist entries, '+testimonials.length+' testimonials, '+videos.length+' student videos and '+recognition.length+' award images; shared HDP motion and tools enabled');

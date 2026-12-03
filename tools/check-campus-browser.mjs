@@ -1,29 +1,74 @@
 import assert from 'node:assert/strict';
-import { chromium } from '../webhdp/node_modules/playwright/index.mjs';
+import fs from 'node:fs';
+import {chromium} from '../webhdp/node_modules/playwright/index.mjs';
+const output='campus-visual-audit';fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
+const origin='http://127.0.0.1:8765/lexiconschoolgroup/';
+const results=[];
 try{
- for(const [campus,name] of [['webwag','Wagholi'],['webkln','Kalyani Nagar']]){
-  for(const width of [390,768,1440]){
-   const context=await browser.newContext({viewport:{width,height:900}});
-   const page=await context.newPage();
-   const errors=[];
+ for(const width of [390,768,1440]){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  await context.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
+  const baseline=await context.newPage();
+  await baseline.goto(origin+'webhdp/',{waitUntil:'load'});
+  const reference=await baseline.locator('#hero').boundingBox();
+  assert(reference&&reference.height>200);
+  await baseline.screenshot({path:output+'/webhdp-'+width+'.png',animations:'disabled'});
+  await baseline.close();
+  for(const [campus,name] of [['webwag','Wagholi'],['webkln','Kalyani Nagar']]){
+   const page=await context.newPage(),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort());
-   const base='http://127.0.0.1:8765/lexiconschoolgroup/'+campus;
-   for(const route of ['/','/about-us/','/leadership/','/gallery/','/buzz/','/admission-policy/','/mandatory-disclosure/general-information-2/','/search/']){
-    const response=await page.goto(base+route,{waitUntil:'networkidle'});
+   const base=origin+campus;
+   const routeData=JSON.parse(fs.readFileSync(campus+'/content/routes.json','utf8'));
+   const routes=['/',...routeData.map(r=>'/'+r.slug+'/'),'/search/','/parents/','/ask/','/explore/'];
+   for(const route of routes){
+    const response=await page.goto(base+route,{waitUntil:'load'});
     assert.equal(response.status(),200,campus+route);
     assert((await page.title()).includes(name),campus+route+' wrong campus');
-    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
-    assert(overflow<=3,campus+route+' overflow '+overflow+' at '+width);
-    assert(await page.locator('main h1').count()>0,campus+route+' missing page title');
+    const metrics=await page.evaluate(async()=>{
+     const imgs=[...document.images].filter(i=>i.getClientRects().length&&i.getAttribute('src'));
+     await Promise.race([Promise.allSettled(imgs.map(i=>{i.loading='eager';return i.decode()})),new Promise(r=>setTimeout(r,3500))]);
+     return {overflow:document.documentElement.scrollWidth-innerWidth,broken:imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src')),remote:imgs.filter(i=>/^https?:/.test(i.getAttribute('src')||'')).map(i=>i.src),headings:[...document.querySelectorAll('main h1')].filter(i=>i.getClientRects().length).length};
+    });
+    assert(metrics.overflow<=3,campus+route+' overflow '+metrics.overflow+' at '+width);
+    assert.equal(metrics.headings,1,campus+route+' main h1 count');
+    assert.equal(metrics.broken.length,0,campus+route+' broken images '+metrics.broken);
+    assert.equal(metrics.remote.length,0,campus+route+' remote image');
+    if(route==='/'){
+     await page.locator('.compact-home.js').waitFor();
+     const hero=await page.locator('#hero').boundingBox();
+     assert(Math.abs(hero.width-reference.width)<=3,'Hero width differs from HDP');
+     assert(Math.abs(hero.height-reference.height)<=Math.max(60,reference.height*.15),'Hero height differs substantially from HDP');
+     await page.screenshot({path:output+'/'+campus+'-'+width+'.png',animations:'disabled'});
+     await page.locator('#next').click();assert.equal(await page.locator('.hero .chapter[aria-pressed=true]').getAttribute('data-slide'),'1');
+     await page.locator('.ascent-tabs button').nth(2).click();assert.equal(await page.locator('#ascent').getAttribute('data-chapter'),'2');
+     await page.getByRole('button',{name:'Next testimonial'}).click();
+     assert((await page.locator('.voice-person strong').innerText()).length>0);
+     assert(await page.locator('.recognition-track .recognition-item').count()>0);
+     if(width===1440){await page.getByRole('button',{name:'About Us',exact:true}).click();assert(await page.locator('.visual-menu-story img').isVisible());}
+    }
+    if(route==='/admission-policy/'){
+     const guide=page.locator('.admission-guide');
+     await guide.getByLabel('Academic session').selectOption('2027-28');
+     await guide.getByLabel('Class',{exact:true}).selectOption('Nursery');
+     await guide.getByLabel("Child's date of birth").fill('2024-07-01');
+     assert((await guide.locator('.eligibility-result').innerText()).includes('Within'));
+     await guide.getByLabel("Child's date of birth").fill('2023-07-01');
+     assert((await guide.locator('.eligibility-result').innerText()).includes('Outside'));
+     await guide.locator('.admission-checklist input').first().check();
+     assert((await guide.getByRole('status').innerText()).includes('1 of 11'));
+    }
+    if(route==='/search/'){
+     await page.locator('#search').fill('admission');
+     await page.getByRole('button',{name:'Search',exact:true}).click();
+     await page.locator('.search-result').first().waitFor();
+    }
+    assert.equal(errors.length,0,campus+route+' '+errors.join('; '));
+    results.push({campus,width,route,...metrics});
    }
-   await page.locator('#search').fill('admission');
-   await page.getByRole('button',{name:'Search',exact:true}).click();
-   await page.locator('.search-result').first().waitFor();
-   assert.equal(errors.length,0,errors.join('; '));
-   await context.close();
+   await page.close();
   }
+  await context.close();
  }
-}finally{await browser.close();}
-console.log('Both campus browser regression suites passed');
+}finally{await browser.close();fs.writeFileSync(output+'/results.json',JSON.stringify(results,null,2));}
+console.log('HDP layout parity and WAG/KLN full-route browser regression passed');

@@ -18,5 +18,11 @@ const defaults=JSON.parse(fs.readFileSync('out/api/integration-defaults.json','u
 assert.equal(defaults.campus,site.slug);
 assert.equal(defaults.enabled,false);
 assert(Object.values(defaults.providers).every(p=>p.enabled===false));
+const home=fs.readFileSync('out/index.html','utf8');
+for(const marker of ['compact-home','id="hero"','id="ascent"','parent-hub','learning-path','parent-voices','student-voices','recognition-strip','campus-gallery'])assert(home.includes(marker),'Missing HDP parity feature: '+marker);
+const admission=fs.readFileSync('out/admission-policy/index.html','utf8');
+assert(admission.includes('Age criteria checker')&&admission.includes('Document checklist'));
+assert.equal(JSON.parse(fs.readFileSync('content/admission-tools.json')).documents.length,11);
+assert(Object.keys(JSON.parse(fs.readFileSync('content/responsive-media.json'))).length>0,'No responsive variants');
 fs.writeFileSync('out/robots.txt','User-agent: *\nDisallow: /\n');
 console.log(campus+': '+new Set(all).size+' routes, campus and integration isolation verified');

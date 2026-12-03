@@ -20,7 +20,7 @@ jobs:
   release:
     name: Validate and package PHP split-webroot release
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -180,6 +180,12 @@ jobs:
           done
           node tools/check-campus-browser.mjs
           echo "PHP group and all three campus staging smoke tests passed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-parity-visual-audit
+          path: campus-visual-audit/
+          if-no-files-found: warn
       - name: Upload DigiOps deployable artifact
         uses: actions/upload-artifact@v4
         with:
