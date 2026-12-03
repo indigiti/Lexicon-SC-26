@@ -30,15 +30,17 @@ const entity={'@type':'School','@id':origin+'/#school',name:school.name,url:url(
 if(local.latitude!==null||local.longitude!==null){assert(Number.isFinite(local.latitude)&&Math.abs(local.latitude)<=90&&Number.isFinite(local.longitude)&&Math.abs(local.longitude)<=180&&local.verificationSource);entity.geo={'@type':'GeoCoordinates',latitude:local.latitude,longitude:local.longitude};}
 if(local.businessProfileUrl){assert(local.verificationSource&&/^https:\/\/(www\.google\.com\/maps\/|maps\.app\.goo\.gl\/|g\.page\/)/.test(local.businessProfileUrl));entity.sameAs=[local.businessProfileUrl];}
 const logo=site.logo;if(logo&&fs.existsSync(path.join(out,logo)))entity.logo=origin+logo;
-const report={campus:school.slug,production,routes:[],local:{coordinates:!!entity.geo,businessProfile:!!local.businessProfileUrl,source:'content/schools.json'}};
+const report={campus:school.slug,production,routes:[],entity,local:{coordinates:!!entity.geo,businessProfile:!!local.businessProfileUrl,source:'content/schools.json'}};
 const titles=new Set(), descriptions=new Set();
 const sitemap=[];
 function imageUrls(html){return [...new Set([...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>m[1].replaceAll('&amp;','&')).filter(s=>s.startsWith(base+'/assets/images/')&&/\.(webp|png|jpe?g)$/i.test(s)).map(s=>s.slice(base.length)).filter(s=>fs.existsSync(path.join(out,s))))];}
 for(const slug of all){
  const canonical=aliases[slug]||slug, page=getPage(canonical);
  const label=canonical?(page?.title||extras[canonical]||routes.find(r=>r.slug===canonical)?.title||canonical.replaceAll('-',' ')):'';
- const title=canonical?label+' | '+school.name:school.name+' | CBSE School in '+school.short+', Pune';
- const description=canonical?plain(page?.intro||'Explore '+label.toLowerCase()+' and published school information')+' — '+label+' at '+school.name+'.':school.name+' is a CBSE school in '+school.short+', Pune. Explore admissions, academics, campus facilities and contact information.';
+ const duplicateLabel=canonical&&routes.filter(r=>r.title===label).length>1;
+ const distinctLabel=duplicateLabel?label+' — '+canonical.replaceAll('/',' / ').replaceAll('-',' '):label;
+ const title=canonical?distinctLabel+' | '+school.name:school.name+' | CBSE School in '+school.short+', Pune';
+ const description=canonical?plain(page?.intro||'Explore '+label.toLowerCase()+' and published school information')+' — '+distinctLabel+' at '+school.name+'.':school.name+' is a CBSE school in '+school.short+', Pune. Explore admissions, academics, campus facilities and contact information.';
  const index=production&&!['ask','search'].includes(slug)&&!aliases[slug];
  const file=path.join(out,slug,'index.html');let html=fs.readFileSync(file,'utf8');
  const images=imageUrls(html),image=images[0]||logo;
