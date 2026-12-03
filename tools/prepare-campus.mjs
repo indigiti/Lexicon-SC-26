@@ -30,4 +30,5 @@ const known=new Set(routes.map(r=>r.slug));
 edit('lib/navigation.ts',s=>s.replace('export const navigation=','const originalNavigation=').replace(/;\s*$/,';')+'\nexport const navigation=originalNavigation.map(n=>({...n,items:n.items?.filter(([,slug])=>'+JSON.stringify([...known])+'.includes(slug))}));\n');
 for(const name of ['app','components','next.config.ts'])fs.cpSync(path.join(templates,name),path.join(target,name),{recursive:true});
 fs.writeFileSync(path.join(target,'content/engine-audit.json'),JSON.stringify({campus:site.slug,routes:routes.length,missingImageReferences:review.missing_image_urls.length},null,2));
+execFileSync('node',[path.join(root,'tools/prepare-campus-parity.mjs'),campus],{stdio:'inherit'});
 console.log('Prepared '+campus+' from '+routes.length+' captured non-home routes');
