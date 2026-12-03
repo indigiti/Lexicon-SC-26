@@ -201,3 +201,22 @@ function json_response(array $payload, int $status = 200): never
     echo json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     exit;
 }
+
+/** Published gallery inventory generated from the matching campus source packs. */
+function group_gallery(?string $campus = null): array
+{
+    $gallery = content('group-media');
+    $items = $campus === null ? array_merge(...array_values($gallery ?: [[]])) : ($gallery[$campus] ?? []);
+    return array_values(array_filter($items, static fn($p): bool => is_array($p) && isset($p['image'],$p['caption'],$p['campus'],$p['width'],$p['height']) && preg_match('~^/assets/images/group-gallery/[a-f0-9]{20}\\.webp$~', $p['image']) === 1));
+}
+function group_topic_photo(string $pattern, array $used = []): ?array
+{
+    foreach (group_gallery() as $photo) {
+        if (!in_array($photo['image'], $used, true) && preg_match($pattern, $photo['caption'])) return $photo;
+    }
+    return null;
+}
+function group_photo_card(array $photo, bool $eager = false): void
+{
+    ?><figure class="group-photo-card"><img src="<?= e($photo['image']) ?>" alt="<?= e($photo['caption'].' — '.$photo['campus']) ?>" width="<?= e($photo['width']) ?>" height="<?= e($photo['height']) ?>" loading="<?= $eager?'eager':'lazy' ?>" decoding="async"><figcaption><?= e($photo['caption']) ?> · <?= e($photo['campus']) ?></figcaption></figure><?php
+}

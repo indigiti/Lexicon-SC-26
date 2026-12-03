@@ -112,6 +112,21 @@ jobs:
             webwag/content/media-recovery-report.json
             webkln/content/media-recovery-report.json
           if-no-files-found: warn
+      - name: Import genuine campus gallery photos into Group website
+        run: |
+          node tools/prepare-group-media.mjs
+          node --check public/assets/scripts/group-media-quality.js
+          php tools/check-campus-images.php
+      - name: Browser audit every Group website route
+        run: node webhdp/scripts/check-group-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: group-page-visual-audit
+          path: |
+            group-visual-audit/
+            group-media-report.json
+          if-no-files-found: warn
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php

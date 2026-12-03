@@ -1,0 +1,59 @@
+// Browser-level regression of all public Group routes, including nested staging URLs.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawn} from 'node:child_process';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const base='/lexiconschoolgroup',origin='http://127.0.0.1:8768',url=origin+base;
+const output=path.join(root,'group-visual-audit');fs.mkdirSync(output,{recursive:true});
+const router=fs.readFileSync(path.join(root,'public/index.php'),'utf8');
+const routes=[...router.matchAll(/'(\/[^']*)'=>\['[a-z-]+','[^']+'\]/g)].map(x=>x[1]);
+for(const slug of ['wagholi','kalyani-nagar','hadapsar'])for(const suffix of ['','/transport','/academics','/academics/calendar','/academics/assessment','/academics/holidays'])routes.push('/schools/'+slug+suffix);
+const pages=[...new Set(routes)];assert.equal(pages.length,41,'Group route inventory changed; verify all routes before updating the baseline');
+const php=spawn('php',['-S','127.0.0.1:8768','-t','public','public/router.php'],{cwd:root,env:{...process.env,APP_BASE_PATH:base},stdio:'ignore'});
+const report=[],failures=[];
+let browser;
+try{
+ for(let i=0;i<30;i++){try{if((await fetch(url+'/api/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
+ browser=await chromium.launch({headless:true});
+ for(const [device,viewport] of [['desktop',{width:1440,height:960}],['tablet',{width:820,height:1080}],['mobile',{width:390,height:844}]]){
+  const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+  await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+  const page=await context.newPage();let errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const route of pages){
+   errors=[];
+   try{
+    const response=await page.goto(url+route,{waitUntil:'load',timeout:20000});
+    const metrics=await page.evaluate(async()=>{
+     for(const img of document.images)img.loading='eager';
+     await Promise.race([Promise.allSettled([...document.images].map(i=>i.decode())),new Promise(r=>setTimeout(r,2500))]);
+     const visible=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+     const header=document.querySelector('.group-site-header'),bar=document.querySelector('.group-utility'),nav=document.querySelector('.header-inner');
+     const rect=e=>e?.getBoundingClientRect();
+     const h=rect(header),b=rect(bar),n=rect(nav);
+     const localImages=[...document.images].filter(i=>visible(i)&&i.getAttribute('src')?.startsWith('/'));
+     const broken=localImages.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.getAttribute('src'));
+     const low=localImages.filter(i=>i.naturalWidth>0&&i.naturalWidth<500&&rect(i).width>i.naturalWidth*1.15).map(i=>({src:i.getAttribute('src'),actual:i.naturalWidth,display:Math.round(rect(i).width)}));
+     const h1=[...document.querySelectorAll('main h1')].filter(visible).length;
+     const main=rect(document.querySelector('main'));
+     const overflowElements=[...document.querySelectorAll('main *, .campus-nav *')].filter(e=>{if(!visible(e))return false;const r=rect(e);if(r.right<=innerWidth+4&&r.left>=-4)return false;for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){if(['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX))return false}return true}).slice(0,15).map(e=>({tag:e.tagName,classes:String(e.className).slice(0,160),left:Math.round(rect(e).left),right:Math.round(rect(e).right),width:Math.round(rect(e).width)}));
+     return {headerOK:!!(h&&b&&n&&Math.abs(b.left-h.left)<2&&Math.abs(b.width-h.width)<2&&n.top>=b.bottom-1&&h.bottom>=n.bottom-1&&n.right<=innerWidth+2),overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,mainWidth:Math.round(main?.width||0),h1,broken,low,overflowElements,images:localImages.length,viewport:innerWidth};
+    });
+    const issues=[];
+    if(response?.status()!==200)issues.push('HTTP '+response?.status());
+    if(!metrics.headerOK)issues.push('Header misaligned');
+    if(metrics.h1!==1)issues.push('Expected one visible H1: '+metrics.h1);
+    if(metrics.broken.length)issues.push('Broken local images: '+metrics.broken.join(', '));
+    if(metrics.overflow>4)issues.push('Horizontal overflow: '+metrics.overflow+'; elements: '+JSON.stringify(metrics.overflowElements));
+    if(errors.length)issues.push('Browser errors: '+errors.join('; '));
+    await page.screenshot({path:path.join(output,device+'-'+(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'.png'),animations:'disabled'});
+    report.push({device,route,...metrics,issues});if(issues.length)failures.push({device,route,issues});
+   }catch(e){failures.push({device,route,issues:[String(e)]})}
+  }
+  await context.close();
+ }
+}finally{await browser?.close();php.kill();fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({routes:pages.length,checks:report.length,report,failures},null,2))}
+assert.equal(failures.length,0,JSON.stringify(failures));
+console.log('Group visual audit:',report.length,'route/viewport checks passed');
