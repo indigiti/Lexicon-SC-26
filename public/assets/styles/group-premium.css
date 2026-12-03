@@ -160,3 +160,38 @@ body main .school-overview-media .group-photo-card figcaption{padding:10px 14px}
 body main .school-experience-text{min-height:0}
 body main .school-experience-text>div{padding:24px}
 body main img[data-group-small-photo="true"]{object-fit:scale-down}
+
+/* Campus overview: remove intrinsic minimum track widths and aspect-ratio overflow.
+   Constrain the actual layout instead of masking overflowing content. */
+body.page-school main>section,body.page-school main>nav{min-width:0;max-width:100%;box-sizing:border-box}
+body.page-school main :is(.school-hero-grid,.school-overview-grid,.school-campus-grid,.school-voice-grid,.school-admissions-grid,.school-transport-grid,.school-academic-pulse-grid,.school-single-map,.school-learning-grid,.school-facility-grid,.school-experience-grid,.school-fact-grid,.other-school-grid,.other-school-card,.group-photo-grid){min-width:0;max-width:100%;box-sizing:border-box}
+body.page-school main :is(.school-hero-grid,.school-overview-grid,.school-campus-grid,.school-voice-grid,.school-admissions-grid,.school-transport-grid,.school-academic-pulse-grid,.school-single-map,.school-learning-grid,.school-facility-grid,.school-experience-grid,.school-fact-grid,.other-school-grid,.other-school-card,.group-photo-grid,.school-academic-events>a,.section-head-row,.signature-cta-inner)>*{min-width:0;max-width:100%;box-sizing:border-box}
+body.page-school main :is(h1,h2,h3,p,address,figcaption,blockquote,a,strong){overflow-wrap:anywhere}
+body.page-school main .school-hero-media{width:100%;max-width:100%;height:auto;min-height:0;align-self:center;aspect-ratio:16/10}
+body.page-school main .school-hero-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:scale-down}
+body.page-school main .school-hero-copy{padding-inline-end:clamp(0px,3vw,48px)}
+body.page-school main .group-photo-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body.page-school main .group-photo-card>img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:scale-down}
+body.page-school main .school-academic-events>a{grid-template-columns:56px minmax(0,1fr)}
+body.page-school main :is(.map-frame,.map-frame iframe,.campus-contact-directory,.campus-contact-emails){min-width:0;max-width:100%;box-sizing:border-box}
+body.page-school main :is(.school-hero-actions,.school-admission-actions,.card-actions,.map-actions,.school-inline-links,.school-transport-stats){flex-wrap:wrap;max-width:100%}
+body.page-school main :is(.school-hero-actions,.school-admission-actions,.card-actions,.map-actions) a{min-width:0;max-width:100%;white-space:normal;text-align:center}
+body.page-school main .school-jump .container{justify-content:flex-start;overflow-x:auto;min-width:0}
+body.page-school main .school-jump a{flex:1 0 auto;min-width:0}
+body.page-school main .section-head-row{flex-wrap:wrap}
+@media(min-width:901px){
+ body.page-school main .school-hero-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,3vw,44px);min-height:0;padding-block:24px}
+ body.page-school main .school-overview-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ body.page-school main .school-campus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.page-school main .school-voice-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+ body.page-school main .school-admissions-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.65fr)}
+ body.page-school main .school-transport-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.68fr)}
+ body.page-school main .school-academic-pulse-grid{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+ body.page-school main .school-single-map{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+ body.page-school main .school-fact-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.page-school main .school-learning-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.page-school main .school-facility-grid,body.page-school main .other-school-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.page-school main .school-experience-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.page-school main .other-school-card{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr)}
+}
+@media(max-width:900px){body.page-school main :is(.school-hero-grid,.school-overview-grid,.school-campus-grid,.school-voice-grid,.school-admissions-grid,.school-transport-grid,.school-academic-pulse-grid,.school-single-map){grid-template-columns:minmax(0,1fr)}body.page-school main .school-hero-copy{padding-inline-end:0}}

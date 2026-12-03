@@ -38,14 +38,15 @@ try{
      const low=localImages.filter(i=>i.naturalWidth>0&&i.naturalWidth<500&&rect(i).width>i.naturalWidth*1.15).map(i=>({src:i.getAttribute('src'),actual:i.naturalWidth,display:Math.round(rect(i).width)}));
      const h1=[...document.querySelectorAll('main h1')].filter(visible).length;
      const main=rect(document.querySelector('main'));
-     return {headerOK:!!(h&&b&&n&&Math.abs(b.left-h.left)<2&&Math.abs(b.width-h.width)<2&&n.top>=b.bottom-1&&h.bottom>=n.bottom-1&&n.right<=innerWidth+2),overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,mainWidth:Math.round(main?.width||0),h1,broken,low,images:localImages.length,viewport:innerWidth};
+     const overflowElements=[...document.querySelectorAll('main *, .campus-nav *')].filter(e=>{if(!visible(e))return false;const r=rect(e);if(r.right<=innerWidth+4&&r.left>=-4)return false;for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){if(['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX))return false}return true}).slice(0,15).map(e=>({tag:e.tagName,classes:String(e.className).slice(0,160),left:Math.round(rect(e).left),right:Math.round(rect(e).right),width:Math.round(rect(e).width)}));
+     return {headerOK:!!(h&&b&&n&&Math.abs(b.left-h.left)<2&&Math.abs(b.width-h.width)<2&&n.top>=b.bottom-1&&h.bottom>=n.bottom-1&&n.right<=innerWidth+2),overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,mainWidth:Math.round(main?.width||0),h1,broken,low,overflowElements,images:localImages.length,viewport:innerWidth};
     });
     const issues=[];
     if(response?.status()!==200)issues.push('HTTP '+response?.status());
     if(!metrics.headerOK)issues.push('Header misaligned');
     if(metrics.h1!==1)issues.push('Expected one visible H1: '+metrics.h1);
     if(metrics.broken.length)issues.push('Broken local images: '+metrics.broken.join(', '));
-    if(metrics.overflow>4)issues.push('Horizontal overflow: '+metrics.overflow);
+    if(metrics.overflow>4)issues.push('Horizontal overflow: '+metrics.overflow+'; elements: '+JSON.stringify(metrics.overflowElements));
     if(errors.length)issues.push('Browser errors: '+errors.join('; '));
     await page.screenshot({path:path.join(output,device+'-'+(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'.png'),animations:'disabled'});
     report.push({device,route,...metrics,issues});if(issues.length)failures.push({device,route,issues});
