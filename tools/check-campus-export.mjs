@@ -31,3 +31,8 @@ assert.equal(JSON.parse(fs.readFileSync('content/admission-tools.json')).documen
 assert(Object.keys(JSON.parse(fs.readFileSync('content/responsive-media.json'))).length>0,'No responsive variants');
 fs.writeFileSync('out/robots.txt','User-agent: *\nDisallow: /\n');
 console.log(campus+': '+new Set(all).size+' routes, campus and integration isolation verified');
+
+// Enforce correct campus branding in all generated routes and exported files.
+const officialLogo=base+'/assets/images/brand/campus-official.png';
+assert(home.includes(officialLogo),'Missing official campus logo in exported homepage');
+assert(fs.readFileSync('out/assets/images/brand/campus-official.png').equals(fs.readFileSync('../public/assets/images/brand/campuses/'+(campus==='webwag'?'wagholi-light.png':'kalyani-nagar-light.png'))),'Wrong campus logo');

@@ -26,3 +26,6 @@ for(const file of pages){
 }
 assert(count>100,'Expected exported local references');
 console.log('Verified '+pages.length+' exported pages and '+count+' staging-prefixed references.');
+
+assert(fs.readFileSync('out/assets/images/brand/campus-official.png').equals(fs.readFileSync('../public/assets/images/brand/campuses/hadapsar-light.png')),'Hadapsar official logo mismatch');
+assert(fs.readFileSync('out/index.html','utf8').includes(base+'/assets/images/brand/campus-official.png'),'Missing official Hadapsar logo');

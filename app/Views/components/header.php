@@ -1,5 +1,6 @@
 <?php $nav = content('navigation'); $current = path_only(); ?>
-<header class="site-header" data-site-header>
+<header class="site-header group-site-header" data-site-header>
+  <div class="group-utility"><div class="group-shell"><span>The Lexicon Schools · A group of CBSE schools in Pune</span><nav aria-label="Quick links"><a href="/parent-portal">Parent Gateway</a><a href="/alumni">Alumni</a><a href="/careers">Careers</a><a href="/achievements#media">Media</a></nav></div></div>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="The Lexicon Schools home"><img src="/assets/images/brand/lexicon-schools-light.png" alt="The Lexicon Schools — Believe in Yourself" width="800" height="434" decoding="async" fetchpriority="high"></a>
     <nav class="main-nav" aria-label="Primary navigation">
@@ -9,8 +10,8 @@
         <?php if (!empty($item['items'])): ?><div class="nav-dropdown" role="menu"><?php foreach ($item['items'] as $sub): ?><a role="menuitem" href="<?= e($sub['href']) ?>"><?= e($sub['label']) ?></a><?php endforeach; ?></div><?php endif; ?>
       </div><?php endforeach; ?>
     </nav>
-    <a class="header-search" href="/contact" aria-label="Search / contact">⌕</a>
-    <a class="header-cta" href="/enquire">Enquire Now <span aria-hidden="true">↗</span></a>
+    <a class="header-search" href="/contact" aria-label="Contact the schools">⌕</a>
+    <a class="header-cta" href="/apply-now">Apply Now <span aria-hidden="true">↗</span></a>
     <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
   </div>
   <div class="mobile-panel" data-mobile-panel hidden>
