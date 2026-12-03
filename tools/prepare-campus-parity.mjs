@@ -77,9 +77,16 @@ edit('components/video-library.tsx',s=>s.replace("import {sitePath} from '@/lib/
 edit('components/recognition-strip.tsx',s=>s.replace(/const awards=\[[\s\S]*?;\n/,"import media from '@/content/parity-media.json';\nconst awards=media.recognition.map(m=>[m.src,m.alt]);\n").replace("sitePath('/assets/images/'+id+'.webp')","sitePath(id)").replace('width={560} height={180}',''));
 copy('components/visual-menu.tsx');
 edit('components/visual-menu.tsx',s=>s.replace(/const images:Record<string,string>=\{[^}]+\};/,"import media from '@/content/parity-media.json';\nconst images:Record<string,string>={'About Us':media.photos[0].src,'Our School':media.photos[1].src,'Academics':media.photos[2].src};").replace("sitePath('/assets/images/'+img+'.webp')","sitePath(img)").replaceAll('Hadapsar',site.campus));
-if(!fs.existsSync(path.join(dest,'content/publishing.json')))write('content/publishing.json',JSON.stringify({announcements:[],news:[]},null,2));
+const publicationFile=path.join(root,'campus-engine','publishing',campus+'.json');
+const publications=JSON.parse(fs.readFileSync(publicationFile,'utf8'));
+assert(publications.schema===1&&publications.campus===site.slug);
+write('content/publishing.json',JSON.stringify(publications,null,2));
+for(const kind of ['announcements','news'])for(const item of publications[kind]){assert(['approved','draft'].includes(item.status));assert(typeof item.title==='string'&&typeof item.body==='string');assert(typeof item.href==='string'&&(/^\/[a-z0-9/-]*\/$/.test(item.href)||item.href===''));assert(Number.isFinite(Date.parse(item.start))&&Date.parse(item.start)<Date.parse(item.end));}
+fs.copyFileSync(path.join(root,'campus-engine/scripts/upgrade-campus-media.mjs'),path.join(dest,'scripts/upgrade-campus-media.mjs'));
+fs.copyFileSync(path.join(root,'campus-engine/scripts/responsive-media.mjs'),path.join(dest,'scripts/responsive-media.mjs'));
+fs.copyFileSync(path.join(root,'campus-engine/scripts/recover-media.mjs'),path.join(dest,'scripts/recover-media.mjs'));
 edit('lib/seo.ts',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin));
-edit('scripts/finalize-export.mjs',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin));
-edit('package.json',s=>{const p=JSON.parse(s);p.scripts.build='node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs';return JSON.stringify(p,null,2)+'\n'});
+edit('scripts/finalize-export.mjs',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin).replace("'parents','explore','ask','search'];","'parents','explore','ask','search',..."+JSON.stringify(Object.keys(site.aliases))+"];"));
+edit('package.json',s=>{const p=JSON.parse(s);p.scripts.build='node scripts/upgrade-campus-media.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs';return JSON.stringify(p,null,2)+'\n'});
 assert(json('config/integrations.json').campus===site.slug);
 console.log(campus+': verified age tables, '+documents.length+' checklist entries, '+testimonials.length+' testimonials, '+videos.length+' student videos and '+recognition.length+' award images; shared HDP motion and tools enabled');
