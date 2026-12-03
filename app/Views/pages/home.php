@@ -56,7 +56,7 @@ $groupPillars = [
   </div>
 </div></section>
 <section class="group-shell group-impact-strip" aria-label="The Lexicon Schools at a glance">
-  <div><strong>3</strong><span>Campuses in Pune</span></div><div><strong>CBSE</strong><span>Affiliated schools</span></div><div><strong>Since 2006</strong><span>Lexicon education journey</span></div><div><strong>7 pillars</strong><span>LEX360 framework</span></div>
+  <div><strong>3</strong><span>Campuses in Pune</span></div><div><strong>CBSE</strong><span>Affiliated schools</span></div><div><strong>Since 2006</strong><span>Lexicon education journey</span></div><div><strong>5 + 2</strong><span>LEX360 programmes &amp; supports</span></div>
 </section>
 <section class="group-stories" id="latest"><div class="group-shell group-stories-grid">
   <div class="group-section-intro"><p class="group-kicker">LIFE AT LEXICON</p><h2>Lexicon Stories.</h2><p>Highlights and experiences across our school communities.</p><a class="group-link" href="/achievements">View achievements →</a></div>
@@ -64,6 +64,8 @@ $groupPillars = [
   <article><img src="/assets/images/achievements/ach-moment2.webp" alt="Education conclave" loading="lazy" decoding="async"><div><small>Thought leadership</small><h3>Ideas that move education forward.</h3><a href="/achievements#moments">Explore milestones →</a></div></article>
   <article><img src="/assets/images/lex360/lex-innovate-main.webp" alt="Learning through innovation" loading="lazy" decoding="async"><div><small>LEX360</small><h3>Learning to create what's next.</h3><a href="/lex360#lexiinnovate">Discover LexiInnovate →</a></div></article>
 </div></section>
+<?php $homePhotos=[]; foreach ($groupLogos as $slug=>$unused) { $photos=group_gallery($slug); if ($photos) $homePhotos[]=$photos[0]; } ?>
+<?php if ($homePhotos): ?><section class="group-photo-section" id="school-life"><div class="group-shell"><p class="group-kicker">LEARNING IN ACTION</p><h2>Real moments from our schools.</h2><div class="group-photo-grid"><?php foreach ($homePhotos as $photo) group_photo_card($photo); ?></div></div></section><?php endif; ?>
 <section class="group-admission-band" id="admissions"><div class="group-shell group-admission-inner">
   <div><p class="group-kicker">YOUR LEXICON JOURNEY</p><h2>Begin their next chapter.</h2><p>Explore current admission information, eligibility and availability with your chosen school.</p></div>
   <div class="group-buttons"><a class="group-button group-button-white" href="/apply-now">Apply Now →</a><a class="group-button group-button-outline" href="/book-a-visit">Book a Campus Visit</a><a class="group-button group-button-outline" href="/admissions#schools">Compare Our Schools</a></div>

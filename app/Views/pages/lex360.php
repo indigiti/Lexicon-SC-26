@@ -1,124 +1,28 @@
-
-<section class="hero lex-hero">
-<div class="container">
-<div class="hero-copy">
-<h1 class="hero-title">LEX360</h1>
-<div class="lex-subtitle">Education. in Every Dimension.</div>
-<p class="hero-lead">At Lexicon, we believe every child is more than a set of grades. LEX360 brings together five interconnected programmes — academic excellence, health and wellbeing, expression, personal growth and innovation — supported by real-world exposure and a clear view of progress.</p>
-</div>
-</div>
-<div class="hero-media"><img alt="Lexicon student in a classroom" src="/assets/images/lex360/lex-hero.webp"/></div>
-</section>
-<section aria-label="LEX360 pillars" class="lex-pillars">
-<div class="container">
-<a class="lex-pillar" href="#lexicore"><b>LexiCore</b><span>Academic Excellence</span></a>
-<a class="lex-pillar" href="#lexifit"><b>LexiFit</b><span>Health &amp; Wellbeing</span></a>
-<a class="lex-pillar" href="#lexiexpression"><b>LexiExpression</b><span>Arts, Communication &amp; Culture</span></a>
-<a class="lex-pillar" href="#lexithrive"><b>LexiThrive</b><span>Personal Growth &amp; Values</span></a>
-<a class="lex-pillar" href="#lexiinnovate"><b>LexiInnovate</b><span>Technology &amp; Future Skills</span></a>
-<a class="lex-pillar" href="#lexiconnect"><b>LexiConnect</b><span>Beyond the Classroom</span></a>
-<a class="lex-pillar" href="#lexitrack"><b>LexiTrack</b><span>Growth Made Visible</span></a>
-</div>
-</section>
-<section class="lex-block" id="lexicore">
-<div class="container inner">
-<div class="lex-side" style="--accent:#a4b486">
-<div class="lex-number">01   LEXICORE</div>
-<h2>Strong<br/>Foundations<br/>for Lifelong<br/>Learning.</h2>
-<p>LexiCore builds literacy, numeracy, conceptual understanding and essential thinking skills, while nurturing curiosity and a love for learning.</p>
-</div>
-<figure class="lex-main-photo">
-<img alt="Student learning in class" src="/assets/images/lex360/lex-lexicore-main.webp"/>
-<figcaption class="lex-quote">“The teaching methodology is excellent and children actually enjoy learning. The focus on academics along with activities like Banking Day makes a real difference.”<small>Parent, Google Review</small></figcaption>
-</figure>
-<aside class="lex-aside">
-<article class="mini-story"><img alt="Students learning" src="/assets/images/lex360/lex-lexicore-mi.webp"/><div><b>Multiple Intelligence</b><p><strong>Different ways to learn.</strong><br/>Children explore concepts through multiple approaches, helping them discover their strengths.</p></div></article>
-<article class="mini-story"><img alt="Banking Day" src="/assets/images/lex360/lex-lexicore-bank.webp"/><div><b>Banking Day</b><p><strong>Learning money by living it.</strong><br/>A hands-on experience that builds real-world understanding of money, decision-making and responsibility.</p></div></article>
-<div class="lex-programs"><strong>Other key programmes</strong><br/>Jolly Phonics  |  LSWR  |  QM  |  Quick Maths<br/>Thinker’s Keys  |  Graphic Organisers  |  Bloom’s Taxonomy<br/>Financial Literacy (across grades)</div>
-</aside>
-</div>
-</section>
-<section class="lex-block alt section-tight" id="lexifit">
-<div class="container inner">
-<figure class="lex-alt-media"><img alt="Students playing sport" src="/assets/images/lex360/lex-lexifit-main.webp"/><figcaption class="lex-quote">“The school gives equal importance to sports. My child looks forward to FitQuest every year.”<small>Parent, Google Review</small></figcaption></figure>
-<div class="lex-alt-content">
-<div class="lex-number">02   LEXIFIT</div>
-<h2>Move Well.<br/>Feel Well.<br/>Grow Well.</h2>
-<p>LexiFit nurtures physical literacy, sport and wellbeing, helping children build healthy habits, resilience, teamwork and a positive relationship with movement.</p>
-<div class="feature-row">
-<article class="mini-story"><img alt="FitQuest" src="/assets/images/lex360/lex-lexifit-small1.webp"/><div><b>FitQuest</b><p>More than a competition. A unique fitness programme that builds endurance, teamwork and discipline.</p></div></article>
-<article class="mini-story"><img alt="Yoga" src="/assets/images/lex360/lex-lexifit-small2.webp"/><div><b>Yoga &amp; Mind-Body Wellbeing</b><p>Stronger bodies. Calmer minds. Yoga and wellness programmes help children stay active, manage stress and build lifelong habits.</p></div></article>
-</div>
-<div class="lex-programs"><strong>Other key programmes</strong><br/>Physical Education  |  Sports  |  Yoga  |  Health &amp; Wellness  |  Competitions  |  Physical Literacy</div>
-</div>
-</div>
-</section>
-<section class="lex-block" id="lexiexpression">
-<div class="container expression-grid">
-<div class="expression-copy">
-<div class="lex-number">03   LEXIEXPRESSION</div>
-<h2 class="section-title">Every Child<br/>Deserves to<br/>Find Their Voice.</h2>
-<p class="section-sub">Through art, music, dance, theatre, writing, debate and public platforms, LexiExpression gives children the confidence to communicate ideas, perform, listen and express who they are.</p>
-</div>
-<div class="expression-media">
-<img alt="Student public speaking" src="/assets/images/lex360/lex-expression-main.webp"/>
-<div class="expression-small"><img alt="Model United Nations" src="/assets/images/lex360/lex-expression-mun.webp"/><img alt="Dance, music and theatre" src="/assets/images/lex360/lex-expression-dance.webp"/></div>
-<div class="feature-row" style="margin-top:0">
-<div><b style="font-family:var(--serif);font-weight:500">Model United Nations</b><p style="font-size:10px;line-height:1.4;color:#68758d">A global perspective. Students research, debate and represent different countries, building critical thinking, empathy and leadership skills.</p></div>
-<div><b style="font-family:var(--serif);font-weight:500">Dance, Music &amp; Theatre</b><p style="font-size:10px;line-height:1.4;color:#68758d">Expression without limits. From classical to contemporary, children explore, create and perform, building confidence and creativity.</p></div>
-</div>
-</div>
-<aside class="expression-quote">“Excellent school with focus on studies and curricular activities as well. C2B is the best program for child’s development.”<small>Parent, Google Review</small><div class="lex-programs" style="font-family:var(--sans);font-style:normal;margin-top:60px"><strong>Other key programmes</strong><br/>Art  |  Music  |  Dance  |  Theatre<br/>Debate  |  Storytelling  |  Writing<br/>Youth Parliament  |  Assemblies &amp; Events</div></aside>
-</div>
-</section>
-<section class="lex-block alt section-tight" id="lexithrive">
-<div class="container inner" style="grid-template-columns:48% 52%">
-<figure class="lex-alt-media"><img alt="Teacher supporting student" src="/assets/images/lex360/lex-lexithrive-main.webp"/><figcaption class="lex-quote">“The teachers are caring and supportive. The school focuses on the overall development and wellbeing of the child.”<small>Parent, Google Review</small></figcaption></figure>
-<div class="lex-alt-content">
-<div class="lex-number">04   LEXITHRIVE</div>
-<h2>Growing Into<br/>Who They Are.</h2>
-<p>LexiThrive brings together values, emotional and social learning, leadership, wellbeing, inclusion and life skills — so children can navigate life’s challenges with confidence and compassion.</p>
-<div class="feature-row">
-<article class="mini-story"><img alt="7 Habits" src="/assets/images/lex360/lex-thrive-habits.webp"/><div><b>The 7 Habits</b><p>Habits for a better tomorrow. We integrate the 7 Habits to help children build self-awareness, responsibility and leadership.</p></div></article>
-<article class="mini-story"><img alt="LexiCare" src="/assets/images/lex360/lex-thrive-care.webp"/><div><b>LexiCare</b><p>A safe space to be yourself. From counselling and wellbeing alignment, LexiCare helps children feel heard, supported and confident through every stage.</p></div></article>
-</div>
-<div class="lex-programs"><strong>Other key programmes</strong><br/>Core Values  |  Social-Emotional Learning  |  Leadership  |  Wellbeing  |  Counselling<br/>Inclusion  |  Life Skills  |  Student Support</div>
-</div>
-</div>
-</section>
-<section class="lex-block" id="lexiinnovate">
-<div class="container inner">
-<div class="lex-side" style="--accent:#a9c7e8">
-<div class="lex-number">05   LEXIINNOVATE</div>
-<h2>Learning to<br/>Create What’s Next.</h2>
-<p>LexiInnovate moves children from consuming technology to understanding, questioning and creating with it — through coding, AI, research, innovation and hands-on problem solving.</p>
-</div>
-<figure class="lex-main-photo"><img alt="Students building robotics" src="/assets/images/lex360/lex-innovate-main.webp"/><figcaption class="lex-quote">“My child is always excited about the new projects and technology initiatives at school. It’s great to see innovation being encouraged.”<small>Parent, Google Review</small></figcaption></figure>
-<aside class="lex-aside">
-<article class="mini-story"><img alt="Startup IDEAZ" src="/assets/images/lex360/lex-innovate-startup.webp"/><div><b>Startup IDEAZ</b><p>From ideas to impact. Students identify real-world problems and develop innovative solutions, building creativity and resilience.</p></div></article>
-<article class="mini-story"><img alt="AI and Future Skills" src="/assets/images/lex360/lex-innovate-ai.webp"/><div><b>AI &amp; Future Skills</b><p>Curious minds. Real possibilities. From coding to AI, we help children build the skills and mindset to shape a rapidly changing world.</p></div></article>
-<div class="lex-programs"><strong>Other key programmes</strong><br/>Coding (I–V)  |  Scratch (VI–VIII)  |  AI (IX–X)  |  Research &amp; Development<br/>STEAM  |  Innovation Challenges  |  Maker Projects</div>
-</aside>
-</div>
-</section>
-<section class="connect-strip" id="lexiconnect">
-<div class="container connect-grid">
-<div class="connect-intro"><h3>LEXICONNECT<br/>Beyond the<br/>Classroom.</h3><p>LexiConnect creates opportunities for students to engage with perspectives, people and experiences beyond the classroom.</p></div>
-<div class="connect-item"><img alt="Parents" src="/assets/images/lex360/lex-connect-parents.webp"/><b>Parents</b><span>A strong partnership</span></div>
-<div class="connect-item"><img alt="Community" src="/assets/images/lex360/lex-connect-community.webp"/><b>Community</b><span>Real-world learning</span></div>
-<div class="connect-item"><img alt="Industry" src="/assets/images/lex360/lex-connect-industry.webp"/><b>Industry</b><span>Learning from experts</span></div>
-<div class="connect-item"><img alt="Global Exposure" src="/assets/images/lex360/lex-connect-global.webp"/><b>Global Exposure</b><span>A wider perspective</span></div>
-<div class="connect-item"><img alt="Alumni" src="/assets/images/lex360/lex-connect-alumni.webp"/><b>Alumni</b><span>Lifelong connections</span></div>
-<div class="connect-item"><img alt="Service" src="/assets/images/lex360/lex-connect-service.webp"/><b>Service</b><span>A kinder tomorrow</span></div>
-</div>
-</section>
-<section class="track-strip" id="lexitrack"><div class="container track-grid">
-<div class="track-intro"><h3>LEXITRACK<br/>Growth<br/>Made Visible.</h3><p>LexiTrack brings together the ways we observe, assess and understand student progress, with the goal of making growth across LEX360 increasingly visible to students, educators and parents.</p></div>
-<div><b style="font-size:11px">What it includes today</b><div class="track-list" style="margin-top:14px"><span><i>▧</i>Academic Progress</span><span><i>▢</i>Portfolios &amp; Projects</span><span><i>◉</i>Skill Development</span><span><i>▣</i>Holistic Feedback</span><span><i>◎</i>Teacher Observations</span><span><i>▤</i>Parent-Teacher Discussions</span></div></div>
-<div class="track-quote">“Regular feedback and personalised attention help us understand our child’s strengths and areas of growth. The school is very transparent and communicative.”<small>Parent, Google Review</small></div>
+<?php
+// Preserve the distinction in the existing school framework: five programmes, two enabling dimensions.
+$dimensions = [
+ ['lexicore','LexiCore','Academic excellence','#30347f','Strong foundations for lifelong learning.','LexiCore focuses on literacy, numeracy, conceptual understanding and thinking skills. Children are encouraged to ask questions, apply knowledge and develop independent learning habits.','Examples of learning experiences',['Jolly Phonics','Listening, speaking, reading and writing (LSRW)','Quick Maths','Thinker’s Keys','Graphic organisers','Bloom’s Taxonomy','Multiple Intelligence activities','Banking Day and financial literacy'],'Look for how children explain their thinking, practise concepts and apply learning beyond a worksheet.','~multiple intelligence|academics|book review|banking|bagless~i'],
+ ['lexifit','LexiFit','Health & wellbeing','#08783e','Move well. Feel well. Grow well.','LexiFit brings together physical education, sport and wellbeing. The aim is to help children build healthy routines, physical confidence, teamwork and resilience.','Examples of learning experiences',['FitQuest','Physical education','Sports','Yoga','Physical literacy','Health and wellness'],'Look for participation, progress, teamwork and healthy habits rather than sporting results alone.','~sports|fitness|yoga|healthy tiffin|fitquest|physical~i'],
+ ['lexiexpression','LexiExpression','Arts, communication & culture','#a31d32','Find a voice. Express an idea.','LexiExpression creates space for children to communicate, create and perform through visual and performing arts, language and public speaking.','Examples of learning experiences',['Art integration','Music','Dance','Theatre','Storytelling','Debate','Model United Nations','Youth Parliament','Assemblies'],'Look for creative work, confidence in communication, listening and the ability to engage with different perspectives.','~art|dance|music|story telling|storytelling|butterfly|assembly|assemblies|mun|theatre~i'],
+ ['lexithrive','LexiThrive','Personal growth & values','#7950a2','Grow into who you are.','LexiThrive connects values, social-emotional learning, leadership, inclusion and wellbeing. It aims to help children develop self-awareness, responsibility and compassion.','Examples of learning experiences',['The 7 Habits','LexiCare','Core values','Social-emotional learning','Counselling','Inclusion','Leadership','Life skills'],'Look for opportunities to practise responsibility, reflect on choices and seek support when needed.','~mental health|wellbeing|wellness|buddy|leadership|life skill~i'],
+ ['lexiinnovate','LexiInnovate','Technology & future skills','#235b9e','Question, explore and create.','LexiInnovate encourages children to use technology thoughtfully and develop ideas through research, design, experimentation and problem solving.','Examples of learning experiences',['Coding','Scratch','AI and future skills','Research & development','STEAM','Startup IDEAZ','Maker projects','Innovation challenges'],'Look for the process behind a project: defining the problem, testing ideas, learning from feedback and improving the result.','~research|entrepreneur|innovation|robot|science|coding|steam|startup~i'],
+ ['lexiconnect','LexiConnect','Beyond the classroom','#087b79','Connect learning with the world.','LexiConnect is an enabling dimension that links school learning with families, communities and wider perspectives. It supports experiences that extend learning beyond the classroom.','Examples of connections',['Parents','Community','Industry','Global perspectives','Alumni','Service'],'Ask how a school activity connects classroom learning with people, places or real-world responsibilities.','~sewa|service|community|field trip|independence|maharashtra|visit|celebration~i'],
+ ['lexitrack','LexiTrack','Growth made visible','#ad520e','Understand progress over time.','LexiTrack is an enabling dimension that brings together approaches to observing, assessing and discussing a child’s development. Its purpose is to make strengths, next steps and progress clearer to families and educators.','Ways to discuss progress',['Academic progress','Portfolios and projects','Skill development','Holistic feedback','Teacher observations','Parent–teacher discussions'],'Ask the campus how learning evidence and feedback are shared for your child’s grade. Specific reporting tools and schedules may vary.','~portfolio|assessment|parent teacher|exhibition|project|research~i'],
+];
+$used=[];$heroPhoto=group_topic_photo('~academics|multiple intelligence|art integration~i');
+if($heroPhoto) $used[]=$heroPhoto['image'];
+?>
+<section class="group-lex-hero"><div class="group-shell">
+<div><p class="group-kicker">THE LEXICON DIFFERENCE</p><h1>LEX360: Education in every dimension.</h1><p>Learning goes beyond marks. Our framework connects five learning programmes with two enabling dimensions, supporting academic foundations, wellbeing, expression, personal growth, innovation, real-world experiences and a clearer view of progress.</p><div class="group-buttons"><a class="group-button" href="#lexicore">Explore the framework →</a><a class="group-button group-button-outline" href="/admissions">Explore admissions</a></div></div>
+<div><?php if($heroPhoto): group_photo_card($heroPhoto,true); else: ?><figure><img src="/assets/images/lex360/lex-hero.webp" alt="Student learning in a classroom" decoding="async" fetchpriority="high"><figcaption>Learning beyond the classroom.</figcaption></figure><?php endif; ?></div>
 </div></section>
-<section class="framework"><div class="container framework-grid">
-<div><h3>One Framework.<br/>A Brighter Tomorrow.</h3><p>Five interconnected programmes. Real-world exposure. A clear view of progress. A more complete you.</p></div>
-<div class="framework-center"><b style="font-family:var(--serif);font-size:24px;font-weight:500">LEX360</b><div class="framework-badges"><span class="framework-badge">A</span><span class="framework-badge">♡</span><span class="framework-badge">✦</span><span class="framework-badge">♧</span><span class="framework-badge">⌘</span></div><div class="framework-base"><span>⌘   LexiConnect</span><span>▥   LexiTrack</span></div></div>
-<div class="framework-right">Confident.<br/>Compassionate.<br/>Capable.<br/>Future Ready.</div>
+<nav class="group-lex-nav" aria-label="Explore LEX360 dimensions"><div class="group-shell"><?php foreach($dimensions as [$id,$name,$label,$color]): ?><a href="#<?= e($id) ?>" style="--pillar:<?= e($color) ?>"><strong><?= e($name) ?></strong><small><?= e($label) ?></small></a><?php endforeach; ?></div></nav>
+<section class="group-lex-intro"><div class="group-shell"><p class="group-kicker">HOW THE FRAMEWORK WORKS</p><h2>Five programmes. Two enabling dimensions.</h2><p>LexiCore, LexiFit, LexiExpression, LexiThrive and LexiInnovate describe areas of learning and development. LexiConnect extends those experiences beyond the classroom, while LexiTrack focuses on understanding growth. Together, they form LEX360. Activities and implementation may differ by campus and grade.</p></div></section>
+<?php foreach($dimensions as $i=>[$id,$name,$label,$color,$title,$body,$programTitle,$programs,$parentNote,$pattern]):
+ $photo=group_topic_photo($pattern,$used); if($photo) $used[]=$photo['image']; ?>
+<section class="group-lex-pillar" id="<?= e($id) ?>" style="--pillar:<?= e($color) ?>"><div class="group-shell">
+<div class="group-lex-copy"><p class="group-kicker"><?= e(str_pad((string)($i+1),2,'0',STR_PAD_LEFT)) ?> · <?= e($name) ?> · <?= $i<5?'Learning programme':'Enabling dimension' ?></p><h2><?= e($title) ?></h2><p><?= e($body) ?></p><h3><?= e($programTitle) ?></h3><ul class="group-lex-list"><?php foreach($programs as $program): ?><li><?= e($program) ?></li><?php endforeach; ?></ul></div>
+<div class="group-lex-evidence"><?php if($photo) group_photo_card($photo); ?><aside class="group-lex-note"><strong>What parents can look for</strong><p><?= e($parentNote) ?></p><a class="group-link" href="/book-a-visit">Discuss this on a campus visit →</a></aside></div>
 </div></section>
+<?php endforeach; ?>
+<section class="group-lex-intro"><div class="group-shell"><p class="group-kicker">ONE FRAMEWORK</p><h2>Confident. Compassionate. Capable. Future ready.</h2><p>Explore how each school brings the framework to life. The campus teams can explain grade-specific programmes, activities and assessment practices.</p><div class="group-buttons"><a class="group-button" href="/admissions#schools">Compare our schools →</a><a class="group-link" href="/book-a-visit">Book a campus visit →</a></div></div></section>

@@ -60,8 +60,8 @@ foreach ($routes as $route) {
         }
     }
     foreach ($expected as $slug => $photo) {
-        if ($route === '/schools/' . $slug && substr_count($html, $base . $photo) < 4) {
-            throw new RuntimeException("Missing entrance photo in hero, overview, facilities or gallery on $route");
+        if ($route === '/schools/' . $slug && substr_count($html, $base . $photo) !== 1) {
+            throw new RuntimeException("Entrance must appear exactly once in campus overview on $route");
         }
         if ($route === '/schools/' . $slug . '/admissions' && !str_contains($html, $base . $photo)) {
             throw new RuntimeException("Missing campus admissions photo on $route");

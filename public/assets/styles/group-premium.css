@@ -60,3 +60,95 @@
 @media(max-width:720px){.group-shell,.group-site-header .header-inner{width:calc(100% - 32px)}.group-utility .group-shell{min-height:29px;font-size:10px}.group-utility nav{display:none}.group-site-header .header-cta{min-height:38px;padding:0 12px;font-size:12px}.group-hero{min-height:0!important;display:flex;flex-direction:column}.group-hero-media{position:relative;inset:auto;height:235px;order:1;z-index:0}.group-hero-media img{object-position:center 40%}.group-hero::after{display:none}.group-hero-inner{padding-block:30px;min-height:0}.group-hero-copy{max-width:100%;padding:0}.group-hero h1{font-size:clamp(40px,10vw,57px)}.group-discovery-grid,.group-stories-grid{grid-template-columns:1fr;gap:15px}.group-campus-brand img{height:74px}.group-campus-photo{aspect-ratio:2.2}.group-pillar-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}.group-pillar strong{font-size:12px}.group-impact-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.group-impact-strip>div:nth-child(2){border:0}.group-admission-inner{flex-direction:column;align-items:flex-start}.group-admission-band .group-buttons{width:100%}.group-admission-band .group-button{flex:1 1 auto}.group-discovery,.group-stories{padding:26px 0}}
 @media(max-width:360px){.group-pillar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.group-site-header .header-inner{gap:10px}.group-site-header .brand{width:100px}}
 @media(prefers-reduced-motion:reduce){.group-pillar-icon{transition:none}.group-pillar:hover .group-pillar-icon{transform:none}}
+
+/* Group v2 — repair the two-row header, align typography and keep imagery in proportion. */
+:root{--header-h:108px;--group-display:"Cormorant Garamond",Georgia,serif;--group-body:Manrope,Arial,sans-serif}
+body.page,body.home-page{margin:0;width:100%;max-width:100%;font-family:var(--group-body)}
+body .group-site-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;width:100%;max-width:none;height:auto!important;min-height:var(--header-h)!important;padding:0!important;overflow:visible;position:sticky;top:0;z-index:100}
+body .group-site-header .group-utility{display:block;width:100%;flex:0 0 auto;min-height:30px;margin:0}
+body .group-site-header .group-utility .group-shell{width:min(calc(100% - 48px),1440px);min-height:30px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+body .group-site-header .header-inner{display:flex;width:min(calc(100% - 48px),1440px);max-width:1440px;margin-inline:auto;height:78px;min-height:78px;flex:0 0 auto;align-items:center}
+.group-site-header .group-utility nav{display:flex;align-items:center;flex:0 0 auto;gap:20px}
+.group-site-header .group-utility a{font-size:12px;line-height:1.3;padding:4px 0}
+.group-site-header .main-nav{flex:1 1 auto;justify-content:flex-end;gap:clamp(8px,1vw,18px)}
+.group-site-header .nav-link{font-size:12px;line-height:1.3;padding:26px 0}
+.group-site-header .header-search{display:none!important}
+.group-site-header .nav-dropdown{top:calc(100% - 4px)}
+.group-site-header .nav-item:nth-last-child(-n+2) .nav-dropdown{left:auto;right:0}
+.group-site-header .brand img{display:block;max-height:68px;object-fit:contain}
+.group-site-header .mobile-panel{top:100%;max-height:calc(100dvh - var(--header-h));overflow-y:auto}
+body main{min-width:0;max-width:100%}
+body.page main .container,body.home-page main .container,body main .container-xl{width:min(calc(100% - 48px),1320px);max-width:1320px;margin-inline:auto;box-sizing:border-box}
+body.page main :is(h1,h2),body.home-page main :is(h1,h2){font-family:var(--group-display);font-weight:600;letter-spacing:-.022em}
+body.page main h1{font-size:clamp(40px,4.6vw,66px);line-height:1.06}
+body.page main :is(.hero-title,.school-hero-copy h1){font-size:clamp(40px,4.6vw,66px);line-height:1.06}
+body.page main :is(h2,.section-title){font-size:clamp(29px,3.2vw,46px);line-height:1.1}
+body.page main h3,body.home-page main h3{line-height:1.3}
+body.page main p,body.home-page main p{font-family:var(--group-body);line-height:1.65}
+body.page main :is(.hero-lead,.section-intro,.section-sub,.school-hero-copy p,.school-overview-copy p,.school-campus-copy>p,.school-transport-grid>div>p){font-size:16px;line-height:1.7}
+body.page main :is(.school-learning-grid p,.school-facility-grid p,.school-experience-grid p,.info-card p,.school-resource-card small,.campus-gallery-note){font-size:14px;line-height:1.6}
+body main :is(.eyebrow,.section-label,.group-kicker){font-size:11px;line-height:1.5;letter-spacing:.12em}
+body main .text-link:after{content:none}
+body main .text-link{font-size:13px;line-height:1.45;gap:6px}
+body main .campus-address-card a{display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+body main .campus-address-card address{line-height:1.35}
+body main :is(.school-overview-grid,.school-campus-grid,.school-hero-grid,.school-transport-grid,.school-admissions-grid,.school-single-map)>*{min-width:0}
+body main .school-overview-grid,body main .school-campus-grid{gap:clamp(24px,4vw,64px)}
+body main .school-hero-media{min-height:0;aspect-ratio:16/10;background:#edf1f6}
+body main .school-hero-media img{object-fit:scale-down;background:#edf1f6}
+body main .school-overview-media img,body main .school-campus-visual>img{aspect-ratio:16/10;border-radius:12px;object-fit:contain;background:#eef2f6}
+body main .school-overview-media figcaption{position:static;padding:9px 0;background:none;font-size:13px;line-height:1.4}
+body main .school-campus-visual{position:relative;top:auto}
+body main .campus-gallery-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+body main .campus-gallery-grid figure{max-width:none}
+body main .campus-gallery-grid img{aspect-ratio:4/3;object-fit:contain;background:#eef2f6}
+body main .school-gallery-empty{padding:24px;background:#f4f6fa;border-radius:12px}
+body main .group-campus-photo img,body main .other-school-card img{object-fit:scale-down;background:#eef2f6}
+body main .group-campus-brand img{height:76px}
+body main .group-campus-body h3{font-size:15px}
+body main .group-campus-body p,body main .group-pillar small{font-size:13px}
+body main .group-campus-links a,body main .group-stories article a{font-size:13px}
+body main .group-pillar strong{font-size:clamp(12px,1.05vw,15px)}
+body main .group-stories article h3{font-size:16px}
+body main :is(.compare-wrap,.table-wrap){max-width:100%;overflow-x:auto}
+body main img{max-width:100%}
+body main :is(section,article)[id]{scroll-margin-top:calc(var(--header-h) + 24px)}
+body.page-school main section[id]{scroll-margin-top:calc(var(--header-h) + var(--campus-ribbon-h,74px) + 28px)}
+body .campus-nav-floating{z-index:90}
+body .campus-nav-floating .campus-nav-links{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+body .campus-nav-floating .campus-nav-links a{font-size:11px}
+.group-photo-card{margin:0;min-width:0;border:1px solid #dfe6ee;border-radius:14px;overflow:hidden;background:white}
+.group-photo-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#eef2f6}
+.group-photo-card figcaption{padding:10px 14px;font-size:13px;color:#334155;line-height:1.5}
+.group-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.group-photo-section{padding:40px 0;background:#f7f8fb}
+.group-photo-section h2{margin:0 0 20px}
+.group-lex-hero{background:#10223e;color:#fff;padding:clamp(35px,5vw,72px) 0}
+.group-lex-hero .group-shell{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+body.page-lex360 main .group-lex-hero h1{color:#fff;font-size:clamp(46px,5vw,72px);margin:0 0 16px}
+.group-lex-hero p{font-size:17px;color:#edf2f8;max-width:650px;margin:0 0 20px}
+.group-lex-hero .group-kicker{color:#ffcd56}
+.group-lex-hero figure{margin:0}.group-lex-hero img{width:100%;height:auto;max-height:390px;object-fit:contain;border-radius:14px}
+.group-lex-hero figcaption{font-size:12px;color:#e2e8f0;padding-top:8px}
+.group-lex-nav{background:#fff;border-bottom:1px solid #e1e6ed;padding:14px 0}
+.group-lex-nav .group-shell{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.group-lex-nav a{display:grid;gap:4px;padding:12px 8px;border-bottom:3px solid var(--pillar);text-decoration:none;color:#10223e;text-align:center;border-radius:6px;background:#f7f8fa}
+.group-lex-nav strong{font-size:14px}.group-lex-nav small{font-size:12px;line-height:1.4}
+.group-lex-intro{padding:38px 0;background:#f6f7fb}.group-lex-intro p{font-size:16px;max-width:850px}
+.group-lex-pillar{padding:clamp(36px,5vw,68px) 0;border-bottom:1px solid #e1e6ed}
+.group-lex-pillar:nth-of-type(even){background:#f8fafc}
+.group-lex-pillar .group-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.group-lex-pillar .group-lex-copy{min-width:0;border-left:4px solid var(--pillar);padding-left:20px}
+.group-lex-pillar .group-lex-copy p{font-size:16px;line-height:1.7}
+.group-lex-pillar h2{margin:8px 0 12px}
+.group-lex-pillar .group-kicker{color:var(--pillar)}
+.group-lex-pillar h3{font-size:16px;font-weight:800;margin:22px 0 8px;color:#10223e}
+.group-lex-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:12px 0}
+.group-lex-list li{padding:7px 11px;border-radius:8px;border:1px solid #d9e2ed;font-size:13px;line-height:1.4;background:white;color:#253957}
+.group-lex-evidence{display:grid;gap:16px;min-width:0}
+.group-lex-evidence .group-photo-card img{aspect-ratio:16/10;max-height:340px;object-fit:contain}
+.group-lex-evidence .group-photo-card figcaption{font-size:13px}
+.group-lex-note{padding:18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;font-size:14px;line-height:1.6;color:#334155}
+@media(min-width:1025px) and (max-width:1190px){body .group-site-header .header-inner{gap:10px}.group-site-header .main-nav{gap:8px}.group-site-header .nav-link{font-size:11px}.group-site-header .brand{width:118px}.group-site-header .header-cta{padding-inline:12px}}
+@media(max-width:1024px){:root{--header-h:98px}body .group-site-header .header-inner{height:68px;min-height:68px;gap:14px}body .group-site-header .main-nav{display:none!important}body .group-site-header .mobile-toggle{display:block!important;margin-left:0}body .group-site-header .header-cta{margin-left:auto}body .group-site-header .group-utility .group-shell{min-height:30px}body.page-school main section[id]{scroll-margin-top:calc(var(--header-h) + 130px)}.group-lex-nav .group-shell{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){body .group-site-header .group-utility .group-shell,body .group-site-header .header-inner,body.page main .container,body.home-page main .container,body main .container-xl{width:calc(100% - 32px)}body .group-site-header .group-utility nav{display:none}body .group-site-header .group-utility .group-shell>span{font-size:10px;line-height:1.3}body.page main :is(h1,.hero-title,.school-hero-copy h1){font-size:clamp(35px,9vw,48px);line-height:1.09}body.page main :is(h2,.section-title){font-size:clamp(29px,7.2vw,40px)}body.page main :is(.hero-lead,.section-intro,.section-sub){font-size:15px}body main .school-overview-grid,body main .school-campus-grid{grid-template-columns:minmax(0,1fr)}body main .group-pillar small{font-size:11px}.group-lex-nav .group-shell{grid-template-columns:repeat(2,minmax(0,1fr))}.group-lex-hero .group-shell,.group-lex-pillar .group-shell{grid-template-columns:minmax(0,1fr);gap:22px}.group-lex-pillar .group-lex-copy{padding-left:14px}}

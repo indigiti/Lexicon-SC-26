@@ -8,16 +8,10 @@ foreach ($schools as $candidate) {
 }
 $school ??= [];
 $q = urlencode((string)($school['mapQuery'] ?? $campus['name'] ?? 'The Lexicon Schools Pune'));
-$galleryItems = content('campus-galleries')[$schoolSlug] ?? [];
-if (!empty($school['image'])) {
-    array_unshift($galleryItems, [
-        'image' => $school['image'],
-        'alt' => ($school['name'] ?? 'Lexicon campus') . ' main entrance',
-        'caption' => 'School entrance',
-        'approved' => true,
-    ]);
-}
-$galleryItems = array_filter($galleryItems, static fn(array $item): bool => !empty($item['image']) && !empty($item['approved']));
+$galleryItems = group_gallery($schoolSlug);
+$overviewPhoto = $galleryItems[0] ?? null;
+$facilityPhoto = $galleryItems[1] ?? null;
+$galleryItems = array_slice($galleryItems,2);
 $transportData = content('transport');
 $transportCampus = $transportData['campuses'][$schoolSlug] ?? [];
 $transportRoutes = (int)($transportCampus['route_count'] ?? 0);
@@ -68,7 +62,7 @@ $academicFmt = static function(string $date,string $format='d M'): string { try 
     <?php foreach (($campus['story'] ?? []) as $paragraph): ?><p><?= e($paragraph) ?></p><?php endforeach; ?>
     <div class="school-inline-links"><a class="text-link" href="/lex360">Discover the Lexicon Difference →</a><a class="text-link" href="/about#philosophy">Vision, Mission &amp; Values →</a></div>
   </div>
-  <figure class="school-overview-media"><img src="<?= e($school['image'] ?? '') ?>" alt="<?= e(($campus['short'] ?? '') . ' campus') ?>" loading="lazy"><figcaption><?= e($campus['name'] ?? '') ?></figcaption></figure>
+  <?php if ($overviewPhoto): ?><div class="school-overview-media"><?php group_photo_card($overviewPhoto); ?></div><?php else: ?><aside class="school-gallery-empty"><h3>Life at <?= e($school['short'] ?? 'Lexicon') ?></h3><p>Explore student learning and school activities in the official campus gallery.</p><a class="text-link" href="<?= e(rtrim($school['website'],'/').'/gallery/') ?>">Explore school gallery →</a></aside><?php endif; ?>
 </div></section>
 
 <section class="school-learning" id="learning"><div class="container">
@@ -85,20 +79,14 @@ $academicFmt = static function(string $date,string $format='d M'): string { try 
   <div class="school-campus-copy"><div class="eyebrow">Campus &amp; Facilities</div><h2 class="section-title">Designed for the rhythm of a school day.</h2><p>Academic spaces, technology, safety systems and student services work together to support learning from early years through Senior Secondary.</p>
     <div class="school-facility-grid"><?php foreach (($campus['facilities'] ?? []) as $facility): ?><article><strong><?= e($facility['value'] ?? '') ?></strong><h3><?= e($facility['label'] ?? '') ?></h3><p><?= e($facility['detail'] ?? '') ?></p></article><?php endforeach; ?></div>
   </div>
-  <div class="school-campus-visual"><img src="<?= e($school['image'] ?? '') ?>" alt="<?= e(($school['name'] ?? 'Lexicon campus') . ' entrance') ?>" loading="lazy"><div class="campus-address-card"><span>Campus Address</span><address><?= e($school['address'] ?? '') ?></address><?php if (!empty($school['phone'])): ?><a href="tel:<?= e($school['phoneHref'] ?? '') ?>"><?= e($school['phone']) ?></a><?php endif; ?><?php if (!empty($school['email'])): ?><a href="mailto:<?= e($school['email']) ?>"><?= e($school['email']) ?></a><?php endif; ?></div></div>
+  <div class="school-campus-visual"><?php if ($facilityPhoto): ?><?php group_photo_card($facilityPhoto); ?><?php endif; ?><div class="campus-address-card"><span>Campus Address</span><address><?= e($school['address'] ?? '') ?></address><?php if (!empty($school['phone'])): ?><a href="tel:<?= e($school['phoneHref'] ?? '') ?>"><?= e($school['phone']) ?></a><?php endif; ?><?php if (!empty($school['email'])): ?><a href="mailto:<?= e($school['email']) ?>"><?= e($school['email']) ?></a><?php endif; ?></div></div>
 
 </div></section>
 
-<?php if (!empty($galleryItems)): ?>
 <section class="campus-gallery-section" id="gallery"><div class="container">
-  <div class="section-head-row"><div><div class="eyebrow">Campus Gallery</div><h2 class="section-title">Explore <?= e($school['short'] ?? 'our school') ?>.</h2></div></div>
-  <div class="campus-gallery-grid"><?php foreach ($galleryItems as $item): ?>
-    <figure><img src="<?= e($item['image']) ?>" alt="<?= e($item['alt'] ?? 'Campus view') ?>" loading="lazy" decoding="async"><figcaption><?= e($item['caption'] ?? '') ?></figcaption></figure>
-  <?php endforeach; ?></div>
-  <p class="campus-gallery-note">Additional facility and activity photographs will be added after school review and image approval.</p>
+  <div class="section-head-row"><div><div class="eyebrow">Campus Gallery</div><h2 class="section-title">Life at <?= e($school['short'] ?? 'Lexicon') ?>.</h2></div><a class="text-link" href="<?= e(rtrim($school['website'],'/').'/gallery/') ?>">Explore the official gallery →</a></div>
+  <?php if ($galleryItems): ?><div class="group-photo-grid"><?php foreach ($galleryItems as $item) group_photo_card($item); ?></div><?php else: ?><p class="school-gallery-empty">Visit the official campus gallery for photographs of student activities and school events.</p><?php endif; ?>
 </div></section>
-<?php endif; ?>
-
 <section class="school-transport" id="transport"><div class="container school-transport-grid">
   <div><div class="eyebrow">Transport &amp; Commute · 2026–27</div><h2 class="section-title">Check whether a current route serves your area.</h2><p>Search the sanitized campus transport directory by locality, society or stop name. Route and stop availability remains subject to operational confirmation by the school transport team.</p><div class="school-transport-stats"><div><strong><?= e($transportRoutes) ?></strong><span>Routes</span></div><div><strong><?= e($transportStops) ?></strong><span>Stops</span></div></div><div class="card-actions"><a class="btn btn-lexicon" href="/schools/<?= e($schoolSlug) ?>/transport">Find My Stop →</a><a class="btn btn-outline-lexicon" href="/enquire?campus=<?= e($schoolSlug) ?>&amp;reason=transport">Ask About Transport</a></div></div>
   <aside class="school-transport-card"><span>Transport Route Finder</span><h3>Search before you enquire.</h3><p>See current route numbers and listed stops without publishing vehicle registration numbers or departure times.</p><a href="/schools/<?= e($schoolSlug) ?>/transport">Explore <?= e($campus['short'] ?? '') ?> routes →</a></aside>
