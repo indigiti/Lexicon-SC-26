@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {chromium} from '../webhdp/node_modules/playwright/index.mjs';
 const output='campus-visual-audit';fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
-const origin='http://127.0.0.1:8765/lexiconschoolgroup/';
+const origin=process.env.CAMPUS_TEST_ORIGIN||'http://127.0.0.1:8765/lexiconschoolgroup/';
 const results=[];
 try{
  for(const width of [390,768,1440]){
