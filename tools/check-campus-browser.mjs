@@ -5,6 +5,7 @@ const output='campus-visual-audit';fs.mkdirSync(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
 const origin=process.env.CAMPUS_TEST_ORIGIN||'http://127.0.0.1:8765/lexiconschoolgroup/';
 const results=[];
+let failure=null;
 try{
  for(const width of [390,768,1440]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
@@ -71,6 +72,6 @@ try{
   }
   await context.close();
  }
-}finally{await browser.close();fs.writeFileSync(output+'/results.json',JSON.stringify(results,null,2));}
+}catch(error){failure={message:error instanceof Error?error.message:String(error)};throw error;}finally{await browser.close();fs.writeFileSync(output+'/results.json',JSON.stringify(results,null,2));fs.writeFileSync(output+'/summary.json',JSON.stringify({expected:228,completed:results.length,status:!failure&&results.length===228?'passed':'failed',failure},null,2));}
 assert.equal(results.length,228,'Expected 76 routes across three viewports');
 console.log('HDP layout parity and WAG/KLN full-route browser regression passed: '+results.length+' page/viewport combinations');
