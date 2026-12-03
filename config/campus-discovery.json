@@ -1,0 +1,23 @@
+{
+  "hadapsar": {
+    "allowOpenAISearch": true,
+    "allowGPTBotTraining": false,
+    "allowGoogleExtended": false,
+    "publishLlmsTxt": true,
+    "contentReviewedOn": null
+  },
+  "wagholi": {
+    "allowOpenAISearch": true,
+    "allowGPTBotTraining": false,
+    "allowGoogleExtended": false,
+    "publishLlmsTxt": true,
+    "contentReviewedOn": null
+  },
+  "kalyani-nagar": {
+    "allowOpenAISearch": true,
+    "allowGPTBotTraining": false,
+    "allowGoogleExtended": false,
+    "publishLlmsTxt": true,
+    "contentReviewedOn": null
+  }
+}

@@ -96,7 +96,7 @@ edit('scripts/finalize-export.mjs',s=>{
  }
  return out;
 });
-edit('package.json',s=>{const p=JSON.parse(s);p.scripts.build='node scripts/upgrade-campus-media.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs && node ../tools/campus-seo.mjs '+campus;return JSON.stringify(p,null,2)+'\n'});
+edit('package.json',s=>{const p=JSON.parse(s);p.scripts.dev='node ../tools/campus-knowledge.mjs '+campus+' && next dev';p.scripts.build='node ../tools/campus-knowledge.mjs '+campus+' && node scripts/upgrade-campus-media.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs && node ../tools/campus-seo.mjs '+campus;return JSON.stringify(p,null,2)+'\n'});
 // Supply responsive variants to all reused gallery, award and learning components.
 write('lib/campus-responsive.ts',"import variants from '@/content/responsive-media.json';\nimport {sitePath} from '@/lib/site-path';\nconst base=process.env.NEXT_PUBLIC_BASE_PATH||'';\nexport function campusSrcSet(src:string){const key=base&&src.startsWith(base+'/')?src.slice(base.length):src;const set=(variants as Record<string,string>)[key];return set?.split(', ').map(s=>sitePath(s)).join(', ');}\n");
 // The generated variant manifest is replaced by the build script before TypeScript compilation.

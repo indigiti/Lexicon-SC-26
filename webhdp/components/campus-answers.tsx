@@ -1,0 +1,3 @@
+import {campusKnowledge} from '@/lib/campus-knowledge';
+import {sitePath} from '@/lib/site-path';
+export function AdmissionAnswers(){const k=campusKnowledge();return <section className="platform-panel" aria-labelledby="admissions-at-a-glance"><h2 id="admissions-at-a-glance">Admissions at a glance</h2><p>{k.quick[3].answer}</p><p>{k.quick[4].answer}</p><p>For the complete session-specific age ranges and document list, visit <a className="editorial-link" href={sitePath('/school-information/#admission-facts')}>School information and admission facts</a>.</p><p>Contact <a href={'tel:'+k.phoneHref}>{k.phone}</a> to confirm current availability.</p></section>}
