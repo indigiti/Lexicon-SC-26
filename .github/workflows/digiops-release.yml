@@ -112,6 +112,16 @@ jobs:
             webwag/content/media-recovery-report.json
             webkln/content/media-recovery-report.json
           if-no-files-found: warn
+      - name: Apply and validate shared campus SEO
+        run: |
+          set -euo pipefail
+          node tools/check-campus-seo.mjs
+          node tools/check-campus-seo-production.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus-seo-audit
+          path: seo-audit/
+          if-no-files-found: error
       - name: Prepare DigiOps release
         run: |
           php tools/package-digiops-release.php
@@ -126,6 +136,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Independent static campus browser audit
+        id: campus_browser
         continue-on-error: true
         shell: bash
         run: |
@@ -138,6 +149,13 @@ jobs:
             sleep 1
           done
           node tools/check-campus-browser.mjs
+      - name: Report independent browser audit outcome
+        if: always()
+        run: |
+          echo '### Independent campus browser audit: ${{ steps.campus_browser.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          if [ '${{ steps.campus_browser.outcome }}' != 'success' ]; then
+            echo '::warning::Campus browser audit did not pass; review the separate audit artifact before production approval.'
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

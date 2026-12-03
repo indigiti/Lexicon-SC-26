@@ -6,7 +6,7 @@ assert(['webwag','webkln'].includes(campus));
 const site=JSON.parse(fs.readFileSync('content/site.json','utf8'));
 const routes=JSON.parse(fs.readFileSync('content/routes.json','utf8'));
 const base='/lexiconschoolgroup/'+campus;
-const all=['',...routes.map(r=>r.slug),...Object.keys(site.aliases),'parents','explore','ask','search'];
+const all=['',...routes.map(r=>r.slug),...Object.keys(site.aliases),'parents','explore','ask','search','school-information'];
 for(const slug of all){
  const html=fs.readFileSync(path.join('out',slug,'index.html'),'utf8');
  assert(html.includes('noindex'),slug+' indexing enabled');
@@ -14,7 +14,7 @@ for(const slug of all){
  assert(html.includes(base+'/_next/'),slug+' missing campus asset prefix');
 }
 for(const bad of ['app','content','source-pack','config','backend','node_modules','.git','.env'])assert(!fs.existsSync('out/'+bad),'Private source exposed: '+bad);
-assert.equal(new Set(all).size,campus==='webwag'?41:33,'Missing source or platform routes');
+assert.equal(new Set(all).size,campus==='webwag'?42:34,'Missing source or platform routes');
 if(site.aliases.staff==='mandatory-disclosure/staff'){
  assert(fs.existsSync('out/staff/index.html'),'Public staff disclosure alias missing');
  assert(!fs.existsSync('out/staff/draft-studio.html'),'Private authoring interface exposed');

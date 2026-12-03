@@ -29,6 +29,10 @@ const review=JSON.parse(fs.readFileSync(path.join(target,'content/source-audit.j
 const known=new Set(routes.map(r=>r.slug)); 
 edit('lib/navigation.ts',s=>s.replace('export const navigation=','const originalNavigation=').replace(/;\s*$/,';')+'\nexport const navigation=originalNavigation.map(n=>({...n,items:n.items?.filter(([,slug])=>'+JSON.stringify([...known])+'.includes(slug))}));\n');
 for(const name of ['app','components','next.config.ts'])fs.cpSync(path.join(templates,name),path.join(target,name),{recursive:true});
+for(const name of ['app/school-information','lib/campus-knowledge.ts','components/campus-answers.tsx'])copy(name);
 fs.writeFileSync(path.join(target,'content/engine-audit.json'),JSON.stringify({campus:site.slug,routes:routes.length,missingImageReferences:review.missing_image_urls.length},null,2));
 execFileSync('node',[path.join(root,'tools/prepare-campus-parity.mjs'),campus],{stdio:'inherit'});
+const school=JSON.parse(fs.readFileSync(path.join(root,'content/schools.json'),'utf8')).find(s=>s.slug===site.slug);
+if(!school)throw Error('Missing canonical campus identity');
+fs.writeFileSync(path.join(target,'content/local-seo.json'),JSON.stringify({name:school.name,address:school.address,phone:school.phone,phoneHref:school.phoneHref,email:school.email,mapUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(school.mapQuery),affiliation:school.affiliation,udise:school.udise},null,2));
 console.log('Prepared '+campus+' from '+routes.length+' captured non-home routes');

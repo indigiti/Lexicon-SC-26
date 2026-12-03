@@ -3,8 +3,8 @@
   "version": "0.4.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/unpack-assets.mjs && next dev",
-    "build": "node scripts/unpack-assets.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs",
+    "dev": "node ../tools/campus-knowledge.mjs webhdp && node scripts/unpack-assets.mjs && next dev",
+    "build": "node ../tools/campus-knowledge.mjs webhdp && node scripts/unpack-assets.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs && node ../tools/campus-seo.mjs webhdp",
     "check": "node scripts/validate.mjs && node scripts/check-page-experiences.mjs && node scripts/check-compact-home.mjs && node scripts/check-publishing.mjs && node scripts/check-platform-source.mjs",
     "typecheck": "tsc --noEmit",
     "recover-media": "node scripts/recover-media.mjs",
