@@ -20,7 +20,8 @@ try{
    page.on('pageerror',e=>errors.push(e.message));
    const base=origin+campus;
    const routeData=JSON.parse(fs.readFileSync(campus+'/content/routes.json','utf8'));
-   const routes=['/',...routeData.map(r=>'/'+r.slug+'/'),'/search/','/parents/','/ask/','/explore/'];
+   const site=JSON.parse(fs.readFileSync(campus+'/content/site.json','utf8'));
+   const routes=[...new Set(['/',...routeData.map(r=>'/'+r.slug+'/'),...Object.keys(site.aliases).map(s=>'/'+s+'/'),'/search/','/parents/','/ask/','/explore/'])];
    for(const route of routes){
     const response=await page.goto(base+route,{waitUntil:'load'});
     assert.equal(response.status(),200,campus+route);
@@ -71,4 +72,5 @@ try{
   await context.close();
  }
 }finally{await browser.close();fs.writeFileSync(output+'/results.json',JSON.stringify(results,null,2));}
-console.log('HDP layout parity and WAG/KLN full-route browser regression passed');
+assert.equal(results.length,222,'Expected 74 routes across three viewports');
+console.log('HDP layout parity and WAG/KLN full-route browser regression passed: '+results.length+' page/viewport combinations');

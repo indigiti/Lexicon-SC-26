@@ -14,6 +14,11 @@ for(const slug of all){
  assert(html.includes(base+'/_next/'),slug+' missing campus asset prefix');
 }
 for(const bad of ['app','content','source-pack','config','backend','node_modules','.git','.env'])assert(!fs.existsSync('out/'+bad),'Private source exposed: '+bad);
+assert.equal(new Set(all).size,campus==='webwag'?41:33,'Missing source or platform routes');
+if(site.aliases.staff==='mandatory-disclosure/staff'){
+ assert(fs.existsSync('out/staff/index.html'),'Public staff disclosure alias missing');
+ assert(!fs.existsSync('out/staff/draft-studio.html'),'Private authoring interface exposed');
+}
 const defaults=JSON.parse(fs.readFileSync('out/api/integration-defaults.json','utf8'));
 assert.equal(defaults.campus,site.slug);
 assert.equal(defaults.enabled,false);

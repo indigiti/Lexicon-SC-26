@@ -88,7 +88,14 @@ fs.copyFileSync(path.join(root,'campus-engine/scripts/upgrade-campus-media.mjs')
 fs.copyFileSync(path.join(root,'campus-engine/scripts/responsive-media.mjs'),path.join(dest,'scripts/responsive-media.mjs'));
 fs.copyFileSync(path.join(root,'campus-engine/scripts/recover-media.mjs'),path.join(dest,'scripts/recover-media.mjs'));
 edit('lib/seo.ts',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin));
-edit('scripts/finalize-export.mjs',s=>s.replaceAll('https://hadapsar.lexiconedu.in',site.origin).replace("'parents','explore','ask','search'];","'parents','explore','ask','search',..."+JSON.stringify(Object.keys(site.aliases))+"];"));
+edit('scripts/finalize-export.mjs',s=>{
+ let out=s.replaceAll('https://hadapsar.lexiconedu.in',site.origin).replace("'parents','explore','ask','search'];","'parents','explore','ask','search',..."+JSON.stringify(Object.keys(site.aliases))+"];");
+ if(site.aliases.staff==='mandatory-disclosure/staff'){
+  out=out.replace("['staff','content','backend'","['content','backend'");
+  out+="\n// The legacy /staff/ route is a public mandatory disclosure alias, never the private authoring studio.\nassert(fs.existsSync('out/staff/index.html'));\nfunction checkStaffRoute(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);assert(!entry.isSymbolicLink(),'Unexpected staff symlink');if(entry.isDirectory()){assert(entry.name.startsWith('__next'),'Unexpected staff subdirectory: '+file);checkStaffRoute(file);}else assert(entry.isFile()&&(entry.name==='index.html'||entry.name==='index.txt'||entry.name.endsWith('.txt')&&entry.name.startsWith('__next')),'Unexpected private staff file: '+file);}}\ncheckStaffRoute('out/staff');\n";
+ }
+ return out;
+});
 edit('package.json',s=>{const p=JSON.parse(s);p.scripts.build='node scripts/upgrade-campus-media.mjs && node scripts/responsive-media.mjs && next build && node scripts/package-static.mjs && node scripts/finalize-export.mjs';return JSON.stringify(p,null,2)+'\n'});
 // Supply responsive variants to all reused gallery, award and learning components.
 write('lib/campus-responsive.ts',"import variants from '@/content/responsive-media.json';\nimport {sitePath} from '@/lib/site-path';\nconst base=process.env.NEXT_PUBLIC_BASE_PATH||'';\nexport function campusSrcSet(src:string){const key=base&&src.startsWith(base+'/')?src.slice(base.length):src;const set=(variants as Record<string,string>)[key];return set?.split(', ').map(s=>sitePath(s)).join(', ');}\n");
