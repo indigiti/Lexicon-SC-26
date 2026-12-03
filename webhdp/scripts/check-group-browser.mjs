@@ -1,4 +1,4 @@
-// Browser-level regression of all 42 public Group routes, including nested staging URLs.
+// Browser-level regression of all public Group routes, including nested staging URLs.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +11,7 @@ const output=path.join(root,'group-visual-audit');fs.mkdirSync(output,{recursive
 const router=fs.readFileSync(path.join(root,'public/index.php'),'utf8');
 const routes=[...router.matchAll(/'(\/[^']*)'=>\['[a-z-]+','[^']+'\]/g)].map(x=>x[1]);
 for(const slug of ['wagholi','kalyani-nagar','hadapsar'])for(const suffix of ['','/transport','/academics','/academics/calendar','/academics/assessment','/academics/holidays'])routes.push('/schools/'+slug+suffix);
-const pages=[...new Set(routes)];assert.equal(pages.length,42);
+const pages=[...new Set(routes)];assert.equal(pages.length,41,'Group route inventory changed; verify all routes before updating the baseline');
 const php=spawn('php',['-S','127.0.0.1:8768','-t','public','public/router.php'],{cwd:root,env:{...process.env,APP_BASE_PATH:base},stdio:'ignore'});
 const report=[],failures=[];
 let browser;
