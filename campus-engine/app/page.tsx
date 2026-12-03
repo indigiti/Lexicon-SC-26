@@ -1,8 +1,26 @@
 import fs from 'node:fs';
-import {sitePath} from '@/lib/site-path';
-import {EditorialPage} from '@/components/editorial-page';
-import {resolveImage,type PageExperience,type MediaItem} from '@/lib/page-experience';
+import {CompactMotion} from '@/components/compact-motion';
+import {responsiveHome} from '@/lib/responsive-home';
+import {siteHtml,sitePath} from '@/lib/site-path';
+import {ParentHub,ParentQuestions} from '@/components/parent-hub';
+import {PlatformLinks} from '@/components/platform-links';
+import {LearningPath} from '@/components/learning-path';
+import {CampusGallery} from '@/components/campus-gallery';
+import {SchoolStories} from '@/components/school-stories';
+import {StudentVoices} from '@/components/student-voices';
+import {SchoolPublications} from '@/components/school-publications';
+import {AwardCards} from '@/components/award-cards';
+import {awardViews} from '@/lib/award-view';
+import {getExperience,type CardItem,type LinkItem} from '@/lib/page-experience';
+import {VideoLibrary} from '@/components/video-library';
+import {canonicalMetadata} from '@/lib/seo';
 import site from '@/content/site.json';
-import {getExperience} from '@/lib/page-experience';
-export default function Home(){const home:PageExperience=JSON.parse(fs.readFileSync('content/experience/home.json','utf8'));const areas=['about-us','programmes','facilities','leadership','buzz','gallery','admission-policy','contact'];const gallery=getExperience('gallery');const images=(gallery?.sections.find(s=>s.kind==='albums')?.items||[]) as {title:string;items:MediaItem[]}[];const hero=images.flatMap(a=>a.items).map(resolveImage).filter(m=>m.src&&(m.width||0)>=300).slice(0,3);
-return <><section className="hero campus-main-hero"><div className="wrap campus-hero-grid"><div><div className="eyebrow"><span/> {site.campus} · Pune</div><h1>{site.headline}</h1><p>{site.name}</p><p>Learn. Grow. Excel. Innovate.</p><div className="actions"><a className="btn gold" href={site.admissions}>Apply now ↗</a><a className="btn outline" href={sitePath('/about-us/')}>Discover our school</a></div></div><div className="campus-hero-photos">{hero.map((m,i)=><img key={m.src+'-'+i} src={m.src} width={m.width} height={m.height} alt={m.alt} loading={i?'lazy':'eager'}/>)}</div></div></section><section className="section"><div className="wrap"><div className="eyebrow"><span/> Discover Lexicon</div><h2 className="campus-heading">Explore our school.</h2><div className="campus-link-grid">{areas.map(slug=><a key={slug} className="editorial-card editorial-card-body" href={sitePath('/'+slug+'/')}><h3>{getExperience(slug)?.title||slug}</h3><span className="editorial-link">Explore →</span></a>)}</div></div></section><EditorialPage page={{...home,title:'Life at '+site.campus,slug:'home'}}/></>}
+import highlights from '@/content/campus-highlights.json';
+export const metadata={...canonicalMetadata('')};
+export default function Home(){
+ const html=fs.readFileSync('content/compact-home.html','utf8');
+ const awards=(getExperience('awards-and-recognition')?.sections.find(s=>s.kind==='awards')?.items||[]) as CardItem[];
+ const buzz=(getExperience('buzz')?.sections.find(s=>s.kind==='videos')?.items||[]) as LinkItem[];
+ const home=getExperience('home');
+ return <><CompactMotion html={siteHtml(responsiveHome(html))}/><div className="home-support"><SchoolPublications/><ParentHub/><PlatformLinks/><section className="section"><div className="wrap"><LearningPath/></div></section><CampusGallery/>{highlights.length>0&&<section className="section platform-links"><div className="wrap"><div className="eyebrow"><span/> CAMPUS HIGHLIGHTS</div><h2>Discover life at {site.campus}.</h2><div className="publication-grid">{highlights.map(item=><article className="platform-panel" key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>)}</div><a className="editorial-link" href={sitePath('/facilities/')}>Explore campus facilities ↗</a></div></section>}<SchoolStories/><StudentVoices/><section className="section home-awards"><div className="wrap"><div className="sectionhead"><div><div className="eyebrow"><span/> CELEBRATING EXCELLENCE</div><h2>Awards &amp; recognition.</h2></div><a className="editorial-link" href={sitePath('/awards-and-recognition/')}>All awards ↗</a></div><AwardCards items={awardViews(awards.slice(0,4))}/></div></section>{buzz.length>0&&<section className="section"><div className="wrap"><div className="sectionhead"><div><div className="eyebrow"><span/> SCHOOL STORIES</div><h2>Lexicon Buzz.</h2></div><a className="editorial-link" href={sitePath('/buzz/')}>All Buzz videos ↗</a></div><VideoLibrary items={buzz}/></div></section>}<SchoolPublications kind="news"/><ParentQuestions/><section className="section"><div className="wrap"><h2>Begin your journey at {site.campus}.</h2><p>{home?.intro}</p><a className="btn gold" href={sitePath('/admission-policy/')}>Admission information ↗</a></div></section></div></>
+}

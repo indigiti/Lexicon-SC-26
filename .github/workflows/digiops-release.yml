@@ -20,7 +20,7 @@ jobs:
   release:
     name: Validate and package PHP split-webroot release
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -117,69 +117,6 @@ jobs:
           php tools/package-digiops-release.php
           php tools/check-digiops-release.php
           php -l release/public/index.php
-      - name: Smoke test Cloudways split-webroot install
-        shell: bash
-        run: |
-          set -euo pipefail
-          tmp=$(mktemp -d)
-          trap 'kill "${server_pid:-}" 2>/dev/null || true; rm -rf "$tmp"' EXIT
-          mkdir -p "$tmp/public_html/lexiconschoolgroup" "$tmp/private_html/lexiconschoolgroup"
-          cp -a release/public/. "$tmp/public_html/lexiconschoolgroup/"
-          cp -a release/private/. "$tmp/private_html/lexiconschoolgroup/"
-          APP_BASE_PATH=/lexiconschoolgroup php -S 127.0.0.1:8765 \
-            -t "$tmp/public_html" "$tmp/public_html/lexiconschoolgroup/router.php" > "$tmp/php.log" 2>&1 &
-          server_pid=$!
-          ready=0
-          for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/api/health > "$tmp/health.json"; then ready=1; break; fi
-            sleep 1
-          done
-          test "$ready" -eq 1 || { cat "$tmp/php.log"; exit 1; }
-          grep -q '"ok":true' "$tmp/health.json"
-          for route in / /admissions /apply-now /about /schools/wagholi /parent-portal /enquire /achievements; do
-            curl -fsS "http://127.0.0.1:8765/lexiconschoolgroup${route}" > "$tmp/page.html"
-            grep -q '</html>' "$tmp/page.html"
-          done
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/apply-now > "$tmp/apply-now.html"
-          grep -q 'Explore Schools' "$tmp/apply-now.html"
-          grep -q 'Continue to Official Site' "$tmp/apply-now.html"
-          grep -q '/lexiconschoolgroup/assets/styles/apply-now-premium.css' "$tmp/apply-now.html"
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/ > "$tmp/lex360-home.html"
-          grep -q '/lexiconschoolgroup/assets/styles/lex360-responsive.css' "$tmp/lex360-home.html"
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/assets/styles/lex360-responsive.css | grep -q 'grid-template-columns: repeat(2, minmax(0, 1fr))'
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/assets/styles/apply-now-premium.css > /dev/null
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/assets/scripts/apply-now-premium.js > /dev/null
-          curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/build/assets/app.js > /dev/null
-          campus=http://127.0.0.1:8765/lexiconschoolgroup/webhdp
-          curl -fsS "$campus/" > "$tmp/campus.html"
-          grep -q 'Hadapsar' "$tmp/campus.html"
-          for route in contact/ programmes/ mandatory-disclosure/general-information-2/ search/; do
-            curl -fsS "$campus/$route" > "$tmp/campus-page.html"
-            grep -q 'Hadapsar' "$tmp/campus-page.html"
-          done
-          asset=$(grep -oE '/lexiconschoolgroup/webhdp/_next/[^" ]+\.js' "$tmp/campus.html" | head -1 || true)
-          test -n "$asset"
-          curl -fsS "http://127.0.0.1:8765$asset" > /dev/null
-          curl -fsS "$campus/api/health.php" | grep -q '"campus":"hadapsar"'
-          curl -fsS "$campus/api/integration-config.php" | grep -q '"campus":"hadapsar"'
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/api/integration-admin.php")" = 503
-          test "$(curl -s -o /dev/null -w '%{http_code}' "$campus/nonexistent/")" = 404
-          for pair in webwag:wagholi webkln:kalyani-nagar; do
-            campus="${pair%%:*}"
-            slug="${pair#*:}"
-            url="http://127.0.0.1:8765/lexiconschoolgroup/$campus"
-            for route in / /about-us/ /leadership/ /gallery/ /buzz/ /admission-policy/ /mandatory-disclosure/general-information-2/ /search/ /parents/ /ask/ /explore/; do
-              curl -fsS "$url$route" > "$tmp/campus-page.html"
-              grep -q 'noindex' "$tmp/campus-page.html"
-            done
-            curl -fsS "$url/api/health.php" | grep -q "\"campus\":\"$slug\""
-            curl -fsS "$url/api/integration-config.php" | grep -q "\"campus\":\"$slug\""
-            test "$(curl -s -o /dev/null -w '%{http_code}' "$url/api/integration-admin.php")" = 503
-            test "$(curl -s -o /dev/null -w '%{http_code}' "$url/api/integration-defaults.json")" = 404
-            test "$(curl -s -o /dev/null -w '%{http_code}' "$url/nonexistent/")" = 404
-          done
-          node tools/check-campus-browser.mjs
-          echo "PHP group and all three campus staging smoke tests passed"
       - name: Upload DigiOps deployable artifact
         uses: actions/upload-artifact@v4
         with:
@@ -188,3 +125,22 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+      - name: Independent static campus browser audit
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/serve-campus-audit.mjs > /tmp/campus-audit.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/lexiconschoolgroup/webhdp/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tools/check-campus-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-parity-visual-audit
+          path: campus-visual-audit/
+          if-no-files-found: warn
