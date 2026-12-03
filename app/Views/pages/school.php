@@ -94,7 +94,7 @@ $academicFmt = static function(string $date,string $format='d M'): string { try 
 
 <section class="school-lex360" id="lex360"><div class="container">
   <div class="section-head-row school-lex-head"><div><div class="eyebrow light">The Lexicon Difference</div><h2><?= e($campus['experience_title'] ?? 'LEX360') ?></h2></div><p><?= e($campus['experience_text'] ?? '') ?></p></div>
-  <div class="school-experience-grid"><?php foreach (($campus['experience_cards'] ?? []) as $card): ?><article><img src="<?= e($card['image'] ?? '') ?>" alt="" loading="lazy"><div><h3><?= e($card['title'] ?? '') ?></h3><p><?= e($card['text'] ?? '') ?></p></div></article><?php endforeach; ?></div>
+  <div class="school-experience-grid"><?php foreach (($campus['experience_cards'] ?? []) as $card): ?><article class="school-experience-text"><div><h3><?= e($card['title'] ?? '') ?></h3><p><?= e($card['text'] ?? '') ?></p></div></article><?php endforeach; ?></div>
   <a class="school-lex-link" href="/lex360">Explore LEX360 in depth ↗</a>
 </div></section>
 
