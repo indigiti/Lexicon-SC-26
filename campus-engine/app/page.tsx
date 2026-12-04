@@ -18,7 +18,7 @@ import site from '@/content/site.json';
 import highlights from '@/content/campus-highlights.json';
 export const metadata={...canonicalMetadata('')};
 export default function Home(){
- const html=fs.readFileSync('content/compact-home.html','utf8');
+ const html=fs.readFileSync(fs.existsSync('content/hero-home.html')?'content/hero-home.html':'content/compact-home.html','utf8');
  const awards=(getExperience('awards-and-recognition')?.sections.find(s=>s.kind==='awards')?.items||[]) as CardItem[];
  const buzz=(getExperience('buzz')?.sections.find(s=>s.kind==='videos')?.items||[]) as LinkItem[];
  const home=getExperience('home');

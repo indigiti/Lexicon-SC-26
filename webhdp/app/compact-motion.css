@@ -468,3 +468,7 @@ body{color:#2f3080}.top{color:#2f3080;background:#f1f1f8}.top a{color:#2f3080}.h
   .compact-home .purpose-foot::before,
   .compact-home .intro-layout > div:first-child::before { inset: -8px; }
 }
+
+/* Curated source-image focal points, independent of animation transforms. */
+.compact-home .hero .slide .camera img{object-position:var(--hero-desktop,50% 40%)}
+@media(max-width:760px){.compact-home .hero .slide .camera img{object-position:var(--hero-mobile,50% 40%)}}

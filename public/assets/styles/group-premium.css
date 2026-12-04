@@ -195,3 +195,16 @@ body.page-school main .section-head-row{flex-wrap:wrap}
  body.page-school main .other-school-card{grid-template-columns:minmax(0,.4fr) minmax(0,.6fr)}
 }
 @media(max-width:900px){body.page-school main :is(.school-hero-grid,.school-overview-grid,.school-campus-grid,.school-voice-grid,.school-admissions-grid,.school-transport-grid,.school-academic-pulse-grid,.school-single-map){grid-template-columns:minmax(0,1fr)}body.page-school main .school-hero-copy{padding-inline-end:0}}
+
+/* Group hero carousel retains the original split composition and heading. */
+.group-hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+.group-hero-slide.is-active{opacity:1;visibility:visible}
+.group-hero-media .group-hero-slide img{object-position:var(--hero-desktop,50% 40%);width:100%;height:100%;object-fit:cover}
+.group-hero-controls{display:flex;align-items:center;gap:8px;margin-top:20px;color:#fff;flex-wrap:wrap;max-width:100%}
+.group-hero-controls[hidden]{display:none}
+.group-hero-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #ffffff85;border-radius:50%;background:transparent;color:white;cursor:pointer;font-size:19px}
+.group-hero-controls button:focus-visible{outline:2px solid #f4d58b;outline-offset:3px}
+.group-hero-controls button:hover{background:#ffffff20}
+.group-hero-label{font-size:12px;line-height:1.3;max-width:190px}
+@media(max-width:760px){.group-hero-media .group-hero-slide img{object-position:var(--hero-mobile,50% 40%)}.group-hero-controls{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.group-hero-slide{transition:none}}

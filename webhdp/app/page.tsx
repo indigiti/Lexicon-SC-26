@@ -18,7 +18,7 @@ import {canonicalMetadata} from '@/lib/seo';
 import {SchoolStories} from '@/components/school-stories';
 export const metadata={...canonicalMetadata('')};
 export default function Home(){
- const html=fs.readFileSync(path.join(process.cwd(),'content/compact-home.html'),'utf8');
+ const html=fs.readFileSync(path.join(process.cwd(),fs.existsSync('content/hero-home.html')?'content/hero-home.html':'content/compact-home.html'),'utf8');
  const legacy=resolvedHomeHtml(fs.readFileSync(path.join(process.cwd(),'content/home.html'),'utf8'));
  // Keep the school news, student videos, award information and admissions links from the existing site.
  const sections=legacy.match(/<section\b[\s\S]*?<\/section>/g)||[];

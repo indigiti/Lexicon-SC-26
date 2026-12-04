@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "campuses": {
+    "webhdp": [
+      {
+        "src": "/assets/images/30a510fc483988ee6ebd.webp",
+        "chapter": "Belong",
+        "alt": "Hadapsar students reading together outdoors",
+        "width": 1200,
+        "height": 633,
+        "desktop": "52% 38%",
+        "mobile": "62% 35%"
+      },
+      {
+        "src": "/assets/images/3bb67089b2874c6947c7.webp",
+        "chapter": "Discover",
+        "alt": "Hadapsar students discussing their books outdoors",
+        "width": 1200,
+        "height": 633,
+        "desktop": "58% 38%",
+        "mobile": "71% 34%"
+      },
+      {
+        "src": "/assets/images/f8e1b848f22a81ec1c5b.webp",
+        "chapter": "Thrive",
+        "alt": "Hadapsar student leaders with school staff",
+        "width": 1200,
+        "height": 640,
+        "desktop": "50% 31%",
+        "mobile": "51% 30%"
+      }
+    ],
+    "webwag": [
+      {
+        "src": "/assets/images/4b0a78fef0ae0b105352c054.webp",
+        "chapter": "Belong",
+        "alt": "Wagholi students holding books together outdoors",
+        "width": 1400,
+        "height": 738,
+        "desktop": "52% 35%",
+        "mobile": "60% 29%"
+      },
+      {
+        "src": "/assets/images/a30d7fe45783dab463ad8de0.webp",
+        "chapter": "Discover",
+        "alt": "Wagholi teacher guiding students in a classroom",
+        "width": 1400,
+        "height": 738,
+        "desktop": "53% 32%",
+        "mobile": "44% 28%"
+      },
+      {
+        "src": "/assets/images/2e2d2cacbce630b212b4ca78.webp",
+        "chapter": "Thrive",
+        "alt": "Wagholi students reading together on campus",
+        "width": 1400,
+        "height": 738,
+        "desktop": "53% 33%",
+        "mobile": "53% 30%"
+      }
+    ],
+    "webkln": [
+      {
+        "src": "/assets/images/4bdb4bd28acdf9d112b3890e.webp",
+        "chapter": "Belong",
+        "alt": "Kalyani Nagar students together on the school grounds",
+        "width": 1400,
+        "height": 738,
+        "desktop": "50% 32%",
+        "mobile": "50% 27%"
+      },
+      {
+        "src": "/assets/images/606b490b236bd41807e0fa63.webp",
+        "chapter": "Discover",
+        "alt": "Kalyani Nagar students in discussion outdoors",
+        "width": 1400,
+        "height": 934,
+        "desktop": "51% 39%",
+        "mobile": "53% 39%"
+      },
+      {
+        "src": "/assets/images/336488746400971a26614499.webp",
+        "chapter": "Thrive",
+        "alt": "Kalyani Nagar students standing together on campus",
+        "width": 1400,
+        "height": 738,
+        "desktop": "51% 31%",
+        "mobile": "53% 28%"
+      }
+    ]
+  },
+  "group": [
+    {
+      "campus": "webhdp",
+      "slide": 0,
+      "label": "Hadapsar · Learning together"
+    },
+    {
+      "campus": "webwag",
+      "slide": 1,
+      "label": "Wagholi · Learning with guidance"
+    },
+    {
+      "campus": "webkln",
+      "slide": 0,
+      "label": "Kalyani Nagar · School community"
+    }
+  ]
+}

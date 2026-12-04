@@ -42,6 +42,17 @@ try{
      return {headerOK:!!(h&&b&&n&&Math.abs(b.left-h.left)<2&&Math.abs(b.width-h.width)<2&&n.top>=b.bottom-1&&h.bottom>=n.bottom-1&&n.right<=innerWidth+2),overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,mainWidth:Math.round(main?.width||0),h1,broken,low,overflowElements,images:localImages.length,viewport:innerWidth};
     });
     const issues=[];
+    if(route==='/'){
+      assert.equal(await page.locator('.group-hero-slide').count(),3);
+      const controls=page.locator('.group-hero-controls');await controls.waitFor();
+      assert.equal(await controls.locator('[data-hero-pause]').getAttribute('aria-pressed'),'true');
+      await controls.getByRole('button',{name:'Next campus photograph'}).click();
+      assert.match(await controls.locator('[data-hero-label]').innerText(),/Wagholi/);
+      await controls.getByRole('button',{name:'Next campus photograph'}).click();
+      assert.match(await controls.locator('[data-hero-label]').innerText(),/Kalyani Nagar/);
+      await controls.getByRole('button',{name:'Next campus photograph'}).click();
+      assert.match(await controls.locator('[data-hero-label]').innerText(),/Hadapsar/);
+    }
     if(response?.status()!==200)issues.push('HTTP '+response?.status());
     if(!metrics.headerOK)issues.push('Header misaligned');
     if(metrics.h1!==1)issues.push('Expected one visible H1: '+metrics.h1);

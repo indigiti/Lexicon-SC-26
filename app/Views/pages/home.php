@@ -13,13 +13,31 @@ $groupPillars = [
 ];
 ?>
 <section class="group-hero" id="top">
-  <div class="group-hero-media"><img src="/assets/images/home/hero-student.webp" alt="Student in a classroom" width="1344" height="924" fetchpriority="high" decoding="async"></div>
+  <?php $heroSlides = content('group-hero-generated'); ?>
+  <div class="group-hero-media">
+    <?php if (count($heroSlides) === 3): foreach ($heroSlides as $i => $slide): ?>
+      <div class="group-hero-slide<?= $i === 0 ? ' is-active' : '' ?>" aria-hidden="<?= $i === 0 ? 'false' : 'true' ?>">
+        <img src="<?= e($slide['src']) ?>" srcset="<?= e($slide['srcset']) ?>" sizes="(max-width: 760px) 100vw, 66vw" alt="<?= e($slide['alt']) ?>" width="<?= e($slide['width']) ?>" height="<?= e($slide['height']) ?>" style="--hero-desktop:<?= e($slide['desktop']) ?>;--hero-mobile:<?= e($slide['mobile']) ?>" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" fetchpriority="<?= $i === 0 ? 'high' : 'low' ?>" decoding="async">
+      </div>
+    <?php endforeach; else: ?>
+      <img src="/assets/images/home/hero-student.webp" alt="Student in a classroom" width="1344" height="924" fetchpriority="high" decoding="async">
+    <?php endif; ?>
+  </div>
   <div class="group-shell group-hero-inner">
     <div class="group-hero-copy">
       <p class="group-kicker">THE LEXICON SCHOOLS · PUNE</p>
       <h1>A holistic CBSE education for a <em>future-ready generation.</em></h1>
       <p>Three campuses. One shared vision. Academic excellence, wellbeing, creativity and real-world learning through LEX360.</p>
       <div class="group-buttons"><a class="group-button" href="#schools">Explore Our Schools <span aria-hidden="true">→</span></a><a class="group-button group-button-outline" href="/about#story">Discover Our Story <span aria-hidden="true">↗</span></a></div>
+      <?php if (count($heroSlides) === 3): ?>
+        <div class="group-hero-controls" role="group" aria-label="Campus photographs" hidden>
+          <button type="button" data-hero-prev aria-label="Previous campus photograph">←</button>
+          <span class="group-hero-label" data-hero-label aria-live="off"><?= e($heroSlides[0]['label']) ?></span>
+          <button type="button" data-hero-next aria-label="Next campus photograph">→</button>
+          <button type="button" data-hero-pause aria-label="Pause campus photographs" aria-pressed="false">Ⅱ</button>
+        </div>
+        <div data-hero-labels hidden><?php foreach ($heroSlides as $slide): ?><span><?= e($slide['label']) ?></span><?php endforeach; ?></div>
+      <?php endif; ?>
     </div>
   </div>
 </section>
