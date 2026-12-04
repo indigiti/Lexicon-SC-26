@@ -115,6 +115,9 @@ jobs:
       - name: Import genuine campus gallery photos into Group website
         run: |
           node tools/prepare-group-media.mjs
+          node tools/prepare-hero-images.mjs group
+          node tools/check-hero-images.mjs
+          node --check public/assets/scripts/group-hero.js
           node --check public/assets/scripts/group-media-quality.js
           php tools/check-campus-images.php
       - name: Browser audit every Group website route
@@ -126,6 +129,7 @@ jobs:
           path: |
             group-visual-audit/
             group-media-report.json
+            hero-image-audit.json
           if-no-files-found: warn
       - name: Prepare DigiOps release
         run: |
