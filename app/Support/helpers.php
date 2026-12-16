@@ -220,3 +220,23 @@ function group_photo_card(array $photo, bool $eager = false): void
 {
     ?><figure class="group-photo-card"><img src="<?= e($photo['image']) ?>" alt="<?= e($photo['caption'].' — '.$photo['campus']) ?>" width="<?= e($photo['width']) ?>" height="<?= e($photo['height']) ?>" loading="<?= $eager?'eager':'lazy' ?>" decoding="async"><figcaption><?= e($photo['caption']) ?> · <?= e($photo['campus']) ?></figcaption></figure><?php
 }
+
+
+/** A strictly configured origin may override the validated request host on the production site. */
+function journal_origin(): string
+{
+    $configured = rtrim(trim((string) (getenv('SITE_CANONICAL_ORIGIN') ?: '')), '/');
+    if ($configured !== '' && preg_match('~^https?://[a-z0-9.-]+(?::[0-9]{1,5})?$~i', $configured)) return $configured;
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    if (!preg_match('/^[a-z0-9.-]+(?::[0-9]{1,5})?$/', $host)) return '';
+    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    return ($secure ? 'https://' : 'http://') . $host;
+}
+
+function journal_preview_host(): bool
+{
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $host = preg_replace('/:[0-9]+$/', '', $host) ?? $host;
+    return in_array($host, ['localhost', '127.0.0.1', 'stage.digiti.in'], true)
+        || str_starts_with($host, 'stage.') || str_ends_with($host, '.test');
+}

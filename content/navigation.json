@@ -150,6 +150,10 @@
       {
         "label": "Parent Feedback",
         "href": "/achievements#parents"
+      },
+      {
+        "label": "Lexicon Journal",
+        "href": "/blog"
       }
     ]
   },

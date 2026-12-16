@@ -25,6 +25,41 @@ if ($path==='/api/enquiry' && $method==='POST') {
     $store=BASE_PATH.'/storage/enquiries.ndjson'; $written=@file_put_contents($store,json_encode($record,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).PHP_EOL,FILE_APPEND|LOCK_EX); if($written===false) json_response(['ok'=>false,'error'=>'Unable to save enquiry. Please contact the school directly.'],503);
     json_response(['ok'=>true,'id'=>$record['id']],201);
 }
+
+/* Journal pages are group-only. Slugs are exact matches to trusted, published JSON. */
+if ($method === 'GET' && $path === '/blog-sitemap.xml') {
+    header('Content-Type: application/xml; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+    $origin = journal_origin();
+    if ($origin === '') { http_response_code(503); exit; }
+    $posts = content('journal');
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    $all = array_merge([['slug' => '', 'modified_at' => gmdate('Y-m-d')]], $posts);
+    foreach ($all as $entry) {
+        $location = $origin . url('/blog' . ($entry['slug'] !== '' ? '/' . $entry['slug'] : ''));
+        echo '<url><loc>' . htmlspecialchars($location, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>';
+        echo '<lastmod>' . htmlspecialchars(substr($entry['modified_at'], 0, 10), ENT_XML1, 'UTF-8') . '</lastmod></url>' . "\n";
+    }
+    echo '</urlset>';
+    exit;
+}
+if ($method === 'GET' && $path === '/blog') render('journal-index', ['pageClass' => 'page page-journal']);
+if ($method === 'GET' && preg_match('~^/blog/([a-z0-9]+(?:-[a-z0-9]+)*)$~D', $path, $journalMatch)) {
+    foreach (content('journal') as $post) {
+        if ($post['slug'] === $journalMatch[1]) {
+            render('journal-article', [
+                'pageClass' => 'page page-journal-article',
+                'pageTitle' => $post['title'] . ' — Lexicon Journal',
+                'description' => $post['description'],
+                'journalPost' => $post,
+            ]);
+        }
+    }
+    http_response_code(404);
+    render('generic', ['pageClass'=>'page page-journal','pageTitle'=>'Article not found — Lexicon Journal','heading'=>'Article not found','intro'=>'That article is not available. Explore the published Lexicon Journal.','eyebrow'=>'404','cards'=>[['title'=>'Explore Lexicon Journal','text'=>'Browse our latest articles.','href'=>'/blog','label'=>'Journal']]]);
+}
+
 $map=[
  '/'=>['home','home-page'], '/parent-portal'=>['parent-portal','page page-parent-portal'], '/lex360'=>['lex360','page page-lex360'], '/admissions'=>['admissions','page page-admissions'], '/schools/wagholi/admissions'=>['wagholi-admissions','page page-wagholi-admissions'], '/schools/wagholi/admissions/class-xi'=>['wagholi-class-xi','page page-wagholi-class-xi'], '/schools/kalyani-nagar/admissions'=>['campus-admissions','page page-campus-admissions page-kalyani-admissions'], '/schools/kalyani-nagar/admissions/class-xi'=>['campus-class-xi','page page-campus-class-xi page-kalyani-class-xi'], '/schools/hadapsar/admissions'=>['campus-admissions','page page-campus-admissions page-hadapsar-admissions'], '/schools/hadapsar/admissions/class-xi'=>['campus-class-xi','page page-campus-class-xi page-hadapsar-class-xi'], '/about'=>['about','page page-about'], '/achievements'=>['achievements','page page-achievements'], '/contact'=>['contact','page page-contact'], '/alumni'=>['alumni','page page-alumni'], '/careers'=>['careers','page page-careers'], '/legal/privacy'=>['privacy','page page-legal page-privacy'], '/legal/terms'=>['terms','page page-legal page-terms'], '/legal/disclosure'=>['disclosure','page page-legal page-disclosure'], '/campus-tour'=>['campus-tour','page page-campus-tour'], '/virtual-tour'=>['virtual-tour','page page-virtual-tour'], '/apply-now'=>['apply-now','page page-apply-now'], '/enquire'=>['enquire','page page-enquire'], '/book-a-visit'=>['book-visit','page page-book-visit'], '/transport'=>['transport','page page-transport page-transport-group']
 ];
