@@ -62,6 +62,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore npm download cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: lexicon-npm-v1-${{ runner.os }}-node22-${{ hashFiles('webhdp/package.json', 'webhdp/package-lock.json') }}
+          restore-keys: |
+            lexicon-npm-v1-${{ runner.os }}-node22-
+      - name: Restore Hadapsar compiler cache
+        uses: actions/cache@v4
+        with:
+          path: webhdp/.next/cache
+          key: lexicon-hdp-next-v1-${{ runner.os }}-${{ hashFiles('webhdp/**', 'tools/**', 'campus-engine/**') }}
+          restore-keys: |
+            lexicon-hdp-next-v1-${{ runner.os }}-
       - name: Build Hadapsar for nested staging
         working-directory: webhdp
         env:
@@ -136,6 +150,13 @@ jobs:
           php tools/package-digiops-release.php
           php tools/check-digiops-release.php
           php -l release/public/index.php
+      - name: Restore previous main release audit
+        uses: actions/cache/restore@v4
+        with:
+          path: previous-release-size-audit.json
+          key: lexicon-release-audit-v1-${{ github.sha }}
+          restore-keys: |
+            lexicon-release-audit-v1-
       - name: Audit deployment size and duplicate files
         run: python3 tools/audit-release-size.py
       - uses: actions/upload-artifact@v4
@@ -151,6 +172,15 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+      - name: Save main release audit baseline
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: cp release-size-audit.json previous-release-size-audit.json
+      - uses: actions/cache/save@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        continue-on-error: true
+        with:
+          path: previous-release-size-audit.json
+          key: lexicon-release-audit-v1-${{ github.sha }}
       - name: Independent static campus browser audit
         continue-on-error: true
         shell: bash
