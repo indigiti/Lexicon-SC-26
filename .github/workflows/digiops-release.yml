@@ -62,6 +62,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Compute immutable build fingerprints
+        id: fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          for campus in webhdp webwag webkln; do
+            digest=$(git ls-tree -r HEAD -- "$campus" webhdp tools campus-engine content/hero-slides.json public/assets/images/brand/campuses .github/workflows/digiops-release.yml | sha256sum | cut -d' ' -f1)
+            echo "$campus=$digest" >> "$GITHUB_OUTPUT"
+          done
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
       - name: Restore npm download cache
         uses: actions/cache@v4
         with:
@@ -76,6 +86,15 @@ jobs:
           key: lexicon-hdp-next-v1-${{ runner.os }}-${{ hashFiles('webhdp/**', 'tools/**', 'campus-engine/**') }}
           restore-keys: |
             lexicon-hdp-next-v1-${{ runner.os }}-
+      - name: Restore Hadapsar validated export
+        id: hdp-export
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            webhdp/out
+            webhdp/content
+            webhdp/public
+          key: lexicon-export-v2-webhdp-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webhdp }}-${{ steps.fingerprints.outputs.week }}
       - name: Build Hadapsar for nested staging
         working-directory: webhdp
         env:
@@ -89,11 +108,23 @@ jobs:
           npm run check:integrations
           rm php/api/integration-defaults.json
           find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
-          npm run recover-media
-          npm run build
+          if [ "${{ steps.hdp-export.outputs.cache-hit }}" != "true" ]; then
+            npm run recover-media
+            npm run build
+          fi
           node scripts/check-staging-export.mjs
           npx playwright install --with-deps chromium
           npm run check:browser
+      - name: Save Hadapsar validated export
+        if: steps.hdp-export.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            webhdp/out
+            webhdp/content
+            webhdp/public
+          key: ${{ steps.hdp-export.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -110,7 +141,7 @@ jobs:
             webwag/out
             webwag/content
             webwag/public
-          key: lexicon-export-v1-webwag-${{ runner.os }}-node22-${{ hashFiles('webwag/**', 'webhdp/**', 'tools/**', 'campus-engine/**', 'content/hero-slides.json', 'public/assets/images/brand/campuses/**', '.github/workflows/digiops-release.yml') }}
+          key: lexicon-export-v2-webwag-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webwag }}-${{ steps.fingerprints.outputs.week }}
       - name: Build webwag on cache miss
         if: steps.wag-export.outputs.cache-hit != 'true'
         shell: bash
@@ -146,7 +177,7 @@ jobs:
             webkln/out
             webkln/content
             webkln/public
-          key: lexicon-export-v1-webkln-${{ runner.os }}-node22-${{ hashFiles('webkln/**', 'webhdp/**', 'tools/**', 'campus-engine/**', 'content/hero-slides.json', 'public/assets/images/brand/campuses/**', '.github/workflows/digiops-release.yml') }}
+          key: lexicon-export-v2-webkln-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webkln }}-${{ steps.fingerprints.outputs.week }}
       - name: Build webkln on cache miss
         if: steps.kln-export.outputs.cache-hit != 'true'
         shell: bash
@@ -182,6 +213,16 @@ jobs:
             webwag/content/media-recovery-report.json
             webkln/content/media-recovery-report.json
           if-no-files-found: warn
+      - name: Report campus cache outcomes
+        run: |
+          {
+            echo '## Campus export cache'
+            echo '| Campus | Exact cache hit |'
+            echo '|---|---|'
+            echo '| Hadapsar | ${{ steps.hdp-export.outputs.cache-hit == 'true' }} |'
+            echo '| Wagholi | ${{ steps.wag-export.outputs.cache-hit == 'true' }} |'
+            echo '| Kalyani Nagar | ${{ steps.kln-export.outputs.cache-hit == 'true' }} |'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Import genuine campus gallery photos into Group website
         run: |
           node tools/prepare-group-media.mjs
