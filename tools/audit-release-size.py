@@ -1,6 +1,8 @@
 import hashlib
 import json
 import os
+import tempfile
+import zipfile
 from pathlib import Path
 from collections import defaultdict
 
@@ -32,6 +34,17 @@ report = {"sourceSha": os.getenv("GITHUB_SHA", ""), "bytes": total,
           "duplicateBytes": sum(files[v[0]]["bytes"] * (len(v)-1) for v in duplicates),
           "duplicates": duplicates, "largest": sorted(files.items(), key=lambda v: -v[1]["bytes"])[:25],
           "files": files}
+# Estimate archive transfer size without altering the deployable artifact.
+with tempfile.TemporaryDirectory() as tmp:
+    archive = Path(tmp) / "estimate.zip"
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for name in files:
+            z.write(root / name, name)
+    report["estimatedZipBytes"] = archive.stat().st_size
+report["referenceArtifactBytes"] = 57196088
+report["estimatedZipDeltaBytes"] = report["estimatedZipBytes"] - report["referenceArtifactBytes"]
+report["sizeBudgetBytes"] = int(os.getenv("LEXICON_ZIP_BUDGET_BYTES", "60000000"))
+report["budgetExceeded"] = report["estimatedZipBytes"] > report["sizeBudgetBytes"]
 baseline = Path("previous-release-size-audit.json")
 if baseline.is_file():
     previous = json.loads(baseline.read_text())
@@ -49,6 +62,13 @@ lines = ["## Deployment size audit", f"Total: {total / 1e6:.2f} MB; {len(files)}
          f"Identical file bytes beyond first copy: {report['duplicateBytes']/1e6:.2f} MB",
          "| Folder | MB |", "|---|---:|"]
 lines += [f"| {k} | {v/1e6:.2f} |" for k,v in sorted(folders.items(), key=lambda v:-v[1])]
+lines += ["", f"Estimated ZIP: {report['estimatedZipBytes']/1e6:.2f} MB",
+          f"Build #82 actual artifact: {report['referenceArtifactBytes']/1e6:.2f} MB",
+          f"Estimated difference: {report['estimatedZipDeltaBytes']/1e6:+.2f} MB",
+          f"ZIP budget: {report['sizeBudgetBytes']/1e6:.2f} MB"]
+if report["budgetExceeded"]:
+    print("::warning::Estimated deployment ZIP exceeds configured budget")
+    lines.append("WARNING: estimated ZIP exceeds budget")
 if "comparison" in report:
     comparison = report["comparison"]
     lines += ["", f"Compared with cached main release: {comparison['baseSha']}",
