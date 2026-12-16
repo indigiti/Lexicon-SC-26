@@ -1,0 +1,74 @@
+/* Lexicon Journal — compact, responsive, Group-only, self-hosted imagery. */
+.page-journal,.page-journal-article{--journal-ink:#182846;--journal-brand:#8b263b;--journal-sub:#637289;background:#fff}
+.page-journal main,.page-journal-article main{background:#fff}
+.journal-hero{background:linear-gradient(124deg,#f3f6fc 0%,#fff 68%);padding:45px 0 68px;border-bottom:1px solid #e7ebf2}
+.journal-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0 0 38px;color:#6f7e92;font-size:12px;font-weight:700;line-height:1.5}
+.journal-breadcrumb a{color:#36577e;text-decoration:none}
+.journal-breadcrumb a:hover{text-decoration:underline}
+.journal-breadcrumb [aria-current=page]{display:inline-block;max-width:min(620px,75vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.journal-eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:800;color:var(--journal-brand);font-size:11px!important;margin:0 0 15px}
+.journal-hero h1{font-size:clamp(46px,6vw,88px)!important;line-height:1.02!important;letter-spacing:-.05em!important;font-weight:700!important;color:var(--journal-ink);margin:0 0 19px}
+.journal-hero h1 span{color:var(--journal-brand)}
+.journal-hero .journal-intro{font-size:clamp(16px,2vw,21px)!important;color:#40516b;max-width:810px;line-height:1.6}
+.journal-count{font-size:12px;color:var(--journal-sub);font-weight:700;margin-top:22px}
+.journal-archive{padding-block:65px 85px}
+.journal-archive-header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.journal-archive-header h2,.journal-related h2{color:var(--journal-ink);font-size:clamp(28px,3vw,42px);line-height:1.18;margin:0}
+.journal-archive-header p{font-size:14px;color:var(--journal-sub);margin:0}
+.journal-filters{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.journal-filters button{background:#fff;border:1px solid #d7dfeb;border-radius:999px;color:#334861;cursor:pointer;font:700 12px/1.3 Manrope,Arial,sans-serif;padding:11px 16px;transition:background .16s,border-color .16s}
+.journal-filters button:is(:hover,:focus-visible){border-color:#97293d;color:#97293d}
+.journal-filters button.is-active{background:var(--journal-brand);border-color:var(--journal-brand);color:#fff}
+.journal-filters button:focus-visible,.journal-card-link:focus-visible,.journal-aside a:focus-visible{outline:3px solid #e48b45;outline-offset:3px}
+.journal-results{font-size:12px;color:#62748a;margin:16px 0 23px}
+.journal-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.journal-card{min-width:0;background:#fff;border:1px solid #e4e9f1;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(24,40,70,.05);transition:transform .17s,box-shadow .17s}
+.journal-card:hover{transform:translateY(-3px);box-shadow:0 15px 38px rgba(24,40,70,.11)}
+.journal-card[hidden]{display:none!important}
+.journal-card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+.journal-card-image{display:block;aspect-ratio:8/5;background:#e6edf5;overflow:hidden}
+.journal-card-image img{display:block;width:100%;height:100%;object-fit:cover;filter:none;transition:transform .28s}
+.journal-card:hover img{transform:scale(1.025)}
+.journal-card-body{display:flex;flex-direction:column;flex:1;padding:23px 23px 21px}
+.journal-card-meta{display:flex;justify-content:space-between;gap:10px;align-items:start;color:var(--journal-brand);font-size:10px;font-weight:800;letter-spacing:.055em;text-transform:uppercase}
+.journal-card-meta time{color:#7a8698;white-space:nowrap}
+.journal-card h3{color:var(--journal-ink);font-family:Cormorant Garamond,Georgia,serif;font-size:clamp(23px,2vw,30px)!important;line-height:1.16!important;margin:13px 0}
+.journal-excerpt{display:block;color:#576a80;font-size:13px;line-height:1.7;flex:1;overflow-wrap:anywhere}
+.journal-card-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #edf0f5;margin-top:21px;padding-top:16px;color:#8b263b;font-size:12px;font-weight:800}
+.journal-card-bottom span{font-size:19px;line-height:1}
+.journal-article-heading{padding-top:38px;padding-bottom:34px;max-width:1040px!important}
+.journal-article-heading h1{font-size:clamp(39px,5vw,66px)!important;line-height:1.13!important;color:var(--journal-ink);letter-spacing:-.04em;max-width:1060px;margin:8px 0 18px}
+.journal-deck{font-size:17px!important;line-height:1.65!important;color:#50617a;margin:0 0 22px}
+.journal-byline{display:flex;align-items:center;flex-wrap:wrap;gap:11px;color:#6a7a8d;font-size:12px;font-weight:700}
+.journal-article-hero{max-width:1130px!important}
+.journal-article-hero img{display:block;width:100%;height:auto;max-height:475px;aspect-ratio:2.3/1;object-fit:cover;border-radius:14px}
+.journal-article-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(28px,5vw,78px);max-width:1110px!important;padding-block:50px 95px}
+.journal-prose{min-width:0;color:#2b3d55;font:400 16px/1.88 Manrope,Arial,sans-serif;overflow-wrap:anywhere}
+.journal-prose p{font-size:16px!important;line-height:1.88!important;margin:0 0 22px}
+.journal-prose h2,.journal-prose h3,.journal-prose h4{color:#1d3151;font-family:Cormorant Garamond,Georgia,serif;margin:38px 0 14px;line-height:1.2}
+.journal-prose h2{font-size:32px!important}.journal-prose h3{font-size:27px!important}.journal-prose h4{font-size:23px!important}
+.journal-prose ul,.journal-prose ol{padding-left:25px;margin:0 0 24px}
+.journal-prose li{margin:0 0 12px;padding-left:3px}
+.journal-prose a{color:#81283c;text-decoration:underline;text-underline-offset:3px}
+.journal-prose blockquote{margin:20px 0;padding:15px 22px;border-left:3px solid #902e43;background:#f8f5f6}
+.journal-prose hr{border:0;border-top:1px solid #e5e9f0;margin:35px 0}
+.journal-aside{align-self:start;position:sticky;top:120px;background:#f4f6fa;border-radius:14px;padding:28px 24px}
+.journal-aside-label{text-transform:uppercase;letter-spacing:.12em;color:#922940;font-size:11px!important;font-weight:800}
+.journal-aside h2{font-size:27px!important;line-height:1.18!important;color:#24354c;margin:15px 0}
+.journal-aside p{font-size:13px!important;color:#62738a;line-height:1.65!important}
+.journal-aside a{display:block;font-weight:800;font-size:12px;color:#872439;margin-top:17px}
+.journal-related{background:#f6f8fb;padding:65px 0 80px}
+.journal-related-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.journal-related-head a{font-size:13px;font-weight:800;color:#90273b}
+.home-journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.home-journal-grid .journal-card h3{font-size:24px!important}
+.home-journal-grid .journal-card-body{padding:19px 20px}
+@media(max-width:1050px){.journal-card-grid,.home-journal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journal-article-layout{grid-template-columns:minmax(0,1fr) 220px;gap:26px}}
+@media(max-width:700px){.journal-hero{padding:29px 0 42px}.journal-breadcrumb{margin-bottom:25px}.journal-archive{padding-block:38px 60px}.journal-card-grid,.home-journal-grid{grid-template-columns:1fr}.journal-card h3{font-size:28px!important}.journal-article-heading{padding-top:25px}.journal-article-heading h1{font-size:clamp(36px,9vw,48px)!important}.journal-article-hero img{border-radius:10px;aspect-ratio:16/10}.journal-article-layout{grid-template-columns:1fr;padding-block:32px 52px}.journal-aside{position:static}.journal-prose{font-size:15px}.journal-prose p{font-size:15px!important}.journal-related{padding:45px 0}.journal-archive-header{display:block}.journal-archive-header p{margin-top:12px}.journal-filters{gap:7px}.journal-filters button{padding:10px 13px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.journal-card,.journal-card-image img{transition:none}}
+
+.journal-inline-media{margin-top:42px;padding-top:22px;border-top:1px solid #e6eaf1}
+.journal-inline-media h2{margin-top:0}
+.journal-inline-media figure{margin:0 0 24px}
+.journal-inline-media figure img{max-width:100%;height:auto;border-radius:10px}
+.journal-inline-media figcaption{font-size:12px;color:#738197;margin-top:8px}

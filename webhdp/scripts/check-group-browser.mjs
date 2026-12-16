@@ -11,7 +11,10 @@ const output=path.join(root,'group-visual-audit');fs.mkdirSync(output,{recursive
 const router=fs.readFileSync(path.join(root,'public/index.php'),'utf8');
 const routes=[...router.matchAll(/'(\/[^']*)'=>\['[a-z-]+','[^']+'\]/g)].map(x=>x[1]);
 for(const slug of ['wagholi','kalyani-nagar','hadapsar'])for(const suffix of ['','/transport','/academics','/academics/calendar','/academics/assessment','/academics/holidays'])routes.push('/schools/'+slug+suffix);
-const pages=[...new Set(routes)];assert.equal(pages.length,41,'Group route inventory changed; verify all routes before updating the baseline');
+const journal=JSON.parse(fs.readFileSync(path.join(root,'content/journal.json'),'utf8'));
+assert.equal(journal.length,21,'Lexicon Journal post count changed');
+routes.push('/blog', ...journal.map(post=>'/blog/'+post.slug));
+const pages=[...new Set(routes)];assert.equal(pages.length,63,'Group route inventory changed; verify all routes before updating the baseline');
 const php=spawn('php',['-S','127.0.0.1:8768','-t','public','public/router.php'],{cwd:root,env:{...process.env,APP_BASE_PATH:base},stdio:'ignore'});
 const report=[],failures=[];
 let browser;
@@ -52,6 +55,21 @@ try{
       assert.match(await controls.locator('[data-hero-label]').innerText(),/Kalyani Nagar/);
       await controls.getByRole('button',{name:'Next campus photograph'}).click();
       assert.match(await controls.locator('[data-hero-label]').innerText(),/Hadapsar/);
+    }
+    if(route==='/' || route==='/achievements'){
+      const picture=await page.locator('.lex-parent-card-photo').first().evaluate(node=>{
+        const rect=node.getBoundingClientRect(), img=node.querySelector('img');
+        return {width:rect.width,height:rect.height,imgWidth:img?.getBoundingClientRect().width,fit:img?getComputedStyle(img).objectFit:'missing',marker:!!node.closest('[data-parent-voices-version="2"]')};
+      });
+      const expected=device==='mobile'?64:88;
+      if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
+    }
+    if(route==='/blog'){
+      if(await page.locator('[data-journal-topic]').count()!==21)issues.push('Missing journal cards');
+      await page.locator('[data-journal-filter]').nth(1).click();
+      const visible=await page.locator('[data-journal-topic]:visible').count();
+      if(visible<1 || visible>=21)issues.push('Journal topic filter failed');
+      await page.locator('[data-journal-filter="all"]').click();
     }
     if(response?.status()!==200)issues.push('HTTP '+response?.status());
     if(!metrics.headerOK)issues.push('Header misaligned');

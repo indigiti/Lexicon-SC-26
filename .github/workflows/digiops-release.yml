@@ -55,6 +55,8 @@ jobs:
           test -s public/assets/styles/apply-now-premium.css
           test -s public/assets/scripts/apply-now-premium.js
           node --check public/assets/scripts/apply-now-premium.js
+      - name: Validate Lexicon Journal source
+        run: php tools/check-journal.php
       - name: Verify campus photo assets
         run: php tools/check-campus-images.php
       - name: Verify campus contact directories
@@ -251,6 +253,16 @@ jobs:
         with:
           path: .media-cache
           key: lexicon-media-v1-${{ runner.os }}-${{ github.sha }}
+      - name: Optimize original WordPress Journal featured images
+        run: |
+          php tools/prepare-journal-media.php
+          php tools/check-journal.php
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexicon-journal-media-report
+          path: journal-media-report.json
+          if-no-files-found: warn
       - name: Browser audit every Group website route
         run: node webhdp/scripts/check-group-browser.mjs
       - uses: actions/upload-artifact@v4

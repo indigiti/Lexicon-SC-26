@@ -28,6 +28,8 @@ jobs:
           assert {s['slug'] for s in schools} == {'wagholi','kalyani-nagar','hadapsar'}
           assert all(s.get('affiliation','').isdigit() and s.get('udise','').isdigit() for s in schools)
           PY
+      - name: Validate Lexicon Journal
+        run: php tools/check-journal.php
       - name: Verify campus photo assets
         run: php tools/check-campus-images.php
       - name: Verify campus contact directories
@@ -56,3 +58,17 @@ jobs:
           grep -q 'group-premium.css' /tmp/lexicon-group-home.html
           grep -q 'future-ready generation' /tmp/lexicon-group-home.html
           curl --fail --silent --show-error http://127.0.0.1:8765/assets/styles/group-premium.css -o /dev/null
+          curl -fsS http://127.0.0.1:8765/assets/styles/journal.css -o /dev/null
+          curl -fsS http://127.0.0.1:8765/blog -o /tmp/lexicon-journal.html
+          grep -q 'data-journal-topic' /tmp/lexicon-journal.html
+          grep -q 'Lexicon Journal — Ideas, Learning' /tmp/lexicon-journal.html
+          curl -fsS http://127.0.0.1:8765/blog-sitemap.xml -o /tmp/lexicon-sitemap.xml
+          grep -q '<urlset' /tmp/lexicon-sitemap.xml
+          for slug in $(php -r 'foreach(json_decode(file_get_contents("content/journal.json"),true) as $p) echo $p["slug"]." ";'); do
+            curl -fsS "http://127.0.0.1:8765/blog/$slug" -o /tmp/lexicon-article.html
+            grep -q 'BlogPosting' /tmp/lexicon-article.html
+            grep -q '<h1>' /tmp/lexicon-article.html
+          done
+          curl -fsS http://127.0.0.1:8765/ -o /tmp/lexicon-home-journal.html
+          grep -q 'data-parent-voices-version="2"' /tmp/lexicon-home-journal.html
+          grep -q 'parent-testimonials.css?v=2-fix' /tmp/lexicon-home-journal.html
