@@ -102,22 +102,78 @@ jobs:
             webhdp/browser-audit/
             webhdp/content/media-recovery-report.json
           if-no-files-found: warn
-      - name: Build Wagholi and Kalyani Nagar for nested staging
+      - name: Restore webwag validated export
+        id: wag-export
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            webwag/out
+            webwag/content
+            webwag/public
+          key: lexicon-export-v1-webwag-${{ runner.os }}-node22-${{ hashFiles('webwag/**', 'webhdp/**', 'tools/**', 'campus-engine/**', 'content/hero-slides.json', 'public/assets/images/brand/campuses/**', '.github/workflows/digiops-release.yml') }}
+      - name: Build webwag on cache miss
+        if: steps.wag-export.outputs.cache-hit != 'true'
         shell: bash
         run: |
           set -euo pipefail
-          for campus in webwag webkln; do
-            node tools/prepare-campus.mjs "$campus"
-            (
-              cd "$campus"
-              npm install --no-audit --no-fund
-              npm run recover-media
-              NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/$campus" npm run build
-              npm run typecheck
-              find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
-              node ../tools/check-campus-export.mjs "$campus"
-            )
-          done
+          node tools/prepare-campus.mjs webwag
+          cd webwag
+          npm install --no-audit --no-fund
+          npm run recover-media
+          NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/webwag" npm run build
+          npm run typecheck
+          find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate webwag export
+        working-directory: webwag
+        run: |
+          node ../tools/check-campus-export.mjs webwag
+          find out/api -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Save webwag validated export
+        if: steps.wag-export.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            webwag/out
+            webwag/content
+            webwag/public
+          key: ${{ steps.wag-export.outputs.cache-primary-key }}
+      - name: Restore webkln validated export
+        id: kln-export
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            webkln/out
+            webkln/content
+            webkln/public
+          key: lexicon-export-v1-webkln-${{ runner.os }}-node22-${{ hashFiles('webkln/**', 'webhdp/**', 'tools/**', 'campus-engine/**', 'content/hero-slides.json', 'public/assets/images/brand/campuses/**', '.github/workflows/digiops-release.yml') }}
+      - name: Build webkln on cache miss
+        if: steps.kln-export.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/prepare-campus.mjs webkln
+          cd webkln
+          npm install --no-audit --no-fund
+          npm run recover-media
+          NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/webkln" npm run build
+          npm run typecheck
+          find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate webkln export
+        working-directory: webkln
+        run: |
+          node ../tools/check-campus-export.mjs webkln
+          find out/api -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Save webkln validated export
+        if: steps.kln-export.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: |
+            webkln/out
+            webkln/content
+            webkln/public
+          key: ${{ steps.kln-export.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
