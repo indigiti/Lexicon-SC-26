@@ -6,9 +6,6 @@ $parentReviewsFull = ($parentTestimonialMode ?? 'preview') === 'full';
 <div class="lex-parent-cards <?= $parentReviewsFull ? 'lex-parent-cards--full' : 'lex-parent-cards--preview' ?>" aria-label="Parent testimonials">
   <?php foreach ($parentReviews as $review): ?>
     <article class="lex-parent-card" id="parent-<?= e($review['id']) ?>">
-      <div class="lex-parent-card-photo">
-        <img src="<?= e($review['image']) ?>" alt="Family of <?= e($review['parents']) ?>" loading="lazy" decoding="async" width="520" height="340">
-      </div>
       <div class="lex-parent-card-content">
         <span class="lex-parent-quote-mark" aria-hidden="true">“</span>
         <blockquote class="lex-parent-quote">
@@ -18,8 +15,13 @@ $parentReviewsFull = ($parentTestimonialMode ?? 'preview') === 'full';
           <?php else: ?><p><?= e($review['excerpt']) ?></p><?php endif; ?>
         </blockquote>
         <div class="lex-parent-attribution">
+      <div class="lex-parent-card-photo">
+        <img src="<?= e($review['image']) ?>" alt="Family of <?= e($review['parents']) ?>" loading="lazy" decoding="async" width="88" height="88">
+      </div>
+          <div class="lex-parent-identity">
           <strong><?= e($review['parents']) ?></strong>
           <span>Parents of <?= e($review['student']) ?> · Class <?= e($review['class']) ?></span>
+          </div>
         </div>
       </div>
     </article>
