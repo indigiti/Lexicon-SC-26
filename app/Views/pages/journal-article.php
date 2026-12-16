@@ -14,7 +14,18 @@ $related = array_slice($related, 0, 3);
   </div>
   <div class="journal-article-hero container-xl"><img src="<?= e($journalPost['image']) ?>" alt="<?= e($journalPost['image_alt']) ?>" width="1200" height="600" loading="eager" decoding="async"></div>
   <div class="journal-article-layout container-xl">
-    <div class="journal-prose"><?= $journalPost['body_html'] /* Approved HTML tags/attrs sanitized at import; static JSON source only. */ ?></div>
+    <div class="journal-prose"><?= $journalPost['body_html'] /* Approved HTML tags/attrs sanitized at import; static JSON source only. */ ?>
+    <?php if (!empty($journalPost['inline_images'])): ?>
+      <section class="journal-inline-media" aria-label="Images from this article"><h2>Images from this story</h2>
+      <?php foreach ($journalPost['inline_images'] as $inline): ?>
+        <?php if (!empty($inline['local_url'])): ?>
+          <figure><img src="<?= e($inline['local_url']) ?>" alt="<?= e($inline['alt']) ?>" loading="lazy" decoding="async"><figcaption>From the original Lexicon Journal article</figcaption></figure>
+        <?php else: ?>
+          <p><a href="<?= e($inline['original_url']) ?>" target="_blank" rel="noopener noreferrer">View original article image ↗</a></p>
+        <?php endif; ?>
+      <?php endforeach; ?></section>
+    <?php endif; ?>
+    </div>
     <aside class="journal-aside" aria-label="Journal information"><p class="journal-aside-label">Lexicon Journal</p><h2>Learning beyond the classroom.</h2><p>Explore education, campus life and the ideas behind the Lexicon experience.</p><a href="/blog">All journal articles →</a><a href="/admissions">Explore admissions →</a></aside>
   </div>
 </article>

@@ -35,7 +35,8 @@ if ($method === 'GET' && $path === '/blog-sitemap.xml') {
     $posts = content('journal');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
     echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    $all = array_merge([['slug' => '', 'modified_at' => gmdate('Y-m-d')]], $posts);
+    $lastChanged = array_reduce($posts, static fn(string $date, array $p): string => max($date, substr($p['modified_at'], 0, 10)), '1970-01-01');
+    $all = array_merge([['slug' => '', 'modified_at' => $lastChanged]], $posts);
     foreach ($all as $entry) {
         $location = $origin . url('/blog' . ($entry['slug'] !== '' ? '/' . $entry['slug'] : ''));
         echo '<url><loc>' . htmlspecialchars($location, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>';
