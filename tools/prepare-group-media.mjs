@@ -14,15 +14,22 @@ const directory=path.join(root,'public/assets/images/group-gallery');
 fs.mkdirSync(directory,{recursive:true});
 const registry={},report=[],MAX=8*1024*1024;
 const deadline=Date.now()+85000;
+const cache=path.join(root,'.media-cache','group');fs.mkdirSync(cache,{recursive:true});let cacheHits=0;
 const allowed=(url,host)=>{try{const u=new URL(url);return u.protocol==='https:'&&[host,'lexiconedu.in','www.'+host].includes(u.hostname)&&!u.port&&!u.username&&!u.password&&u.pathname.startsWith('/wp-content/uploads/')&&/\.(jpe?g|png|webp)$/i.test(u.pathname)}catch{return false}};
 async function original(url,host){
- if(!allowed(url,host)||Date.now()>=deadline)return null;
+ if(!allowed(url,host))return null;
+ const file=path.join(cache,crypto.createHash('sha256').update(url).digest('hex')+'.webp');
+ try{const st=fs.lstatSync(file);if(st.isFile()&&st.size<=MAX&&Date.now()-st.mtimeMs<7*86400000){const data=fs.readFileSync(file);const m=await sharp(data,{limitInputPixels:24e6}).metadata();if(m.format==='webp'){cacheHits++;return data}}}catch{}
+ if(Date.now()>=deadline)return null;
  try{
   const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(5000),headers:{accept:'image/webp,image/jpeg,image/png','user-agent':'LexiconGroupMedia/1.0'}});
   if(!response.ok||!/^image\/(jpeg|png|webp)(;|$)/i.test(response.headers.get('content-type')||'')||Number(response.headers.get('content-length')||0)>MAX)return null;
   const reader=response.body?.getReader();if(!reader)return null;let size=0;const chunks=[];
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX)return null;chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}
-  return Buffer.concat(chunks);
+  const input=Buffer.concat(chunks);
+  const data=await sharp(input,{limitInputPixels:24e6,failOn:'error'}).rotate().resize({width:1440,height:1440,fit:'inside',withoutEnlargement:true}).webp({quality:90}).toBuffer();
+  try{fs.writeFileSync(file,data)}catch{}
+  return data;
  }catch{return null}
 }
 function localFile(campus,src){
@@ -76,4 +83,4 @@ for(const [folder,slug,label,host] of campuses){
 }
 fs.writeFileSync(path.join(root,'content/group-media.json'),JSON.stringify(registry,null,2)+'\n');
 fs.writeFileSync(path.join(root,'group-media-report.json'),JSON.stringify(report,null,2)+'\n');
-console.log('Group media:',JSON.stringify(report));
+console.log('Group media:',JSON.stringify(report),'cache hits:',cacheHits);
