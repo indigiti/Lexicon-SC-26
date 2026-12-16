@@ -1,0 +1,27 @@
+<?php
+/** Shared parent testimonial cards for home and achievements. */
+$parentReviews = content('parent-testimonials');
+$parentReviewsFull = ($parentTestimonialMode ?? 'preview') === 'full';
+?>
+<div class="lex-parent-cards <?= $parentReviewsFull ? 'lex-parent-cards--full' : 'lex-parent-cards--preview' ?>" aria-label="Parent testimonials">
+  <?php foreach ($parentReviews as $review): ?>
+    <article class="lex-parent-card" id="parent-<?= e($review['id']) ?>">
+      <div class="lex-parent-card-photo">
+        <img src="<?= e($review['image']) ?>" alt="Family of <?= e($review['parents']) ?>" loading="lazy" decoding="async" width="520" height="340">
+      </div>
+      <div class="lex-parent-card-content">
+        <span class="lex-parent-quote-mark" aria-hidden="true">“</span>
+        <blockquote class="lex-parent-quote">
+          <?php if ($parentReviewsFull): ?>
+            <?php foreach ($review['paragraphs'] as $paragraph): ?><p><?= e($paragraph) ?></p><?php endforeach; ?>
+            <?php if (!empty($review['signoff'])): ?><p><?= e($review['signoff']) ?></p><?php endif; ?>
+          <?php else: ?><p><?= e($review['excerpt']) ?></p><?php endif; ?>
+        </blockquote>
+        <div class="lex-parent-attribution">
+          <strong><?= e($review['parents']) ?></strong>
+          <span>Parents of <?= e($review['student']) ?> · Class <?= e($review['class']) ?></span>
+        </div>
+      </div>
+    </article>
+  <?php endforeach; ?>
+</div>
