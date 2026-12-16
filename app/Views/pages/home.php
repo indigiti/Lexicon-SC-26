@@ -54,7 +54,7 @@ $groupPillars = [
           <a href="/schools/<?= e($slug) ?>" class="group-campus-brand"><img src="/assets/images/brand/campuses/<?= e($logo) ?>" alt="<?= e($school['name']) ?> — Believe in Yourself" width="240" height="104" loading="lazy" decoding="async"></a>
           <h3><?= e($school['name']) ?></h3>
           <p><?= e($school['grades']) ?> · CBSE</p>
-          <div class="group-campus-links"><a href="/schools/<?= e($slug) ?>">Campus overview</a><a href="<?= e($school['website']) ?>">School website ↗</a></div>
+          <div class="group-campus-links"><a href="<?= e($school['website']) ?>">School Website ↗</a></div>
         </div>
       </article>
     <?php endforeach; ?>
