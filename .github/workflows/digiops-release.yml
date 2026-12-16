@@ -289,6 +289,14 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+      - name: Generate experimental incremental package
+        run: python3 tools/package-digiops-delta.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digiops-delta
+          path: delta-output/digiops-delta.zip
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Save main release audit baseline
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: cp release-size-audit.json previous-release-size-audit.json
