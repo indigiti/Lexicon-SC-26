@@ -61,6 +61,7 @@ jobs:
           curl -fsS http://127.0.0.1:8765/assets/styles/journal.css -o /dev/null
           curl -fsS http://127.0.0.1:8765/blog -o /tmp/lexicon-journal.html
           grep -q 'data-journal-topic' /tmp/lexicon-journal.html
+          grep -q 'Lexicon Journal — Ideas, Learning' /tmp/lexicon-journal.html
           curl -fsS http://127.0.0.1:8765/blog-sitemap.xml -o /tmp/lexicon-sitemap.xml
           grep -q '<urlset' /tmp/lexicon-sitemap.xml
           for slug in $(php -r 'foreach(json_decode(file_get_contents("content/journal.json"),true) as $p) echo $p["slug"]." ";'); do

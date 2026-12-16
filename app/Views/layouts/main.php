@@ -8,7 +8,7 @@ if ($journalPreview) header('X-Robots-Tag: noindex, follow');
 $journalSeo = null;
 if ($isJournal && $journalAbsolute !== '') {
     if (isset($journalPost)) {
-        $journalSeo = ['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>$journalPost['title'],'description'=>$journalPost['description'],'datePublished'=>$journalPost['published_at'],'dateModified'=>$journalPost['modified_at'],'author'=>['@type'=>'Person','name'=>$journalPost['author']],'publisher'=>['@type'=>'Organization','name'=>'The Lexicon Schools'],'image'=>journal_origin().url($journalPost['image']),'mainEntityOfPage'=>$journalAbsolute,'url'=>$journalAbsolute];
+        $journalSeo = ['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>$journalPost['title'],'description'=>$journalPost['description'],'datePublished'=>$journalPost['published_at'],'dateModified'=>$journalPost['modified_at'],'author'=>['@type'=>$journalPost['author'] === 'The Lexicon Schools' ? 'Organization' : 'Person','name'=>$journalPost['author']],'publisher'=>['@type'=>'Organization','name'=>'The Lexicon Schools'],'image'=>journal_origin().url($journalPost['image']),'mainEntityOfPage'=>$journalAbsolute,'url'=>$journalAbsolute];
         $journalBreadcrumbs = ['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>[['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>journal_origin().url('/')],['@type'=>'ListItem','position'=>2,'name'=>'Lexicon Journal','item'=>journal_origin().url('/blog')],['@type'=>'ListItem','position'=>3,'name'=>$journalPost['title'],'item'=>$journalAbsolute]]];
     } else {
         $journalSeo = ['@context'=>'https://schema.org','@type'=>'CollectionPage','name'=>'Lexicon Journal','description'=>$description,'url'=>$journalAbsolute];

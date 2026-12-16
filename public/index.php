@@ -45,7 +45,7 @@ if ($method === 'GET' && $path === '/blog-sitemap.xml') {
     echo '</urlset>';
     exit;
 }
-if ($method === 'GET' && $path === '/blog') render('journal-index', ['pageClass' => 'page page-journal']);
+if ($method === 'GET' && $path === '/blog') render('journal-index', ['pageClass' => 'page page-journal', 'pageTitle' => 'Lexicon Journal — Ideas, Learning & Perspectives | The Lexicon Schools', 'description' => 'Explore 21 Lexicon Journal articles on parenting, CBSE education, student life, future skills and school leadership from The Lexicon Schools in Pune.']);
 if ($method === 'GET' && preg_match('~^/blog/([a-z0-9]+(?:-[a-z0-9]+)*)$~D', $path, $journalMatch)) {
     foreach (content('journal') as $post) {
         if ($post['slug'] === $journalMatch[1]) {
