@@ -19,9 +19,7 @@
 <?php endforeach; ?></div></details></div></section>
 <section class="section section-tight"><div class="container"><div class="eyebrow">Explore More</div><h2 class="section-title">Discover More About The Lexicon Schools.</h2><div class="more-grid"><article class="more-card"><img alt="Wagholi campus" src="<?= e(campus_photo('wagholi')) ?>"/><div><h4>The Lexicon International<br/>School, Wagholi</h4><a href="/schools/wagholi">Awards &amp; Achievements →</a></div></article><article class="more-card"><img alt="Kalyani Nagar campus" src="<?= e(campus_photo('kalyani-nagar')) ?>"/><div><h4>The Lexicon International<br/>School, Kalyani Nagar</h4><a href="/schools/kalyani-nagar">Awards &amp; Achievements →</a></div></article><article class="more-card"><img alt="Hadapsar campus" src="<?= e(campus_photo('hadapsar')) ?>"/><div><h4>The Lexicon International<br/>School, Hadapsar</h4><a href="/schools/hadapsar">Awards &amp; Achievements →</a></div></article></div></div></section>
 <section class="achievement-parent-reviews" id="parents"><div class="container">
- <div class="section-head-row"><div><div class="eyebrow">Parent Feedback</div><h2 class="section-title">What families share about Lexicon.</h2></div><a class="text-link" href="/enquire">Speak to a School →</a></div>
- <div class="achievement-parent-grid">
- <article><img src="<?= e(campus_photo('wagholi')) ?>" loading="lazy" alt="Wagholi campus entrance"><blockquote>“Excellent school with focus on studies and curricular activities as well. C2B is the best program for child’s development.”</blockquote><small>Parent feedback · Campus image for illustration</small></article>
- <article><img src="<?= e(campus_photo('hadapsar')) ?>" loading="lazy" alt="Hadapsar campus entrance"><blockquote>“The teachers are caring and supportive. The school focuses on the overall development and wellbeing of the child.”</blockquote><small>Parent feedback · Campus image for illustration</small></article>
- </div>
+  <div class="section-head-row"><div><div class="eyebrow">Parent Voices</div><h2 class="section-title">What families notice.</h2></div><a class="text-link" href="/enquire">Speak to a School →</a></div>
+  <p class="lex-parent-context">In parents’ own words. These reflections include experiences of online classes and school support during the COVID-19 period.</p>
+  <?php $parentTestimonialMode = 'full'; require BASE_PATH . '/app/Views/components/parent-testimonials.php'; ?>
 </div></section>
