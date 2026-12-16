@@ -72,6 +72,13 @@ jobs:
             echo "$campus=$digest" >> "$GITHUB_OUTPUT"
           done
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore independent media cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .media-cache
+          key: lexicon-media-v1-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            lexicon-media-v1-${{ runner.os }}-
       - name: Restore npm download cache
         uses: actions/cache@v4
         with:
@@ -231,6 +238,19 @@ jobs:
           node --check public/assets/scripts/group-hero.js
           node --check public/assets/scripts/group-media-quality.js
           php tools/check-campus-images.php
+      - name: Prune expired media cache
+        run: |
+          if [ -d .media-cache ]; then
+            find .media-cache -type f -mmin +10080 -delete
+            du -sh .media-cache
+          fi
+      - name: Save independent media cache
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .media-cache
+          key: lexicon-media-v1-${{ runner.os }}-${{ github.sha }}
       - name: Browser audit every Group website route
         run: node webhdp/scripts/check-group-browser.mjs
       - uses: actions/upload-artifact@v4
