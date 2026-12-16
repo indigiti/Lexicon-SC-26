@@ -136,6 +136,13 @@ jobs:
           php tools/package-digiops-release.php
           php tools/check-digiops-release.php
           php -l release/public/index.php
+      - name: Audit deployment size and duplicate files
+        run: python3 tools/audit-release-size.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-size-audit
+          path: release-size-audit.json
+          if-no-files-found: error
       - name: Upload DigiOps deployable artifact
         uses: actions/upload-artifact@v4
         with:
