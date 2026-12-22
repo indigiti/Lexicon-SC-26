@@ -262,3 +262,10 @@ if(campus==='webkln'){
  });
  write('content/experience/lexicon-edge.json',JSON.stringify({...common,source:local.source,sections},null,2)+'\n');
 }
+
+if(campus==='webkln'){
+ const cfg=json('content/site.json');
+ cfg.admissions='https://entab.online/Enquiry/enquiry-form/6ac096c7231f8131e0391c5f/TLISKLN/website';
+ cfg.midterm='https://entab.online/R-TLISKLN';
+ write('content/site.json',JSON.stringify(cfg,null,2)+'\n');
+}
