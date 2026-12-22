@@ -52,6 +52,18 @@ try{
      assert(await page.locator('.recognition-track .recognition-item').count()>0);
      if(width===1440){await page.getByRole('button',{name:'About Us',exact:true}).click();assert(await page.locator('.visual-menu-story img').isVisible());}
     }
+    if(route==='/student-council/'){
+     const snapshot=JSON.parse(fs.readFileSync('campus-engine/content/'+campus+'-student-council.json','utf8'));
+     const expected=snapshot.sections.filter(s=>s.kind==='council').flatMap(s=>s.items);
+     const cards=page.locator('.council-grid .editorial-card');
+     assert.equal(await cards.count(),expected.length,campus+' council count');
+     for(let i=0;i<expected.length;i++){
+      assert.equal(await cards.nth(i).locator('h3').innerText(),expected[i].name);
+      assert.equal(await cards.nth(i).locator('.card-kicker').innerText(),expected[i].title);
+      assert.equal(await cards.nth(i).locator('img').getAttribute('src'),expected[i].image.src);
+     }
+     assert.equal(await page.locator('.page-photo img').first().getAttribute('src'),snapshot.sections[0].items[0].src);
+    }
     if(route==='/admission-policy/'){
      const guide=page.locator('.admission-guide');
      await guide.getByLabel('Academic session').selectOption('2027-28');
