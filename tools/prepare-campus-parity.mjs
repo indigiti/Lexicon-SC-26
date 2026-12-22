@@ -173,3 +173,15 @@ if(campus==='webwag'){
  p.sections.push({kind:'prose',title:'Campus highlights',html:highlights.map(h=>'<section id="highlight-'+escape(slugify(h.title))+'"><h3>'+escape(h.title)+'</h3><p>'+escape(h.body)+'</p></section>').join('')});
  write(file,JSON.stringify(p,null,2)+'\n');
 }
+
+if(campus==='webkln'){
+ const norm=s=>plain(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const update=(slug,fn)=>{const f='content/experience/'+slug.replaceAll('/','__')+'.json';if(fs.existsSync(path.join(dest,f))){const p=json(f);fn(p);write(f,JSON.stringify(p,null,2)+'\n');}};
+ update('leadership',p=>{for(const s of p.sections)for(const c of s.items||[]){if(!c.title)continue;if(/she is the proud rece[pi]+ent of|she is the proud recipient of/i.test(c.title)&&/Anju Luthra/i.test(c.html||''))c.title='Mrs. Anju Luthra';c.html=(c.html||'').replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi,(m,h)=>norm(h)===norm(c.title)?'':m);if(c.roleHtml&&norm(c.roleHtml)===norm(c.title))delete c.roleHtml;}});
+ update('vision-mission-values',p=>{for(const s of p.sections){if(norm(s.title)===norm(p.title))s.title='Our guiding principles';if(s.html)s.html=s.html.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi,(m,h)=>norm(h)===norm(p.title)?'':m);}});
+ update('assessment-pattern',p=>{p.category='Academics';});
+ update('academic-calendar',p=>{p.category='Academics';for(const s of p.sections){if(s.kind==='documents'){s.title='Academic calendar documents';for(const d of s.items||[])if(/click here|view document/i.test(d.title))d.title='Academic calendar — '+decode(d.href.split('/').pop()||'PDF').replace(/%20/g,' ');}else if(s.html){s.html=s.html.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi,(m,h)=>norm(h)===norm(p.title)?'':m);}}});
+ update('contact',p=>{p.sections=[{kind:'prose',title:'Campus address and contact information',html:'<h3>Campus address</h3><p>The Lexicon International School, Kalyani Nagar<br>S No. 212/1, Plot No. 59, Central Avenue, Kalyani Nagar, Pune, Maharashtra 411006</p><h3>Contact information</h3><p>Mobile: <a href="tel:+918412829287">+91 84128 29287</a><br>Telephone: <a href="tel:+912026655812">+91 20 26655812</a><br>Principal: <a href="mailto:principal_kln@lexiconedu.in">principal_kln@lexiconedu.in</a><br>Administration: <a href="mailto:admin_kln@lexiconedu.in">admin_kln@lexiconedu.in</a><br>General enquiries: <a href="mailto:info@lexiconedu.in">info@lexiconedu.in</a></p><h3>Affiliation</h3><p>CBSE affiliation no.: 1130609<br>UDISE no.: 27251500113</p>'}];});
+ edit('components/admission-guide.tsx',s=>s.replace('href={site.admissions}','href={session===\'2027-28\'&&site.admissions!==site.midterm&&/entab\\.online\\/Enquiry\\//i.test(site.admissions)?site.admissions:session===\'2027-28\'?sitePath(\'/contact/\'):site.midterm}').replace('Official application portal','{session===\'2027-28\'?\'2027–28 admissions enquiry\':\'Mid-term application portal\'}'));
+ edit('components/editorial-page.tsx',s=>s.replace('<h2>{s.title}</h2>','<h2>{s.title===page.title?\'School information\':s.title}</h2>'));
+}
