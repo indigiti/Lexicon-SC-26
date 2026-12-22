@@ -50,7 +50,8 @@
         "address": "info@lexiconedu.in"
       }
     ],
-    "landmark": "Pune–Nagar Road, Wagholi"
+    "landmark": "Pune–Nagar Road, Wagholi",
+    "erpUrl": "https://entab.online/TLISWGH"
   },
   {
     "slug": "kalyani-nagar",
@@ -97,7 +98,8 @@
         "label": "General enquiries",
         "address": "info@lexiconedu.in"
       }
-    ]
+    ],
+    "erpUrl": "https://entab.online/TLISKLN"
   },
   {
     "slug": "hadapsar",
@@ -139,6 +141,7 @@
         "label": "General enquiries",
         "address": "info@lexiconedu.in"
       }
-    ]
+    ],
+    "erpUrl": "https://entab.online/TLSHDP"
   }
 ]
