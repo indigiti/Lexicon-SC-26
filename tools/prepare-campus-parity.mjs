@@ -250,3 +250,22 @@ if(campus==='webkln'){
  for(const m of members){assert(m.name&&m.title&&m.image.src.startsWith(prefix));assert.equal(m.image.src,m.image.original);}
  write('content/experience/student-council.json',JSON.stringify(council,null,2)+'\n');
 }
+
+ // Shared educational philosophy, preserving campus-specific photographs.
+{
+ const common=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
+ const local=page('lexicon-edge');
+ const sections=common.sections.map(s=>{
+  const prior=local.sections.find(v=>v.title.trim().toLowerCase()===s.title.toLowerCase());
+  const photos=(prior?.items||[]).filter(m=>m.src&&(m.src.startsWith('/assets/images/')||m.src.startsWith(site.origin+'/wp-content/uploads/')));
+  return {...s,items:campus==='webkln'?s.items:photos};
+ });
+ write('content/experience/lexicon-edge.json',JSON.stringify({...common,source:local.source,sections},null,2)+'\n');
+}
+
+if(campus==='webkln'){
+ const cfg=json('content/site.json');
+ cfg.admissions='https://entab.online/Enquiry/enquiry-form/6ac096c7231f8131e0391c5f/TLISKLN/website';
+ cfg.midterm='https://entab.online/R-TLISKLN';
+ write('content/site.json',JSON.stringify(cfg,null,2)+'\n');
+}
