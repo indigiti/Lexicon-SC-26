@@ -61,7 +61,7 @@ $groupPillars = [
   </div>
 </section>
 <section class="group-learning" id="lex360"><div class="group-shell group-learning-grid">
-  <div class="group-section-intro"><p class="group-kicker">THE LEXICON DIFFERENCE</p><h2>LEX<span>360</span></h2><p>Our holistic educational framework connects learning, growing, innovating and excelling.</p><a class="group-link" href="/lex360">Explore LEX360 →</a></div>
+  <div class="group-section-intro"><p class="group-kicker">THE LEXICON DIFFERENCE</p><h2>LEX<span>360</span></h2><p>Our holistic educational framework connects learning, growing, excelling and innovating.</p><a class="group-link" href="/lex360">Explore LEX360 →</a></div>
   <div class="group-pillar-grid">
   <?php foreach ($groupPillars as [$name,$description,$anchor,$icon,$color]): ?>
     <a class="group-pillar" href="/lex360#<?= e($anchor) ?>" style="--pillar-color:<?= e($color) ?>">
