@@ -6,10 +6,10 @@ const slidesData=[
  ['Every child has a story','Together we','thrive.','A community that celebrates individuality, shared experiences and the confidence to grow.']
 ];
 const journeyData=[
- ['Learn','Curiosity','Learning begins with curiosity. Discover the world through enquiry and exploration.'],
- ['Grow','Confidence','Develop confidence, empathy and responsibility through meaningful experiences.'],
- ['Excel','Achievement','Build the skills and determination to pursue your individual potential.'],
- ['Innovate','Creativity','Discover new ideas, express creativity and develop future-ready thinking.']
+ ['Learning','Curiosity','Learning begins with curiosity. Discover the world through enquiry and exploration.'],
+ ['Growing','Confidence','Develop confidence, empathy and responsibility through meaningful experiences.'],
+ ['Excelling','Achievement','Build the skills and determination to pursue your individual potential.'],
+ ['Innovating','Creativity','Discover new ideas, express creativity and develop future-ready thinking.']
 ];
 const limit=(n:number,b:number)=>Math.max(-b,Math.min(b,n));
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
