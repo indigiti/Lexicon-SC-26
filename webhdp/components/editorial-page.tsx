@@ -11,20 +11,40 @@ import {contentHtml,resolveImage,type PageExperience,type Section,type MediaItem
 import {AlbumBrowser,DocumentBrowser,FaqBrowser,PhotoGallery} from './page-interactions';
 import {navigation} from '@/lib/navigation';
 import site from '@/content/site.json';
+
+// Remove only repeated introductory headings, not substantive paragraphs or later topics.
+function headingKey(value:string){return value.replace(/<[^>]*>/g,'').replace(/&(?:nbsp|ndash|mdash|amp|quot|apos|#\d+|#x[\da-f]+);/gi,entity=>{
+ const named:Record<string,string>={'&nbsp;':' ','&ndash;':'–','&mdash;':'—','&amp;':'&','&quot;':'"','&apos;':"'"};
+ if(named[entity.toLowerCase()])return named[entity.toLowerCase()];
+ const n=entity.startsWith('&#x')?parseInt(entity.slice(3,-1),16):Number(entity.slice(2,-1));
+ return Number.isInteger(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):entity;
+ }).normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]+/gu,' ').trim();}
+function stripRepeatedHeading(html:string|undefined,title:string):string|undefined{
+ if(!html||!headingKey(title))return html;
+ const opening=/^\s*(?:<!--[\s\S]*?-->\s*)*<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1\s*>/i;
+ let result=html;
+ for(;;){const m=result.match(opening);if(!m||headingKey(m[3])!==headingKey(title))break;
+ // Keep a legacy anchor if present so existing fragment links still work.
+ const id=m[2].match(/\bid\s*=\s*("[^"]*"|'[^']*')/i);
+ if(id)break;
+ result=result.slice(m[0].length);}
+ return result;
+}
+
 function Prose({html}:{html?:string}){return html?<div className="editorial-prose" dangerouslySetInnerHTML={{__html:contentHtml(html)}}/>:null;}
 function MediaCard({image,title,portrait=false}:{image?:MediaItem|null;title:string;portrait?:boolean}){const m=image?resolveImage(image):null;return m?.src?<div className={'editorial-card-image '+(portrait?'portrait':'')}><img src={m.src} alt={m.alt==='School image'?title:m.alt} width={m.width} height={m.height} loading="lazy" decoding="async"/></div>:<div className={'editorial-card-placeholder '+(portrait?'portrait':'')} aria-hidden="true">{portrait?<UserRound size={38} strokeWidth={1.2}/>:<Trophy size={38} strokeWidth={1.2}/>}</div>}
-function Block({section:s,source,slug}:{section:Section;source:string;slug:string}){const cards=(s.items||[]) as CardItem[];switch(s.kind){
+function Block({section,source,slug}:{section:Section;source:string;slug:string}){const s={...section,html:stripRepeatedHeading(section.html,section.title)};const cards=(s.items||[]) as CardItem[];switch(s.kind){
  case 'videos':return <VideoLibrary items={(s.items||[]) as LinkItem[]}/>;
  case 'documents':case 'press':return <DocumentBrowser items={(s.items||[]) as LinkItem[]} kind={s.kind}/>;
- case 'faq':return <FaqBrowser items={cards.map(c=>({...c,html:contentHtml(c.html||'')}))}/>;
+ case 'faq':return <FaqBrowser items={cards.map(c=>({...c,html:contentHtml(stripRepeatedHeading(c.html,c.title)||'')}))}/>;
  case 'albums':return <AlbumBrowser albums={((s.items||[]) as Album[]).map(a=>({...a,items:a.items.map(resolveImage)}))} source={source}/>;
  case 'gallery':return <PhotoGallery items={((s.items||[]) as MediaItem[]).map(resolveImage)} source={source}/>;
  case 'story':{const photos=((s.items||[]) as MediaItem[]).map(resolveImage);return <div className={'editorial-story '+(photos.length?'with-media':'')}><Prose html={s.html}/>{photos.length>0&&<PhotoGallery items={photos} source={source} compact/>}</div>}
- case 'profiles':if(slug==='leadership')return <div className="profile-list leadership-list">{cards.map((c,i)=><article key={c.title} className="profile-card leadership-card" aria-labelledby={'leadership-name-'+i}><MediaCard image={c.image} title={c.title} portrait/><div className="leadership-identity"><h3 id={'leadership-name-'+i}>{c.title}</h3>{c.roleHtml&&<div className="leadership-role"><Prose html={c.roleHtml}/></div>}</div><div className="leadership-biography"><p className="leadership-kicker">Biography &amp; achievements</p><Prose html={c.html?.replace(/^\s*<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i,(match,heading)=>heading.replace(/<[^>]+>/g,'').trim()===c.title.trim()?'':match)}/></div></article>)}</div>;return <div className="profile-list">{cards.map((c,i)=><article key={c.title} className="profile-card"><MediaCard image={c.image} title={c.title} portrait/><div className="profile-content"><h3>{c.title}</h3><details open={i===0}><summary>Biography &amp; achievements</summary><Prose html={c.html}/></details></div></article>)}</div>;
+ case 'profiles':if(slug==='leadership')return <div className="profile-list leadership-list">{cards.map((c,i)=><article key={c.title} className="profile-card leadership-card" aria-labelledby={'leadership-name-'+i}><MediaCard image={c.image} title={c.title} portrait/><div className="leadership-identity"><h3 id={'leadership-name-'+i}>{c.title}</h3>{c.roleHtml&&<div className="leadership-role"><Prose html={c.roleHtml}/></div>}</div><div className="leadership-biography"><p className="leadership-kicker">Biography &amp; achievements</p><Prose html={stripRepeatedHeading(c.html,c.title)}/></div></article>)}</div>;return <div className="profile-list">{cards.map((c,i)=><article key={c.title} className="profile-card"><MediaCard image={c.image} title={c.title} portrait/><div className="profile-content"><h3>{c.title}</h3><details open={i===0}><summary>Biography &amp; achievements</summary><Prose html={stripRepeatedHeading(c.html,c.title)}/></details></div></article>)}</div>;
  case 'awards':return <AwardCards items={awardViews(cards)}/>;
  case 'council':return <div className="editorial-card-grid council-grid">{cards.map((c,i)=><article key={c.title+'-'+i} className="editorial-card"><MediaCard image={c.image} title={c.name||c.title} portrait/><div className="editorial-card-body"><p className="card-kicker">{c.title}</p><h3>{c.name}</h3></div></article>)}</div>;
  case 'values':return <ValuesWheel label={s.title} highlight={slug==='vision-mission-values'} items={cards.map(c=>({title:c.title,html:contentHtml(c.html||'')}))}/>;
- case 'contacts':return <div className="editorial-card-grid value-grid">{cards.map((c,i)=>{const Icon=s.kind==='contacts'?[MapPin,Phone,Mail,ShieldCheck][i%4]:BookOpen;return <article key={c.title} className="editorial-card editorial-card-body"><span className="resource-icon"><Icon size={23}/></span><h3>{c.title}</h3><Prose html={c.html}/>{c.href&&<a className="editorial-link" href={sitePath(c.href)}> {c.href.startsWith('tel:')?'Call now':c.href.includes('google.com')?'Get directions':'View details'} <ArrowUpRight size={16}/></a>}</article>})}</div>;
+ case 'contacts':return <div className="editorial-card-grid value-grid">{cards.map((c,i)=>{const Icon=s.kind==='contacts'?[MapPin,Phone,Mail,ShieldCheck][i%4]:BookOpen;return <article key={c.title} className="editorial-card editorial-card-body"><span className="resource-icon"><Icon size={23}/></span><h3>{c.title}</h3><Prose html={stripRepeatedHeading(c.html,c.title)}/>{c.href&&<a className="editorial-link" href={sitePath(c.href)}> {c.href.startsWith('tel:')?'Call now':c.href.includes('google.com')?'Get directions':'View details'} <ArrowUpRight size={16}/></a>}</article>})}</div>;
  case 'table':return <div className="editorial-table" tabIndex={0} role="region" aria-label={s.title+' table; scroll horizontally if needed'}><Prose html={s.html}/></div>;
  default:return <Prose html={s.html}/>;
 }}
