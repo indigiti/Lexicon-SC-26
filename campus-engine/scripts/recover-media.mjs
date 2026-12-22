@@ -27,6 +27,14 @@ async function recover(url){
  fs.writeFileSync(path.join(dest,name),data);
  map[url]={src:'/assets/images/'+name,width:info.width,height:info.height};
 }
+// Default: link original approved source media; retain explicit opt-in offline recovery.
+if(process.env.LEXICON_COPY_MEDIA!=='yes'){
+ const references=missing;
+ fs.writeFileSync('content/recovered-media.json','{}');
+ fs.writeFileSync('content/media-upgrade-map.json','{}');
+ fs.writeFileSync('content/media-recovery-report.json',JSON.stringify({mode:'direct-url',requested:references.length,recovered:0,approved:references.filter(permitted),unavailable:references.filter(u=>!permitted(u)).map(url=>({url,reason:'Outside media allowlist'})),availabilityVerified:false},null,2));
+ console.log('Direct URL media mode; source availability is not verified by this build.');process.exit(0);
+}
 async function worker(){while(index<urls.length&&Date.now()<end){const url=urls[index++];try{await recover(url)}catch(e){failures[url]=String(e?.message||e);}}}
 await Promise.all(Array.from({length:8},worker));
 for(const url of urls.slice(index))failures[url]='Recovery time budget reached';

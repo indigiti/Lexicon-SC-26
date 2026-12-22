@@ -1,0 +1,7 @@
+<?php $mediaItems=content('media-coverage'); $mediaArchive=($mediaArchive??false); ?>
+<section class="section section-tight lex-media" id="media" data-media-list>
+<div class="container"><div class="section-head-row"><div><div class="eyebrow">Lexicon in the Media</div><?php if ($mediaArchive): ?><h1 class="section-title">In the News.</h1><?php else: ?><h2 class="section-title">In the News.</h2><?php endif; ?></div><?php if (!$mediaArchive): ?><a class="text-link" href="<?= e(url('/media')) ?>">View All Media Coverage →</a><?php endif; ?></div>
+<div class="lex-media-grid" data-media-grid>
+<?php foreach ($mediaItems as $index=>$item): $image=(string)$item['image']; $article=(string)$item['url']; $hasArticle=filter_var($article,FILTER_VALIDATE_URL)&&preg_match('~^https://~i',$article); ?>
+<article class="media-card lex-media-card" data-media-card><a href="<?= e($image) ?>" target="_blank" rel="noopener noreferrer" class="lex-media-image"><img src="<?= e($image) ?>" alt="<?= e($item['outlet']) ?> press clipping" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a><h4><?= e($item['outlet']) ?></h4><a href="<?= e($hasArticle?$article:$image) ?>" target="_blank" rel="noopener noreferrer"><?= $hasArticle?'Read Article →':'View Clipping →' ?></a></article>
+<?php endforeach; ?></div><div class="lex-media-controls"><button type="button" class="pill-btn" data-media-more hidden>Load More</button><p data-media-status aria-live="polite"></p></div></div></section>

@@ -3,7 +3,7 @@
 $parentReviews = content('parent-testimonials');
 $parentReviewsFull = ($parentTestimonialMode ?? 'preview') === 'full';
 ?>
-<div data-parent-voices-version="2" class="lex-parent-cards <?= $parentReviewsFull ? 'lex-parent-cards--full' : 'lex-parent-cards--preview' ?>" aria-label="Parent testimonials">
+<div data-parent-voices-version="2" class="lex-parent-cards <?= $parentReviewsFull ? 'lex-parent-cards--full' : 'lex-parent-cards--preview' ?>" aria-label="Parent testimonials" tabindex="0" data-parent-track>
   <?php foreach ($parentReviews as $review): ?>
     <article class="lex-parent-card" id="parent-<?= e($review['id']) ?>">
       <div class="lex-parent-card-content">
@@ -27,3 +27,4 @@ $parentReviewsFull = ($parentTestimonialMode ?? 'preview') === 'full';
     </article>
   <?php endforeach; ?>
 </div>
+<div class="lex-parent-controls" hidden><button type="button" aria-label="Previous parent testimonial">←</button><button type="button" aria-label="Next parent testimonial">→</button></div>

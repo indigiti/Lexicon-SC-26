@@ -224,3 +224,18 @@ body.home-page .group-campus-card { display: flex; flex-direction: column; }
 body.home-page .group-campus-body { flex: 1; grid-template-rows: auto auto auto 1fr; }
 body.home-page .group-campus-links { align-self: end; justify-content: flex-start; margin-top: 12px; }
 body.home-page .group-campus-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Final QA: preserve CTA contrast even when a photo is small or unavailable. */
+body main .adm-cta{background:#0b2348;color:#fff;isolation:isolate}
+body main .adm-cta>img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;filter:none;opacity:.24;z-index:-1}
+body main .adm-cta>img[data-group-small-photo="true"]{object-fit:contain}
+body main .adm-cta .container{position:relative;z-index:1;gap:24px;padding-block:32px}
+body main .adm-cta h2,body main .adm-cta p{color:#fff}
+body main .adm-cta .actions a{color:#fff;border-color:#fff;min-height:44px;display:flex;align-items:center;justify-content:center}
+body main .adm-cta .actions a:first-child,body main .adm-cta .actions a:hover{background:#fff;color:#0b2348}
+body main .adm-cta .actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body main .faq-grid{align-items:start}
+body main .faq-item{min-width:0;align-self:start}
+body main .faq-item button{gap:12px;min-height:44px;color:#10223e;font-size:13px}
+body main .faq-item .answer{font-size:13px;color:#475569}
+@media(max-width:720px){body main .adm-cta .container{flex-direction:column;align-items:stretch;min-height:0}body main .adm-cta .actions{width:100%}body main .faq-grid{grid-template-columns:minmax(0,1fr)}}

@@ -38,7 +38,7 @@
     {
       "kind": "prose",
       "title": "How to apply",
-      "html": "<p>If you think you are a good fit for the opportunities available, kindly e-mail your resume and cover letter, clearly stating your subjects for B.Ed (where applicable) and the position you wish to apply for at admintls@lexiconedu.in</p><p><a href=\"mailto:admintls@lexiconedu.in\">Email your application</a></p>"
+      "html": "<p>If you think you are a good fit for the opportunities available, kindly e-mail your resume and cover letter, clearly stating your subjects for B.Ed (where applicable) and the position you wish to apply for at <a href=\"mailto:admintls@lexiconedu.in\" style=\"text-decoration:underline\">admintls@lexiconedu.in</a></p><p><a href=\"mailto:admintls@lexiconedu.in\">Email your application</a></p>"
     }
   ]
 }
