@@ -44,6 +44,19 @@ try{
      const overflowElements=[...document.querySelectorAll('main *, .campus-nav *')].filter(e=>{if(!visible(e))return false;const r=rect(e);if(r.right<=innerWidth+4&&r.left>=-4)return false;for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){if(['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX))return false}return true}).slice(0,15).map(e=>({tag:e.tagName,classes:String(e.className).slice(0,160),left:Math.round(rect(e).left),right:Math.round(rect(e).right),width:Math.round(rect(e).width)}));
      return {headerOK:!!(h&&b&&n&&Math.abs(b.left-h.left)<2&&Math.abs(b.width-h.width)<2&&n.top>=b.bottom-1&&h.bottom>=n.bottom-1&&n.right<=innerWidth+2),overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-innerWidth,mainWidth:Math.round(main?.width||0),h1,broken,low,overflowElements,images:localImages.length,viewport:innerWidth};
     });
+
+const repeatedHeadings=await page.evaluate(()=>{
+ const key=s=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]+/gu,' ').trim();
+ const failures=[];
+ for(const section of document.querySelectorAll('.editorial-section,main section,main article')){
+  const heading=section.querySelector(':scope > .editorial-section-heading > h2,:scope > h1,:scope > h2,:scope > h3');
+  if(!heading||!heading.getClientRects().length)continue;
+  const next=section.querySelector('.editorial-prose > :first-child');
+  if(next&&/^H[1-6]$/.test(next.tagName)&&next.getClientRects().length&&key(heading.textContent)&&key(heading.textContent)===key(next.textContent))failures.push(heading.textContent.trim());
+ }
+ return [...new Set(failures)];
+});
+assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: '+repeatedHeadings.join('; '));
     const issues=[];
     if(route==='/'){
       assert.equal(await page.locator('.group-hero-slide').count(),3);
