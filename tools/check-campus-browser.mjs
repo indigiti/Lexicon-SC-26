@@ -39,6 +39,19 @@ try{
 // External network is intentionally blocked in layout tests; record remote references for separate live availability verification.
 
     assert.equal(metrics.remote.filter(u=>!approvedRemoteImage(u)).length,0,campus+route+' remote image');
+
+const repeatedHeadings=await page.evaluate(()=>{
+ const key=s=>s.normalize('NFKC').toLowerCase().replace(/[\p{P}\p{Z}\s]+/gu,' ').trim();
+ const failures=[];
+ for(const section of document.querySelectorAll('.editorial-section,main section,main article')){
+  const heading=section.querySelector(':scope > .editorial-section-heading > h2,:scope > h1,:scope > h2,:scope > h3');
+  if(!heading||!heading.getClientRects().length)continue;
+  const next=section.querySelector('.editorial-prose > :first-child');
+  if(next&&/^H[1-6]$/.test(next.tagName)&&next.getClientRects().length&&key(heading.textContent)&&key(heading.textContent)===key(next.textContent))failures.push(heading.textContent.trim());
+ }
+ return [...new Set(failures)];
+});
+assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: '+repeatedHeadings.join('; '));
     if(route==='/'){
      await page.locator('.compact-home.js').waitFor();
      const hero=await page.locator('#hero').boundingBox();
