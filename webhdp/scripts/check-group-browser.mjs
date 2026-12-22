@@ -75,8 +75,11 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
         return {width:rect.width,height:rect.height,imgWidth:img?.getBoundingClientRect().width,fit:img?getComputedStyle(img).objectFit:'missing',marker:!!node.closest('[data-parent-voices-version="2"]')};
       });
       if(route==='/'){
-        const cards=await page.locator('.lex-parent-cards--preview .lex-parent-card').evaluateAll(nodes=>nodes.map(node=>({height:node.getBoundingClientRect().height,content:node.querySelector('.lex-parent-quote').getBoundingClientRect().height,attribution:node.querySelector('.lex-parent-attribution').getBoundingClientRect().height})));
-        if(cards.length!==4||cards.some(c=>c.height>Math.max(...cards.map(v=>v.content+v.attribution))+130))issues.push('Parent Voice excessive card height: '+JSON.stringify(cards));
+        const cards=await page.locator('.lex-parent-cards--preview .lex-parent-card').evaluateAll(nodes=>nodes.map(node=>{
+          const rect=node.getBoundingClientRect(), quote=node.querySelector('.lex-parent-quote').getBoundingClientRect(), attribution=node.querySelector('.lex-parent-attribution').getBoundingClientRect();
+          return {height:rect.height,quoteHeight:quote.height,attributionHeight:attribution.height,gap:attribution.top-quote.bottom,display:getComputedStyle(node.parentElement).display};
+        }));
+        if(cards.length!==4||cards.some(c=>c.display!=='flex'||c.height>360||c.gap>32||c.gap<0||c.height>c.quoteHeight+c.attributionHeight+100))issues.push('Parent Voices intrinsic layout regression: '+JSON.stringify(cards));
       }
       const expected=device==='mobile'?64:88;
       if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
