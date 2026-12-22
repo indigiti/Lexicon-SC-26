@@ -150,7 +150,7 @@ if(campus==='webwag'){
   });
  }
  update('admission-policy',p=>{for(const s of p.sections){if(s.kind==='documents'){s.title='Class XI admission annexures';for(const d of s.items||[])if(/^(click here|view document)$/i.test(d.title))d.title='Class XI annexure — '+decode(d.href.split('/').pop()||'PDF').replace(/%20/g,' ').replace(/\.pdf$/i,'');}
-  if(s.html)s.html=s.html.replace(/<a\b[^>]*>(\s*Apply\s*now\s*)<\/a>/gi,'<a class="btn gold" href="#section-1">Apply now</a>').replace(/<h[12]\b[^>]*>([\s\S]*?Guidelines for filling[^<]*[\s\S]*?)<\/h[12]>/gi,'<h3>$1</h3>');
+  if(s.html)s.html=s.html.replace(/<a\b[^>]*>(\s*Apply\s*now\s*)<\/a>/gi,'<a class="btn gold" href="#application-2027">Apply now</a>').replace(/<h[12]\b[^>]*>([\s\S]*?Guidelines for filling[^<]*[\s\S]*?)<\/h[12]>/gi,'<h3>$1</h3>');
  }});
  write('content/source-audit.json',JSON.stringify(audit,null,2)+'\n');
  // Route to the new campus admissions page, not the old site's admissions landing page.
