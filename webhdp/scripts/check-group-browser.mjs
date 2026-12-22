@@ -14,7 +14,7 @@ for(const slug of ['wagholi','kalyani-nagar','hadapsar'])for(const suffix of [''
 const journal=JSON.parse(fs.readFileSync(path.join(root,'content/journal.json'),'utf8'));
 assert.equal(journal.length,21,'Lexicon Journal post count changed');
 routes.push('/blog', ...journal.map(post=>'/blog/'+post.slug));
-const pages=[...new Set(routes)];assert.equal(pages.length,63,'Group route inventory changed; verify all routes before updating the baseline');
+const pages=[...new Set(routes)];assert.equal(pages.length,64,'Group route inventory changed; verify all routes before updating the baseline');
 const php=spawn('php',['-S','127.0.0.1:8768','-t','public','public/router.php'],{cwd:root,env:{...process.env,APP_BASE_PATH:base},stdio:'ignore'});
 const report=[],failures=[];
 let browser;
@@ -67,6 +67,12 @@ try{
       }
       const expected=device==='mobile'?64:88;
       if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
+    }
+    if(route==='/lexicon-edge'){
+      assert.equal(await page.locator('main h2').count(),4);
+      const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
+      const expected=edge.sections.flatMap(s=>s.items||[]).map(m=>m.src);
+      assert.deepEqual(await page.locator('main img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src'))),expected);
     }
     if(route==='/blog'){
       if(await page.locator('[data-journal-topic]').count()!==21)issues.push('Missing journal cards');
