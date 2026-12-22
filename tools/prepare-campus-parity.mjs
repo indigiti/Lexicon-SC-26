@@ -219,3 +219,22 @@ if(campus==='webkln'){
  edit('components/editorial-page.tsx',s=>s.replace('<div className="editorial-main">','<div className="editorial-main">{slug===\'contact\'&&<section className="editorial-section"><h2>Find our campus</h2><iframe title="Campus location" src={\'https://maps.google.com/maps?q=\'+encodeURIComponent(site.name+\' \'+site.address)+\'&output=embed\'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{width:\'100%\',height:340,border:0,borderRadius:12}}/><a className="editorial-link" href={\'https://www.google.com/maps/search/?api=1&query=\'+encodeURIComponent(site.name+\' \'+site.address)} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={16}/></a></section>}'));
  edit('components/page-interactions.tsx',s=>s.replace(' local photographs',' photographs').replace('Find an event album','Find a campus album'));
 }
+
+ // Recover values as structured cards when source importer emitted a plain list.
+{
+ const f='content/experience/vision-mission-values.json';
+ const v=json(f);
+ const labels=['Approachable','Student Centric','Secular','Empowering','Nurturing','Teamwork'];
+ if(!v.sections.some(s=>s.kind==='values')){
+  for(const s of v.sections){
+   if(!s.html)continue;
+   const text=plain(s.html);
+   const positions=labels.map(label=>text.toLowerCase().indexOf(label.toLowerCase()));
+   if(positions.every((n,i)=>n>=0&&(i===0||n>positions[i-1]))&&positions[0]<40){
+    const items=labels.map((title,i)=>({title,html:'<p>'+escape(text.slice(positions[i]+title.length,positions[i+1]??text.length).replace(/\s+0[1-6]\s*$/,'').trim())+'</p>'}));
+    if(items.every(x=>plain(x.html).length>10)){s.kind='values';s.title='Our values · I ASSENT';s.items=items;delete s.html;}
+   }
+  }
+ }
+ write(f,JSON.stringify(v,null,2)+'\n');
+}
