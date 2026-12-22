@@ -115,3 +115,52 @@ for(const file of images)edit(file,src=>{
 });
 assert(json('config/integrations.json').campus===site.slug);
 console.log(campus+': verified age tables, '+documents.length+' checklist entries, '+testimonials.length+' testimonials, '+videos.length+' student videos and '+recognition.length+' award images; shared HDP motion and tools enabled');
+
+// Wagholi review overlay: preserve audited source packs and apply campus-only corrections.
+if(campus==='webwag'){
+ const norm=s=>plain(s||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+ const update=(slug,fn)=>{const file='content/experience/'+slug.replaceAll('/','__')+'.json';if(fs.existsSync(path.join(dest,file))){const p=json(file);fn(p);write(file,JSON.stringify(p,null,2)+'\n');}};
+ const staffPhoto='https://wagholi.lexiconedu.in/wp-content/uploads/sites/7/2026/04/Staff2025.webp';
+ const audit=json('content/source-audit.json');
+ const addRecovery=u=>{if(typeof u==='string'&&/^https:\/\/wagholi\.lexiconedu\.in\/wp-content\/uploads\/.*\.(?:webp|png|jpe?g)$/i.test(u)&&!audit.missing_image_urls.includes(u))audit.missing_image_urls.push(u);};
+ addRecovery(staffPhoto);
+ const assets=(s)=>[...(s.html||'').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(m=>({src:m[1],alt:s.title})).filter(m=>/^\/assets\/images\/|^https:\/\/wagholi\.lexiconedu\.in\/wp-content\/uploads\//.test(m.src));
+ const facility=page('facilities');
+ const facilityAlbums=[];
+ for(const s of facility.sections){
+  const photos=[...((s.kind==='story'||s.kind==='gallery')?s.items||[]:[]),...assets(s)].filter(m=>m.src);
+  photos.forEach(m=>addRecovery(m.src));
+  if(photos.length)facilityAlbums.push({title:'Campus infrastructure — '+s.title,items:[...new Map(photos.map(m=>[m.src,m])).values()]});
+ }
+ update('gallery',p=>{for(const s of p.sections)if(s.kind==='albums'){s.title=facilityAlbums.length?'Campus photo albums':'School events & activities';s.items=[...(s.items||[]),...facilityAlbums];}});
+ update('faculty',p=>{const staffSlug='mandatory-disclosure/staff';const info=knownStaff();p.sections=[{kind:'story',title:'Staff photograph',html:'<p>The Lexicon International School, Wagholi — staff photograph.</p>',items:[{src:staffPhoto,alt:'Wagholi staff photograph'}]},{kind:'documents',title:'Staff information',items:info}];});
+ function knownStaff(){const routes=json('content/routes.json');const match=routes.find(r=>/mandatory-disclosure.*staff/.test(r.slug));if(!match)return [];const p=page(match.slug);const links=p.sections.flatMap(s=>s.kind==='documents'?s.items||[]:[]).filter(d=>d.href);return links.length?links:[{title:'Staff details and mandatory disclosure',href:'/'+match.slug+'/'}];}
+ update('leadership',p=>{for(const s of p.sections)for(const c of s.items||[]){
+  if(!c.title)continue;
+  if(/she is the proud recipient/i.test(c.title)&&/Anju Luthra/i.test(c.html||''))c.title='Mrs. Anju Luthra';
+  c.html=(c.html||'').replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi,(m,h)=>norm(h)===norm(c.title)?'':m);
+  if(c.roleHtml&&norm(c.roleHtml)===norm(c.title))delete c.roleHtml;
+  if(c.image?.src)addRecovery(c.image.src);
+ }});
+ update('student-council',p=>{for(const s of p.sections){if(norm(s.title)===norm(p.title))s.title='Council members';const photos=assets(s);photos.forEach(m=>addRecovery(m.src));if(photos.length&&s.kind==='prose'){s.kind='story';s.items=photos;s.html=(s.html||'').replace(/<img\b[^>]*>/gi,'');}}});
+ for(const slug of ['assessment-pattern','academic-calendar','holiday-calendar']){
+  update(slug,p=>{const found=[];for(const r of json('content/routes.json').filter(r=>r.slug.startsWith('mandatory-disclosure/'))){const q=page(r.slug);for(const s of q.sections)for(const row of (s.html||'').matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){const label=plain(row[1]);const term=slug==='academic-calendar'?/academic calendar|academic planner/i:slug==='holiday-calendar'?/holiday calendar|holiday list/i:/assessment pattern|grading system/i;if(!term.test(label))continue;for(const a of row[1].matchAll(/href="(https:\/\/[^"]+\.pdf[^"]*)"/gi))found.push({title:p.title,href:decode(a[1])});}}
+   if(found.length)p.sections.push({kind:'documents',title:'Published '+p.title.toLowerCase(),items:[...new Map(found.map(d=>[d.href,d])).values()]});
+   else if(!p.sections.some(s=>s.kind==='documents'&&(s.items||[]).length)&&p.sections.every(s=>plain(s.html||'').length<250))p.sections=[{kind:'prose',title:'School information',html:'<p>The current '+escape(p.title.toLowerCase())+' is available on request from the school office. <a href="/contact/">Contact the school</a> for the approved copy.</p>'}];
+  });
+ }
+ update('admission-policy',p=>{for(const s of p.sections){if(s.kind==='documents'){s.title='Class XI admission annexures';for(const d of s.items||[])if(/^(click here|view document)$/i.test(d.title))d.title='Class XI annexure — '+decode(d.href.split('/').pop()||'PDF').replace(/%20/g,' ').replace(/\.pdf$/i,'');}
+  if(s.html)s.html=s.html.replace(/<a\b[^>]*>(\s*Apply\s*now\s*)<\/a>/gi,'<a class="btn gold" href="#section-1">Apply now</a>').replace(/<h[12]\b[^>]*>([\s\S]*?Guidelines for filling[^<]*[\s\S]*?)<\/h[12]>/gi,'<h3>$1</h3>');
+ }});
+ write('content/source-audit.json',JSON.stringify(audit,null,2)+'\n');
+ // Route to the new campus admissions page, not the old site's admissions landing page.
+ // The actual registration endpoint is not supplied; use contact for the next action.
+ const cfg=json('content/site.json');cfg.admissions='/admission-policy/#application-2027';cfg.midterm='/admission-policy/#application-midterm';write('content/site.json',JSON.stringify(cfg,null,2)+'\n');
+ for(const file of ['components/header.tsx','components/editorial-page.tsx','components/mobile-actions.tsx','components/admission-guide.tsx'])edit(file,s=>s.replace(/href=\{site\.(admissions|midterm)\}/g,'href={sitePath(site.$1)}'));
+ edit('components/admission-guide.tsx',s=>s.replace('href={sitePath(site.admissions)}','href={sitePath(session===\'2027-28\'?site.admissions:site.midterm)}').replace('Official application portal','Continue to application information'));
+ edit('components/editorial-page.tsx',s=>s.replace('<div className="editorial-main">','<div className="editorial-main">{slug===\'admission-policy\'&&<div className="platform-feature"><section id="application-2027"><h2>Admissions 2027–28</h2><p>Check eligibility and confirm application availability with the school.</p><a className="btn gold" href={sitePath(\'/contact/\')}>Contact admissions</a></section><section id="application-midterm"><h2>Mid-term admissions 2026–27</h2><p>Contact the school to confirm available grades and mid-term application instructions.</p><a className="btn outline" href={sitePath(\'/contact/\')}>Enquire about mid-term admissions</a></section></div>}').replace('<span className="section-index">','<span className="section-index">').replace('<h2>{s.title}</h2>','<h2>{s.title===page.title?\'School information\':s.title}</h2>').replace('<p className="leadership-kicker">Biography &amp; achievements</p>','<p className="leadership-kicker">{/^\\s*<p[^>]*>\\s*(?:I |It is my|We |“From)/i.test(c.html||\'\')?\'Message from the leadership\':\'Biography & achievements\'}</p>'));
+ // Avoid displaying unrelated event images as grade-specific photographs.
+ edit('components/learning-path.tsx',s=>s.replace(/<img\b[^>]*\/>/g,'<div className="platform-panel"><a className="editorial-link" href={sitePath(\'/gallery/\')}>Explore school photographs <ArrowUpRight size={15}/></a></div>'));
+ edit('components/school-stories.tsx',s=>s.replace('<Quote className="voice-quote-icon" size={38} aria-hidden="true"/>','<Quote className="voice-quote-icon" size={38} aria-hidden="true" style={{transform:\'rotate(180deg)\'}}/>'));
+ edit('app/campus-gallery.css',s=>s+'\n.campus-photo-dialog[open]{display:block;position:fixed;inset:0;margin:auto;z-index:10000}.campus-photo-dialog:not([open]){display:none}\n');
+}
