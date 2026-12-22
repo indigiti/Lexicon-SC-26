@@ -74,7 +74,7 @@ await page.goto(url+'/parents/');await page.getByLabel('Search documents').fill(
 await page.goto(url+'/ask/');await page.getByRole('button',{name:'Transport facilities',exact:true}).click();assert(await page.locator('.ask-result').count()>0);
 await page.goto(url+'/explore/');await page.getByRole('button',{name:'Transport & Bus Routes',exact:true}).click();assert.equal(await page.locator('.campus-view h2').textContent(),'Transport & Bus Routes');
 await page.goto(url+'/vision-mission-values/');await page.locator('.values-ring button').nth(1).click();assert.equal(await page.locator('.value-detail h3').textContent(),'Student Centric');
-await page.goto(url+'/programmes/');await page.locator('.learning-path .platform-tabs button').nth(3).click();assert.equal(await page.locator('.learning-stage h3').textContent(),'Secondary & senior');
+await page.goto(url+'/programmes/');await page.locator('.learning-path .platform-tabs button').nth(3).click();assert.equal(await page.locator('.learning-stage h3').textContent(),'Secondary Stage');assert.deepEqual(await page.locator('.learning-path .platform-tabs button').evaluateAll(buttons=>buttons.map(b=>b.textContent.replace(/^\s*0[1-4]\s*/, '').trim())),['Foundational Stage','Preparatory Stage','Middle Stage','Secondary Stage']);
 await page.goto(url+'/buzz/');await page.locator('.video-library-grid button').nth(1).click();assert.equal(await page.locator('.video-library-grid button').nth(1).getAttribute('aria-pressed'),'true');
 console.log('PLATFORM PASS',device);await context.close();}}
 finally{fs.writeFileSync(path.join(output,'results.json'),JSON.stringify(results,null,2));await browser.close();server.close();}
