@@ -185,3 +185,37 @@ if(campus==='webkln'){
  edit('components/admission-guide.tsx',s=>s.replace('href={site.admissions}','href={session===\'2027-28\'&&site.admissions!==site.midterm&&/entab\\.online\\/Enquiry\\//i.test(site.admissions)?site.admissions:session===\'2027-28\'?sitePath(\'/contact/\'):site.midterm}').replace('Official application portal','{session===\'2027-28\'?\'2027–28 admissions enquiry\':\'Mid-term application portal\'}'));
  edit('components/editorial-page.tsx',s=>s.replace('<h2>{s.title}</h2>','<h2>{s.title===page.title?\'School information\':s.title}</h2>'));
 }
+
+ // Final non-hero review: use only campus-owned source content.
+{
+ const save=(slug,p)=>write('content/experience/'+slug.replaceAll('/','__')+'.json',JSON.stringify(p,null,2)+'\n');
+ const optional=slug=>fs.existsSync(path.join(dest,'content/experience/'+slug.replaceAll('/','__')+'.json'))?page(slug):null;
+ const validImage=src=>typeof src==='string'&&(src.startsWith('/assets/images/')||src.startsWith(site.origin+'/wp-content/uploads/'))&&/\.(webp|jpg|jpeg|png|avif)(?:\?|$)/i.test(src);
+ const pics=s=>[...(['story','gallery'].includes(s.kind)?s.items||[]:[]),...[...(s.html||'').matchAll(/<img\b[^>]*src=["']([^"']+)["']/gi)].map(m=>({src:decode(m[1]),alt:s.title}))].filter(m=>validImage(m.src));
+ const facility=optional('facilities');
+ const unique=items=>[...new Map(items.map(m=>[m.src,m])).values()];
+ if(facility){
+  const all=unique(facility.sections.flatMap(pics));
+  const gallery=optional('gallery');
+  if(gallery&&all.length){for(const s of gallery.sections.filter(s=>s.kind==='albums')){s.items=(s.items||[]).filter(a=>a.title!=='Campus infrastructure');s.items.push({title:'Campus infrastructure',items:all});}save('gallery',gallery);}
+ }
+ const faculty=optional('faculty');
+ if(faculty){
+  const staff=optional('mandatory-disclosure/staff');
+  const docs=staff?.sections.flatMap(s=>[...(s.kind==='documents'?s.items||[]:[]),...[...(s.html||'').matchAll(/href=["'](https:\/\/[^"']+\.pdf(?:\?[^"']*)?)["']/gi)].map(m=>({href:decode(m[1]),title:'Published staff information'}))])||[];
+  if(docs.length&&!faculty.sections.some(s=>s.kind==='documents'&&(s.items||[]).length))faculty.sections.push({kind:'documents',title:'Published staff information',items:[...new Map(docs.map(d=>[d.href,d])).values()]});
+  save('faculty',faculty);
+ }
+ if(campus==='webwag'){
+  const careers=optional('careers-join-us');
+  if(careers){const html='<ul><li><strong>TGT — Social Science:</strong> BA/MA, B.Ed.; CTET preferred.</li><li><strong>Lab Assistant — Science Laboratory:</strong> B.Sc. in Science; laboratory experience preferred.</li><li><strong>TGT — Science:</strong> B.Sc./M.Sc., B.Ed.</li><li><strong>Career Counsellor:</strong> MA in Psychology / Career Counselling.</li><li><strong>Office Executive:</strong> Graduate with good spoken English, excellent communication and computer skills. Previous school experience is an added advantage.</li></ul>';
+   for(const s of careers.sections){if(s.html&&/Trained Graduate Teacher/i.test(s.html)&&/Office Executive/i.test(s.html)){s.title='Published positions';s.html=html;} }save('careers-join-us',careers);}
+ }
+ const edge=optional('lexicon-edge');
+ if(edge){for(const s of edge.sections){const found=unique(pics(s));if(found.length&&s.kind==='prose'){s.kind='story';s.items=found;s.html=(s.html||'').replace(/<img\b[^>]*>/gi,'');}}save('lexicon-edge',edge);}
+ // Use a local page link when a registration endpoint is not verified; never conflate sessions.
+ edit('components/admission-guide.tsx',s=>s.replace(/href=\{[^}]*site\.admissions[^}]*\}/,'href={sitePath(session===\'2027-28\'?site.admissions:site.midterm)}'));
+ // Provide campus contact directions without changing the existing address.
+ edit('components/editorial-page.tsx',s=>s.replace('<div className="editorial-main">','<div className="editorial-main">{slug===\'contact\'&&<section className="editorial-section"><h2>Find our campus</h2><iframe title="Campus location" src={\'https://maps.google.com/maps?q=\'+encodeURIComponent(site.name+\' \'+site.address)+\'&output=embed\'} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{width:\'100%\',height:340,border:0,borderRadius:12}}/><a className="editorial-link" href={\'https://www.google.com/maps/search/?api=1&query=\'+encodeURIComponent(site.name+\' \'+site.address)} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={16}/></a></section>}'));
+ edit('components/page-interactions.tsx',s=>s.replace(' local photographs',' photographs').replace('Find an event album','Find a campus album'));
+}
