@@ -22,3 +22,13 @@ body main .lex-parent-cards>.lex-parent-card>.lex-parent-card-content{height:aut
 body main .lex-parent-card .lex-parent-quote{height:auto;min-height:0;max-height:none;flex:0 0 auto;aspect-ratio:auto}
 body main .testimonial-section .lex-parent-preview{min-width:0;align-self:start;height:auto;min-height:0}
 body main .testimonial-section .lex-parent-cards--preview>.lex-parent-card{min-height:200px}
+
+/* Homepage preview: avoid implicit grid row stretching and auto-margin gaps.
+   Full testimonials on Achievements retain their natural, unrestricted height. */
+body.home-page main #voices .lex-parent-preview{display:block;align-self:start;min-width:0;height:auto}
+body.home-page main #voices .lex-parent-cards--preview{display:flex;flex-flow:row nowrap;align-items:flex-start;gap:14px;height:auto;min-height:0;max-height:none;overflow-x:auto;overflow-y:hidden;grid-template:none;scrollbar-width:thin}
+body.home-page main #voices .lex-parent-cards--preview>.lex-parent-card{display:block;flex:0 0 calc((100% - 14px)/2);width:calc((100% - 14px)/2);height:auto;min-height:0;max-height:none;align-self:flex-start;aspect-ratio:auto;box-sizing:border-box}
+body.home-page main #voices .lex-parent-card-content{display:block;flex:none;height:auto;min-height:0;max-height:none;padding:18px}
+body.home-page main #voices .lex-parent-quote{display:block;height:auto;min-height:0;margin:6px 0 16px;font-size:14px;line-height:1.65}
+body.home-page main #voices .lex-parent-attribution{margin-top:0;height:auto;min-height:0;align-content:center}
+@media(max-width:680px){body.home-page main #voices .lex-parent-cards--preview>.lex-parent-card{flex-basis:100%;width:100%}}
