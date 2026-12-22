@@ -14,3 +14,11 @@ body main .testimonial-section .lex-parent-cards{grid-auto-columns:calc((100% - 
 .lex-parent-controls button:disabled{opacity:.35;cursor:default}
 .lex-parent-controls button:focus-visible,.lex-parent-cards:focus-visible{outline:3px solid #a31d32;outline-offset:3px}
 @media(max-width:680px){body main .lex-parent-cards,body main .testimonial-section .lex-parent-cards{grid-auto-columns:100%}}
+
+/* Carousel cards are content-sized, never stretched by page-level grid rules. */
+body main .lex-parent-cards{grid-template-rows:auto;grid-auto-rows:auto;align-content:start;height:auto;min-height:0;max-height:none;overflow-y:hidden;scrollbar-width:thin}
+body main .lex-parent-cards>.lex-parent-card{height:auto;min-height:0;max-height:none;aspect-ratio:auto;align-self:stretch}
+body main .lex-parent-cards>.lex-parent-card>.lex-parent-card-content{height:auto;min-height:0;max-height:none;flex:1 1 auto;aspect-ratio:auto}
+body main .lex-parent-card .lex-parent-quote{height:auto;min-height:0;max-height:none;flex:0 0 auto;aspect-ratio:auto}
+body main .testimonial-section .lex-parent-preview{min-width:0;align-self:start;height:auto;min-height:0}
+body main .testimonial-section .lex-parent-cards--preview>.lex-parent-card{min-height:200px}

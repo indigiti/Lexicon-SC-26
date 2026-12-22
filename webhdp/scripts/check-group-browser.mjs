@@ -61,6 +61,10 @@ try{
         const rect=node.getBoundingClientRect(), img=node.querySelector('img');
         return {width:rect.width,height:rect.height,imgWidth:img?.getBoundingClientRect().width,fit:img?getComputedStyle(img).objectFit:'missing',marker:!!node.closest('[data-parent-voices-version="2"]')};
       });
+      if(route==='/'){
+        const cards=await page.locator('.lex-parent-cards--preview .lex-parent-card').evaluateAll(nodes=>nodes.map(node=>({height:node.getBoundingClientRect().height,content:node.querySelector('.lex-parent-quote').getBoundingClientRect().height,attribution:node.querySelector('.lex-parent-attribution').getBoundingClientRect().height})));
+        if(cards.length!==4||cards.some(c=>c.height>Math.max(...cards.map(v=>v.content+v.attribution))+130))issues.push('Parent Voice excessive card height: '+JSON.stringify(cards));
+      }
       const expected=device==='mobile'?64:88;
       if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
     }
