@@ -164,3 +164,12 @@ if(campus==='webwag'){
  edit('components/school-stories.tsx',s=>s.replace('<Quote className="voice-quote-icon" size={38} aria-hidden="true"/>','<Quote className="voice-quote-icon" size={38} aria-hidden="true" style={{transform:\'rotate(180deg)\'}}/>'));
  edit('app/campus-gallery.css',s=>s+'\n.campus-photo-dialog[open]{display:block;position:fixed;inset:0;margin:auto;z-index:10000}.campus-photo-dialog:not([open]){display:none}\n');
 }
+
+if(campus==='webwag'){
+ const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const file='content/experience/facilities.json';
+ const p=json(file);
+ const highlights=json('content/campus-highlights.json');
+ p.sections.push({kind:'prose',title:'Campus highlights',html:highlights.map(h=>'<section id="highlight-'+escape(slugify(h.title))+'"><h3>'+escape(h.title)+'</h3><p>'+escape(h.body)+'</p></section>').join('')});
+ write(file,JSON.stringify(p,null,2)+'\n');
+}
