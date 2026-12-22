@@ -238,3 +238,15 @@ if(campus==='webkln'){
  }
  write(f,JSON.stringify(v,null,2)+'\n');
 }
+
+ // Official council snapshot supplied by the school; override incomplete source pack.
+{
+ const council=JSON.parse(fs.readFileSync(path.join(root,'campus-engine','content',campus+'-student-council.json'),'utf8'));
+ const members=council.sections.filter(s=>s.kind==='council').flatMap(s=>s.items);
+ assert.equal(members.length,campus==='webwag'?23:22);
+ const host=campus==='webwag'?'wagholi.lexiconedu.in':'kalyaninagar.lexiconedu.in';
+ const prefix='https://'+host+'/wp-content/uploads/sites/'+(campus==='webwag'?7:2)+'/2026/07/';
+ assert.equal(new Set(members.map(m=>m.image.src)).size,members.length);
+ for(const m of members){assert(m.name&&m.title&&m.image.src.startsWith(prefix));assert.equal(m.image.src,m.image.original);}
+ write('content/experience/student-council.json',JSON.stringify(council,null,2)+'\n');
+}
