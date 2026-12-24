@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           for campus in webhdp webwag webkln; do
-            digest=$(git ls-tree -r HEAD -- "$campus" webhdp tools campus-engine content/hero-slides.json content/approved-media.json public/assets/images/group-gallery public/assets/images/brand/campuses .github/workflows/digiops-release.yml | sha256sum | cut -d' ' -f1)
+            digest=$(git ls-tree -r HEAD -- "$campus" webhdp tools campus-engine content/hero-slides.json content/approved-media.json content/brand-illustrations.json public/assets/images/brand-illustrations public/assets/images/group-gallery public/assets/images/brand/campuses .github/workflows/digiops-release.yml | sha256sum | cut -d' ' -f1)
             echo "$campus=$digest" >> "$GITHUB_OUTPUT"
           done
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
