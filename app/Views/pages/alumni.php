@@ -19,7 +19,7 @@
 
 <?php $alumniContent=content('alumni-profiles'); $profiles=array_values(array_filter($alumniContent['profiles'] ?? [],static fn($p): bool => is_array($p) && !empty($p['approved']) && !empty($p['consent_confirmed']) && !empty($p['name']) && !empty($p['transcript']))); ?>
 <section class="story-section" id="stories"><div class="container">
- <div class="section-head-row"><div><div class="eyebrow">Alumni Voices</div><h2 class="section-title">Their journeys, in their own words.</h2></div><p class="section-intro">School-approved alumni interview transcripts, portraits and testimonials will appear here once verified and consented for publication.</p></div>
+ <div class="section-head-row"><div><div class="eyebrow">Alumni Voices</div><h2 class="section-title">Their journeys, in their own words.</h2></div><p class="section-intro">Every Lexicon journey is different. We invite former students to share their experiences, milestones and advice for the next generation of Lexiconites.</p></div>
  <?php if ($profiles): ?><div class="alumni-interview-grid">
  <?php foreach($profiles as $profile): ?>
  <article class="alumni-interview-card">
@@ -31,7 +31,7 @@
   </div>
  </article>
  <?php endforeach; ?>
- </div><?php else: ?><div class="verification-note"><b>Alumni interviews are being prepared.</b><span>We will publish only school-approved stories, images and transcripts after the alumni confirm permission.</span></div><?php endif; ?>
+ </div><?php else: ?><div class="verification-note"><b>Share your Lexicon journey.</b><span>Tell us about your next chapter, from further education to your career and community contributions. <a class="text-link" href="#join">Connect with the alumni network →</a></span></div><?php endif; ?>
 </div></section>
 
 <section class="alumni-network-section" id="network"><div class="container two-col-feature">
