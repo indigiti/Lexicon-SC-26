@@ -78,7 +78,7 @@ $groupPillars = [
 </section>
 <section class="group-stories" id="latest"><div class="group-shell group-stories-grid">
   <div class="group-section-intro"><p class="group-kicker">LIFE AT LEXICON</p><h2>Lexicon Stories.</h2><p>Highlights and experiences across our school communities.</p><a class="group-link" href="/achievements">View achievements →</a></div>
-  <article><img src="/assets/images/achievements/ach-featured-main.webp" alt="Lexicon recognition" loading="lazy" decoding="async"><div><small>Recognition</small><h3>A legacy of learning.</h3><a href="/achievements#highlights">Explore highlights →</a></div></article>
+  <article><img src="https://hadapsar.lexiconedu.in/wp-content/uploads/sites/6/2025/09/Times-School-Survey-2024.jpg" alt="Lexicon recognition" loading="lazy" decoding="async"><div><small>Recognition</small><h3>#1 CBSE School in Pune — Times School Survey 2024</h3><a href="/achievements#highlights">10 consecutive years · Explore recognition →</a></div></article>
   <article><img src="/assets/images/achievements/ach-moment2.webp" alt="Education conclave" loading="lazy" decoding="async"><div><small>Thought leadership</small><h3>Ideas that move education forward.</h3><a href="/achievements#moments">Explore milestones →</a></div></article>
   <article><img src="/assets/images/lex360/lex-innovate-main.webp" alt="Learning through innovation" loading="lazy" decoding="async"><div><small>LEX360</small><h3>Learning to create what's next.</h3><a href="/lex360#lexiinnovate">Discover LexiInnovate →</a></div></article>
 </div></section>
