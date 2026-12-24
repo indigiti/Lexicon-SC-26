@@ -273,3 +273,24 @@ body.page-school main section[id]{scroll-margin-top:64px}
 .about-hero .hero-media img{object-position:65% 34%}.adm-hero .hero-media img{object-position:center 34%}.hero-media .brand-image-credit{position:absolute;right:12px;bottom:10px;padding:3px 7px;background:rgba(255,255,255,.92);color:#334155;font-size:10px;border-radius:3px;z-index:4}
 
 .brand-philosophy-image{margin:24px 0;max-width:720px}.brand-philosophy-image img{width:100%;height:auto;display:block;border-radius:12px}.brand-philosophy-image figcaption{font-size:11px;margin-top:6px;color:#475569}
+
+/* LEX360 closing CTA and shared footer readability. */
+body.page-lex360 main .group-lex-closing{padding:clamp(32px,4vw,56px) 0;background:#f3f5f9}
+body.page-lex360 main .group-lex-closing .group-shell{text-align:center;max-width:1100px}
+body.page-lex360 main .group-lex-closing h2{margin:12px 0 16px;line-height:1.14;font-size:clamp(30px,3.4vw,48px)}
+body.page-lex360 main .group-lex-closing p:not(.group-kicker){margin:0 auto 20px;max-width:760px;line-height:1.65}
+body.page-lex360 main .group-lex-closing .group-buttons{justify-content:center;gap:12px}
+body.page-lex360 main .group-lex-closing .group-link{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid #a31d32;border-radius:8px;font-size:13px}
+body.page-lex360 main .group-lex-hero .group-shell>div{min-width:0}
+body.page-lex360 main .group-lex-pillar{scroll-margin-top:calc(var(--header-h,98px) + 20px)}
+body .site-footer{padding:36px 0 22px;border-top:1px solid #e1e6ed;background:#fff}
+body .site-footer .footer-grid{width:min(calc(100% - 48px),1440px);max-width:1440px;grid-template-columns:minmax(155px,1.25fr) repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,28px);padding:0 0 24px;align-items:start}
+body .site-footer .footer-grid>div{min-width:0}
+body .site-footer .footer-brand img{width:138px;max-width:100%;height:auto}
+body .site-footer .footer-grid b{font-size:14px;line-height:1.4}
+body .site-footer .footer-grid a{font-size:13px;line-height:1.55;color:#485870;overflow-wrap:anywhere}
+body .site-footer .footer-grid a:hover{text-decoration:underline;color:#a31d32}
+body .site-footer .footer-bottom{width:min(calc(100% - 48px),1440px);max-width:1440px;font-size:12px;line-height:1.6;flex-wrap:wrap}
+body .site-footer .footer-bottom>div{flex-wrap:wrap}
+@media(max-width:1100px){body .site-footer .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){body .site-footer .footer-grid{width:calc(100% - 32px);grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}body .site-footer .footer-brand{grid-column:1/-1}body .site-footer .footer-bottom{width:calc(100% - 32px)}body.page-lex360 main .group-lex-closing .group-buttons>a{flex:1 1 160px;justify-content:center}}
