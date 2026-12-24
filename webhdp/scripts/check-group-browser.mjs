@@ -84,6 +84,45 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
       const expected=device==='mobile'?64:88;
       if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
     }
+    if(/^\/schools\/(wagholi|kalyani-nagar|hadapsar)$/.test(route)){
+      const slug=route.split('/').pop();
+      assert.equal(await page.locator('[data-campus-nav]').count(),0,'Duplicate campus ribbon');
+      assert.equal(await page.locator('.school-fact-strip').count(),1);
+      assert.deepEqual(await page.locator('.school-jump a').allTextContents(),['Overview','Learning','Campus','Gallery','Transport','LEX360','Admissions','Visit','Apply Now ↗']);
+      assert.match(await page.locator('.school-jump-apply').getAttribute('href'),new RegExp('/apply-now\\?campus='+slug+'
+      assert.equal(await page.locator('main h2').count(),4);
+      const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
+      const expected=edge.sections.flatMap(s=>s.items||[]).map(m=>m.src);
+      assert.deepEqual(await page.locator('main img').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src'))),expected);
+    }
+    if(route==='/blog'){
+      if(await page.locator('[data-journal-topic]').count()!==21)issues.push('Missing journal cards');
+      await page.locator('[data-journal-filter]').nth(1).click();
+      const visible=await page.locator('[data-journal-topic]:visible').count();
+      if(visible<1 || visible>=21)issues.push('Journal topic filter failed');
+      await page.locator('[data-journal-filter="all"]').click();
+    }
+    if(response?.status()!==200)issues.push('HTTP '+response?.status());
+    if(!metrics.headerOK)issues.push('Header misaligned');
+    if(metrics.h1!==1)issues.push('Expected one visible H1: '+metrics.h1);
+    if(metrics.broken.length)issues.push('Broken local images: '+metrics.broken.join(', '));
+    if(metrics.overflow>4)issues.push('Horizontal overflow: '+metrics.overflow+'; elements: '+JSON.stringify(metrics.overflowElements));
+    if(errors.length)issues.push('Browser errors: '+errors.join('; '));
+    await page.screenshot({path:path.join(output,device+'-'+(route==='/'?'home':route.slice(1).replaceAll('/','-'))+'.png'),animations:'disabled'});
+    report.push({device,route,...metrics,issues});if(issues.length)failures.push({device,route,issues});
+   }catch(e){failures.push({device,route,issues:[String(e)]})}
+  }
+  await context.close();
+ }
+}finally{await browser?.close();php.kill();fs.writeFileSync(path.join(output,'report.json'),JSON.stringify({routes:pages.length,checks:report.length,report,failures},null,2))}
+assert.equal(failures.length,0,JSON.stringify(failures));
+console.log('Group visual audit:',report.length,'route/viewport checks passed');
+));
+      assert.equal(await page.locator('.school-jump').evaluate(n=>getComputedStyle(n).position),'sticky');
+    }
+    if(/^\/schools\/(wagholi|kalyani-nagar|hadapsar)\/(admissions|transport|academics)(\/|$)/.test(route)){
+      assert.equal(await page.locator('[data-campus-nav]').count(),1,'Campus subpage navigation missing');
+    }
     if(route==='/lexicon-edge'){
       assert.equal(await page.locator('main h2').count(),4);
       const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
