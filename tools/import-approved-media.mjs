@@ -47,14 +47,18 @@ const slug=map[folder], campus=path.join(root,folder), galleryPath=path.join(cam
 const gallery=JSON.parse(fs.readFileSync(galleryPath,'utf8'));
 const section=gallery.sections.find(s=>s.kind==='albums');assert.ok(section);
 const albums=new Map();
+const dimsPath=path.join(campus,'content/image-dimensions.json');
+const dims=JSON.parse(fs.readFileSync(dimsPath,'utf8'));
 for(const p of photos.filter(p=>p.campuses.includes(slug)&&p.role!=='story')){
  const name=path.basename(p.image),src='/assets/images/'+name;
  const dest=path.join(campus,'public',src.slice(1));fs.mkdirSync(path.dirname(dest),{recursive:true});
  fs.copyFileSync(path.join(root,'public',p.image.slice(1)),dest);
+ dims[src]={width:p.width,height:p.height};
  if(!albums.has(p.caption))albums.set(p.caption,[]);
  albums.get(p.caption).push({src,alt:p.caption+(p.role==='shared-visit'?' · Group visit collection':' · '+labels[slug])});
 }
 const names=new Set(albums.keys());
 section.items=[...albums].map(([title,items])=>({title,items})).concat((section.items||[]).filter(a=>!names.has(a.title)));
+fs.writeFileSync(dimsPath,JSON.stringify(dims,null,2)+'\n');
 fs.writeFileSync(galleryPath,JSON.stringify(gallery,null,2)+'\n');
 console.log('Approved gallery',folder,[...albums.values()].reduce((n,a)=>n+a.length,0),'photos');
