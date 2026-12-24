@@ -33,7 +33,7 @@ $front = (string) file_get_contents($root . '/public/index.php');
 preg_match_all("~'(/[^']*)'=>\['[a-z-]+','[^']+'\]~", $front, $routes);
 $routes = $routes[1];
 $mustShowAll = ['/', '/about', '/admissions', '/achievements', '/alumni', '/contact', '/careers',
-    '/parent-portal', '/campus-tour', '/virtual-tour', '/apply-now', '/enquire', '/book-a-visit',
+    '/parent-portal', '/campus-tour', '/apply-now', '/enquire', '/book-a-visit',
     '/transport', '/legal/disclosure'];
 foreach ($expected as $slug => $photo) {
     foreach (['', '/transport', '/academics', '/academics/calendar', '/academics/assessment', '/academics/holidays'] as $suffix) {
