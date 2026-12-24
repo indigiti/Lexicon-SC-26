@@ -13,6 +13,7 @@ const read=(p,fallback)=>fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):
 const directory=path.join(root,'public/assets/images/group-gallery');
 fs.mkdirSync(directory,{recursive:true});
 const registry={},report=[],MAX=8*1024*1024;
+const approved=read(path.join(root,'content/approved-media.json'),{photos:[]}).photos;
 const deadline=Date.now()+85000;
 const cache=path.join(root,'.media-cache','group');fs.mkdirSync(cache,{recursive:true});let cacheHits=0;
 const allowed=(url,host)=>{try{const u=new URL(url);return u.protocol==='https:'&&[host,'lexiconedu.in','www.'+host].includes(u.hostname)&&!u.port&&!u.username&&!u.password&&u.pathname.startsWith('/wp-content/uploads/')&&/\.(jpe?g|png|webp)$/i.test(u.pathname)}catch{return false}};
@@ -76,7 +77,8 @@ for(const [folder,slug,label,host] of campuses){
    return {image:'/assets/images/group-gallery/'+name,caption:photo.caption,campus:label,width:info.width,height:info.height,source,origin:'existing school gallery',quality:info.width>=800?'large':'native-size'};
   }catch{return null}
  }));
- const unique=[...new Map(results.filter(Boolean).map(m=>[m.image,m])).values()];
+ const supplied=approved.filter(p=>p.campuses.includes(slug)&&p.role!=='story').map(p=>({...p,campus:p.role==='shared-visit'?'Across The Lexicon Schools':label,origin:'approved upload',quality:p.width>=800?'large':'native-size'}));
+ const unique=[...new Map([...supplied,...results.filter(Boolean)].map(m=>[m.image,m])).values()];
  assert(unique.length>=3,'Insufficient local school gallery photographs for '+slug);
  registry[slug]=unique;
  report.push({campus:slug,photos:unique.length,large:unique.filter(m=>m.quality==='large').length,unavailable:selected.length-unique.length});
