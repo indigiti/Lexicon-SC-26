@@ -62,6 +62,17 @@ const repeatedHeadings=await page.evaluate(()=>{
 });
 assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: '+repeatedHeadings.join('; '));
     const issues=[];
+    if(route==='/about'){
+      const cards=page.locator('#educators .educator-card');
+      assert.equal(await cards.count(),3);
+      assert.deepEqual(await cards.locator('h3').allTextContents(),['Experiential Learning & Creative Expression','Leadership & Interactive Learning','Personalised Guidance & Student Growth']);
+      const photos=await cards.locator('img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),w:n.naturalWidth,h:n.naturalHeight,fit:getComputedStyle(n).objectFit})));
+      assert.deepEqual(photos.map(p=>p.src.split('/').pop()),['educator-creative.webp','educator-leadership.webp','educator-guidance.webp']);
+      assert.ok(photos.every(p=>p.w===1200&&p.h>0&&p.fit==='contain'),'Educator photos must load without cropping');
+      assert.equal(await page.locator('#educators .educator-focus').count(),0);
+      assert.equal(await page.locator('#educators .educator-grid').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),device==='mobile'?1:3);
+    }
+
     const footer=await page.locator('.site-footer').evaluate(n=>({width:n.scrollWidth,client:n.clientWidth,linkSize:parseFloat(getComputedStyle(n.querySelector('.footer-grid a')).fontSize)}));
     assert.ok(footer.width-footer.client<=4,'Footer overflow');
     assert.ok(footer.linkSize>=13,'Footer links too small');
