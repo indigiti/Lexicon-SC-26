@@ -101,6 +101,15 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
     if(/^\/schools\/(wagholi|kalyani-nagar|hadapsar)\/(admissions|transport|academics)(\/|$)/.test(route)){
       assert.equal(await page.locator('[data-campus-nav]').count(),1,'Campus subpage navigation missing');
     }
+    if(route==='/'){
+      const leaders=page.locator('#hear-from-us .leader');
+      assert.equal(await leaders.count(),7);
+      assert.equal(await page.locator('#hear-from-us .home-leadership-scroll').count(),0);
+      const layout=await page.locator('#hear-from-us .home-leadership-grid').evaluate(n=>({columns:getComputedStyle(n).gridTemplateColumns.split(' ').length,overflow:n.scrollWidth-n.clientWidth}));
+      assert.equal(layout.columns,device==='desktop'?7:device==='tablet'?4:2);
+      assert.ok(layout.overflow<=4,'Leadership grid must not scroll horizontally');
+      assert.ok(await leaders.evaluateAll(nodes=>nodes.every(n=>{const img=n.querySelector('img'),r=img.getBoundingClientRect();return r.width>0&&Math.abs(r.width-r.height)<3&&getComputedStyle(n.querySelector('span strong')).display==='block'})),'Leadership portraits and roles must be clearly laid out');
+    }
     if(route==='/lexicon-edge'){
       assert.equal(await page.locator('main h2').count(),4);
       const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
