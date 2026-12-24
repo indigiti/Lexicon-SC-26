@@ -62,6 +62,18 @@ const repeatedHeadings=await page.evaluate(()=>{
 });
 assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: '+repeatedHeadings.join('; '));
     const issues=[];
+    const footer=await page.locator('.site-footer').evaluate(n=>({width:n.scrollWidth,client:n.clientWidth,linkSize:parseFloat(getComputedStyle(n.querySelector('.footer-grid a')).fontSize)}));
+    assert.ok(footer.width-footer.client<=4,'Footer overflow');
+    assert.ok(footer.linkSize>=13,'Footer links too small');
+    if(route==='/lex360'){
+      const hero=page.locator('.group-lex-hero img');
+      assert.match(await hero.getAttribute('src'),/lex360-students\\.webp$/);
+      assert.ok(await hero.evaluate(n=>n.complete&&n.naturalWidth===1600&&n.naturalHeight===1066),'LEX360 hero image missing or wrong dimensions');
+      const closing=page.locator('.group-lex-closing .group-shell');
+      assert.equal(await closing.evaluate(n=>getComputedStyle(n).textAlign),'center');
+      assert.equal(await closing.locator('a').first().getAttribute('href'),base+'/admissions#find');
+    }
+
     if(route==='/'){
       assert.equal(await page.locator('.group-hero-slide').count(),3);
       const controls=page.locator('.group-hero-controls');await controls.waitFor();
