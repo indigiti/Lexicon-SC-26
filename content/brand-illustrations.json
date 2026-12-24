@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "path": "public/assets/images/brand-illustrations/possibilities.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b3bac87efa711acb1333391efc4967ebb5cb1274cc4b53b618be4916d8f945b4",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/admissions.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c5d975a5bc534d4723625e75dde366c7b067e6e7eda49325ff397eb122933c0d",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/mentoring.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f90fa275558c2b1ee6ecc27157010a6b7803ad9b4c8e5c6b2bc35edf38348f93",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/communication.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "41a6b3788e7a284cbf716abde311e53aa62bcb31dc02765ead92f441fcbab835",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/discovery.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6bd210cd14899a8cf466f944ed176eb395c01723ca36a79e7f3cbe55a7bffb28",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/innovation.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "d42f8c0983247be1f01794eba4cc0931295d17bbced4ebe860de3e9fce197209",
+      "kind": "AI-assisted promotional illustration"
+    },
+    {
+      "path": "public/assets/images/brand-illustrations/collaboration.webp",
+      "width": 1672,
+      "height": 941,
+      "sha256": "277c11ed7d55224720438e47fb614ed1c167a78d3c91b284775d1d9600dc5c26",
+      "kind": "AI-assisted promotional illustration"
+    }
+  ]
+}
