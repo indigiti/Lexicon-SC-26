@@ -64,13 +64,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify all supplied media files
+        run: node tools/import-approved-media.mjs
       - name: Compute immutable build fingerprints
         id: fingerprints
         shell: bash
         run: |
           set -euo pipefail
           for campus in webhdp webwag webkln; do
-            digest=$(git ls-tree -r HEAD -- "$campus" webhdp tools campus-engine content/hero-slides.json public/assets/images/brand/campuses .github/workflows/digiops-release.yml | sha256sum | cut -d' ' -f1)
+            digest=$(git ls-tree -r HEAD -- "$campus" webhdp tools campus-engine content/hero-slides.json content/approved-media.json public/assets/images/group-gallery public/assets/images/brand/campuses .github/workflows/digiops-release.yml | sha256sum | cut -d' ' -f1)
             echo "$campus=$digest" >> "$GITHUB_OUTPUT"
           done
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
@@ -119,6 +121,7 @@ jobs:
           find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
           if [ "${{ steps.hdp-export.outputs.cache-hit }}" != "true" ]; then
             npm run recover-media
+            node ../tools/import-approved-media.mjs webhdp
             npm run build
           fi
           node scripts/check-staging-export.mjs
@@ -160,6 +163,7 @@ jobs:
           cd webwag
           npm install --no-audit --no-fund
           npm run recover-media
+          node ../tools/import-approved-media.mjs webwag
           NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/webwag" npm run build
           npm run typecheck
           find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
@@ -196,6 +200,7 @@ jobs:
           cd webkln
           npm install --no-audit --no-fund
           npm run recover-media
+          node ../tools/import-approved-media.mjs webkln
           NEXT_PUBLIC_BASE_PATH="/lexiconschoolgroup/webkln" npm run build
           npm run typecheck
           find php/api -name '*.php' -print0 | xargs -0 -n1 php -l
