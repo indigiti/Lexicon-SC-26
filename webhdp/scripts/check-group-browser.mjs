@@ -88,7 +88,7 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
       const slug=route.split('/').pop();
       assert.equal(await page.locator('[data-campus-nav]').count(),0,'Duplicate campus ribbon');
       assert.equal(await page.locator('.school-fact-strip').count(),1);
-      assert.deepEqual(await page.locator('.school-jump a').allTextContents(),['Overview','Learning','Campus','Gallery','Transport','LEX360','Admissions','Visit','Apply Now ↗']);
+      assert.deepEqual((await page.locator('.school-jump a').allTextContents()).map(s=>s.trim()),['Overview','Learning','Campus','Gallery','Transport','LEX360','Admissions','Visit','Apply Now ↗']);
       const applyUrl=new URL(await page.locator('.school-jump-apply').getAttribute('href'),url);
       assert.equal(applyUrl.pathname,base+'/apply-now');
       assert.equal(applyUrl.searchParams.get('campus'),slug);
