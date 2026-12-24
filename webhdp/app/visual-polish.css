@@ -52,3 +52,11 @@
 .home-support .media{position:relative;overflow:hidden}.home-support .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.home-support .card .body{position:relative}.home-support .media:has(img) .placeholder{display:none}
 @media(max-width:1000px){.home-awards .awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.voices-layout{grid-template-columns:1fr;gap:22px}.home-awards .awards-grid{grid-template-columns:1fr}.recognition-item{height:94px;flex-basis:170px}.recognition-item img{max-height:74px}.parent-quote{padding:20px}.student-play{width:58px;height:58px}.award-body{padding:15px}.student-screen-caption{bottom:10px;left:12px}.student-screen-caption small{font-size:10px}}
+
+/* Shared campus photo framing. This stylesheet is copied into Wagholi and Kalyani Nagar exports. */
+.hero .heroimage{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.campus-photo,.campus-view-image{aspect-ratio:16/9}
+.campus-photo img,.campus-view-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.editorial-card-image:not(.portrait){aspect-ratio:16/9;height:auto}
+.editorial-card-image:not(.portrait) img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.home-support .media img{object-fit:cover;object-position:center 35%}

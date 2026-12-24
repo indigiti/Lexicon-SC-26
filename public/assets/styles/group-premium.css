@@ -239,3 +239,13 @@ body main .faq-item{min-width:0;align-self:start}
 body main .faq-item button{gap:12px;min-height:44px;color:#10223e;font-size:13px}
 body main .faq-item .answer{font-size:13px;color:#475569}
 @media(max-width:720px){body main .adm-cta .container{flex-direction:column;align-items:stretch;min-height:0}body main .adm-cta .actions{width:100%}body main .faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Section photography: fill the frame without distortion. Keep logos, documents and portraits untouched. */
+body main .school-hero-media,body.page-school main .school-hero-media{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:14px}
+body main .school-hero-media>img,body.page-school main .school-hero-media>img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}
+body main .school-overview-media .group-photo-card>img,body main .school-campus-visual>img,body.page-school main .group-photo-card>img,body main .group-photo-card>img,body main .group-lex-evidence .group-photo-card>img,body main .campus-gallery-grid img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;object-position:center 35%}
+body main .group-campus-photo,body main .other-school-card>img{aspect-ratio:16/9}
+body main .group-campus-photo img,body main .other-school-card>img{width:100%;object-fit:cover;object-position:center}
+body main .story-grid>img{width:100%;max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px}
+body main .school-overview-media .group-photo-card:has(img[data-photo-orientation="portrait"]){max-width:420px;margin-inline:auto}
+body main .school-overview-media .group-photo-card>img[data-photo-orientation="portrait"]{aspect-ratio:3/4;object-fit:contain;background:#eef2f6}
