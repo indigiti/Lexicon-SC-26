@@ -88,6 +88,19 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
       const expected=device==='mobile'?64:88;
       if(!picture.marker || Math.abs(picture.width-expected)>2 || Math.abs(picture.height-expected)>2 || picture.fit!=='contain' || Math.abs(picture.imgWidth-picture.width)>2)issues.push('Parent Voice photo regression: '+JSON.stringify(picture));
     }
+    if(/^\/schools\/(wagholi|kalyani-nagar|hadapsar)$/.test(route)){
+      const slug=route.split('/').pop();
+      assert.equal(await page.locator('[data-campus-nav]').count(),0,'Duplicate campus ribbon');
+      assert.equal(await page.locator('.school-fact-strip').count(),1);
+      assert.deepEqual((await page.locator('.school-jump a').allTextContents()).map(s=>s.trim()),['Overview','Learning','Campus','Gallery','Transport','LEX360','Admissions','Visit','Apply Now ↗']);
+      const applyUrl=new URL(await page.locator('.school-jump-apply').getAttribute('href'),url);
+      assert.equal(applyUrl.pathname,base+'/apply-now');
+      assert.equal(applyUrl.searchParams.get('campus'),slug);
+      assert.equal(await page.locator('.school-jump').evaluate(n=>getComputedStyle(n).position),'sticky');
+    }
+    if(/^\/schools\/(wagholi|kalyani-nagar|hadapsar)\/(admissions|transport|academics)(\/|$)/.test(route)){
+      assert.equal(await page.locator('[data-campus-nav]').count(),1,'Campus subpage navigation missing');
+    }
     if(route==='/lexicon-edge'){
       assert.equal(await page.locator('main h2').count(),4);
       const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));

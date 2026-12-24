@@ -15,6 +15,8 @@ $logoMap = [
 $campusName = $campus['name'] ?? ($school['name'] ?? ucfirst(str_replace('-', ' ', $campusSlug)));
 $campusShort = $campus['short'] ?? $school['short'] ?? ucfirst(str_replace('-', ' ', $campusSlug));
 $base = '/schools/' . $campusSlug;
+// Overview pages already have their own section navigation below the facts.
+if (rtrim($currentPath, '/') === $base) { return; }
 $links = [
   ['label'=>'Overview','href'=>$base],
   ['label'=>'Admissions','href'=>$base . '/admissions'],
