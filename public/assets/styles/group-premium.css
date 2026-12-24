@@ -239,3 +239,11 @@ body main .faq-item{min-width:0;align-self:start}
 body main .faq-item button{gap:12px;min-height:44px;color:#10223e;font-size:13px}
 body main .faq-item .answer{font-size:13px;color:#475569}
 @media(max-width:720px){body main .adm-cta .container{flex-direction:column;align-items:stretch;min-height:0}body main .adm-cta .actions{width:100%}body main .faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Single campus navigation on overview pages; retain subpage ribbon. */
+body.page-school main .school-jump{position:sticky;top:var(--header-h);z-index:80;background:#fff;box-shadow:0 4px 14px rgba(7,28,80,.06)}
+body.page-school main .school-jump>.container{display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+body.page-school main .school-jump a{flex:0 0 auto;min-width:0;padding:15px clamp(10px,1.5vw,22px);white-space:nowrap;font-size:12px}
+body.page-school main .school-jump a.school-jump-apply{background:#10284d;color:#fff;border:0;border-radius:7px;padding:10px 16px;margin-block:6px}
+body.page-school main section[id]{scroll-margin-top:64px}
+@media(max-width:1024px){body.page-school main .school-jump>.container{justify-content:flex-start;gap:4px}body.page-school main .school-jump a{padding:14px 12px}}
