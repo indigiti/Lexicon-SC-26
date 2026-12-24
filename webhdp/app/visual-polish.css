@@ -60,3 +60,5 @@
 .editorial-card-image:not(.portrait){aspect-ratio:16/9;height:auto}
 .editorial-card-image:not(.portrait) img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .home-support .media img{object-fit:cover;object-position:center 35%}
+
+.brand-editorial-illustration{margin:0;min-width:0;max-width:100%}.brand-editorial-illustration img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}.brand-editorial-illustration figcaption{font-size:11px;color:inherit;opacity:.85;margin-top:6px}
