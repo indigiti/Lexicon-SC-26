@@ -103,9 +103,9 @@ jobs:
         with:
           path: |
             webhdp/out
-            webhdp/content
             webhdp/public
-          key: lexicon-export-v2-webhdp-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webhdp }}-${{ steps.fingerprints.outputs.week }}
+            webhdp/content
+          key: lexicon-export-v3-webhdp-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webhdp }}-${{ steps.fingerprints.outputs.week }}
       - name: Build Hadapsar for nested staging
         working-directory: webhdp
         env:
@@ -153,7 +153,7 @@ jobs:
             webwag/out
             webwag/content
             webwag/public
-          key: lexicon-export-v2-webwag-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webwag }}-${{ steps.fingerprints.outputs.week }}
+          key: lexicon-export-v3-webwag-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webwag }}-${{ steps.fingerprints.outputs.week }}
       - name: Build webwag on cache miss
         if: steps.wag-export.outputs.cache-hit != 'true'
         shell: bash
@@ -190,7 +190,7 @@ jobs:
             webkln/out
             webkln/content
             webkln/public
-          key: lexicon-export-v2-webkln-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webkln }}-${{ steps.fingerprints.outputs.week }}
+          key: lexicon-export-v3-webkln-${{ runner.os }}-node22-${{ steps.fingerprints.outputs.webkln }}-${{ steps.fingerprints.outputs.week }}
       - name: Build webkln on cache miss
         if: steps.kln-export.outputs.cache-hit != 'true'
         shell: bash
