@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "photos": [
+    {
+      "image": "/assets/images/group-gallery/7811d9dfaf985a50a405.webp",
+      "caption": "Endangered Animals & Conservation",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Endangered Animals & Conservation Wagholi.zip/IMG_3241.JPG",
+      "role": "activity",
+      "sha256": "7811d9dfaf985a50a405268db70827fee3cd8f93f94dc51312e1987be8453b07"
+    },
+    {
+      "image": "/assets/images/group-gallery/eb67e540b6baec47c8f4.webp",
+      "caption": "Endangered Animals & Conservation",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Endangered Animals & Conservation Wagholi.zip/IMG_3232.JPG",
+      "role": "activity",
+      "sha256": "eb67e540b6baec47c8f4da913387d265ebdf439742d4ecf50d9d68060480e719"
+    },
+    {
+      "image": "/assets/images/group-gallery/983295c2499fda089b5a.webp",
+      "caption": "Endangered Animals & Conservation",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Endangered Animals & Conservation Wagholi.zip/IMG_3230.JPG",
+      "role": "activity",
+      "sha256": "983295c2499fda089b5ac16a80b1fc89504d92a749e9a1d3d965817a4e3e562b"
+    },
+    {
+      "image": "/assets/images/group-gallery/f95809a93f41c5a39ef4.webp",
+      "caption": "Endangered Animals & Conservation",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Endangered Animals & Conservation Wagholi.zip/IMG_3365.JPG",
+      "role": "activity",
+      "sha256": "f95809a93f41c5a39ef4feeb696e26ce2d30dd113e03b5a59c497a33477e9aae"
+    },
+    {
+      "image": "/assets/images/group-gallery/fcccac699102866c3a88.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2713.JPG",
+      "role": "activity",
+      "sha256": "fcccac699102866c3a88135472ac675fd0eac6781f1da4247044d31b817f1e56"
+    },
+    {
+      "image": "/assets/images/group-gallery/26614ed7763cda87320d.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2767.JPG",
+      "role": "activity",
+      "sha256": "26614ed7763cda87320d37e6149cc20b2baa52db1a1ae937717fed6e6f104026"
+    },
+    {
+      "image": "/assets/images/group-gallery/97b5d04051fcce7e01ea.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2780.JPG",
+      "role": "activity",
+      "sha256": "97b5d04051fcce7e01ea948851ac88d34b8ed59ff49365dfd146652f7513e919"
+    },
+    {
+      "image": "/assets/images/group-gallery/28344c38b98e96169361.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2661.JPG",
+      "role": "activity",
+      "sha256": "28344c38b98e96169361008a3fd13f064773eb92cdffdc5855b1465d0fd527cf"
+    },
+    {
+      "image": "/assets/images/group-gallery/c25eca4fc3b85d5e3c4c.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2626.JPG",
+      "role": "activity",
+      "sha256": "c25eca4fc3b85d5e3c4c97b6edd354e83e990462d03481092dda5ce07f635764"
+    },
+    {
+      "image": "/assets/images/group-gallery/512a73cc83d736b90bd7.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2604.JPG",
+      "role": "activity",
+      "sha256": "512a73cc83d736b90bd7dbdb22e3523c8fb5eabb50045d19bd3e76f85ceeb50d"
+    },
+    {
+      "image": "/assets/images/group-gallery/f9841392fded2960df97.webp",
+      "caption": "Football Fever",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Football Fever.zip/IMG_2598.JPG",
+      "role": "activity",
+      "sha256": "f9841392fded2960df97aae6bdc5ee728a8b0916ecadbf074d37b7c458d87579"
+    },
+    {
+      "image": "/assets/images/group-gallery/8e243ae5c883a17d44eb.webp",
+      "caption": "MI Fest · Nutrition & Student Projects",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "MI Fest Kalyani Nagar Nutrition n Campus Life Student project and leadship and curriculam and activities.zip/IMG_2308.JPG",
+      "role": "activity",
+      "sha256": "8e243ae5c883a17d44eb97c14b6ad8316d196ddd364137d0261aca5c3bf364f6"
+    },
+    {
+      "image": "/assets/images/group-gallery/181f9d60b46cf7da956e.webp",
+      "caption": "MI Fest · Nutrition & Student Projects",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "MI Fest Kalyani Nagar Nutrition n Campus Life Student project and leadship and curriculam and activities.zip/IMG_2313.JPG",
+      "role": "activity",
+      "sha256": "181f9d60b46cf7da956e8e3f720a3d8cb00dc0fb4f4270f1b7d4661ed911c23e"
+    },
+    {
+      "image": "/assets/images/group-gallery/cf7f36d5309cacc55570.webp",
+      "caption": "MI Fest · Nutrition & Student Projects",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "MI Fest Kalyani Nagar Nutrition n Campus Life Student project and leadship and curriculam and activities.zip/IMG_2392.JPG",
+      "role": "activity",
+      "sha256": "cf7f36d5309cacc555706bae7645d4aea4105e51ef2c90c0dc395aa96ad138b0"
+    },
+    {
+      "image": "/assets/images/group-gallery/5465e7245b88d3a066b9.webp",
+      "caption": "MI Fest · Nutrition & Student Projects",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "MI Fest Kalyani Nagar Nutrition n Campus Life Student project and leadship and curriculam and activities.zip/IMG_2249.JPG",
+      "role": "activity",
+      "sha256": "5465e7245b88d3a066b9efa18b21ed208cd05c7db93c9a2523fd8b85a9af0749"
+    },
+    {
+      "image": "/assets/images/group-gallery/8df7eb8b618b63ac685e.webp",
+      "caption": "Kiran Bedi visits The Lexicon Schools",
+      "campuses": [
+        "hadapsar",
+        "wagholi",
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Kiran Bedi Visits.zip/IMG_3715.JPG",
+      "role": "shared-visit",
+      "sha256": "8df7eb8b618b63ac685e5ba1f8985f1ab9b560bb0c61243f760a7fe339c7a6a8"
+    },
+    {
+      "image": "/assets/images/group-gallery/54d9f5dc36a9c745a277.webp",
+      "caption": "Kiran Bedi visits The Lexicon Schools",
+      "campuses": [
+        "hadapsar",
+        "wagholi",
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 900,
+      "source": "Kiran Bedi Visits.zip/IMG_2196 (1).JPG",
+      "role": "shared-visit",
+      "sha256": "54d9f5dc36a9c745a27768fa0306c894e95eeb0db1cbf973853a85eb6ab7fc2e"
+    },
+    {
+      "image": "/assets/images/group-gallery/55f5709c55533b18b329.webp",
+      "caption": "Kiran Bedi visits The Lexicon Schools",
+      "campuses": [
+        "hadapsar",
+        "wagholi",
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Kiran Bedi Visits.zip/IMG_3501.JPG",
+      "role": "shared-visit",
+      "sha256": "55f5709c55533b18b329f19cc6500f1c9708d4713a07c899246ea1e05768f801"
+    },
+    {
+      "image": "/assets/images/group-gallery/48d5f2b9502b40735334.webp",
+      "caption": "Kiran Bedi visits The Lexicon Schools",
+      "campuses": [
+        "hadapsar",
+        "wagholi",
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Kiran Bedi Visits.zip/IMG_3526.JPG",
+      "role": "shared-visit",
+      "sha256": "48d5f2b9502b40735334711cdd5116946dc53679e8c4877fe2d60aaeb9c810ea"
+    },
+    {
+      "image": "/assets/images/group-gallery/0b63f61b42a2a3002ec9.webp",
+      "caption": "Kiran Bedi visits The Lexicon Schools",
+      "campuses": [
+        "hadapsar",
+        "wagholi",
+        "kalyani-nagar"
+      ],
+      "width": 1600,
+      "height": 1200,
+      "source": "Kiran Bedi Visits.zip/IMG_3573.JPG",
+      "role": "shared-visit",
+      "sha256": "0b63f61b42a2a3002ec93fe0bb5958f9aa0a1a32fc020c0a6df98a7e815d1547"
+    },
+    {
+      "image": "/assets/images/group-gallery/ae4e354ea23913e4d314.webp",
+      "caption": "Chess · Student Activities",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "WhatsApp Image 2026-09-25 at 7.01.14 PM.webp",
+      "role": "activity",
+      "sha256": "ae4e354ea23913e4d3142467de98b3acdbd53f47741a6b71a59dd54e0beb4f46"
+    },
+    {
+      "image": "/assets/images/group-gallery/a1fb09ea2614e90637ca.webp",
+      "caption": "Chess · Student Activities",
+      "campuses": [
+        "kalyani-nagar"
+      ],
+      "width": 1200,
+      "height": 1600,
+      "source": "WhatsApp Image 2026-09-25 at 7.01.15 PM (1).webp",
+      "role": "activity",
+      "sha256": "a1fb09ea2614e90637cad88d49bfbbce1593fd1c8c6a1c7ee3061c11909006c8"
+    },
+    {
+      "image": "/assets/images/group-gallery/92a4802fbaddacc3447e.webp",
+      "caption": "The Lexicon International School, Wagholi",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 1600,
+      "height": 660,
+      "source": "the_lexicon_group_of_institutes_cover.webp",
+      "role": "story",
+      "sha256": "92a4802fbaddacc3447eb691f3c7d1f2c83af19cf19df6226468a105a3b5725c"
+    },
+    {
+      "image": "/assets/images/group-gallery/dab2d2af87234a91e142.webp",
+      "caption": "Wagholi campus entrance",
+      "campuses": [
+        "wagholi"
+      ],
+      "width": 732,
+      "height": 299,
+      "source": "110d9ddb_e7f7_439a_8e8b_a0164404d2c2_1789544691779_rfaxc6.webp",
+      "role": "campus",
+      "sha256": "dab2d2af87234a91e14249954bbbd01bd72b78aeb74d7798d4727cd382ee5efe"
+    }
+  ]
+}
