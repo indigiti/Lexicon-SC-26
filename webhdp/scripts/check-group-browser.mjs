@@ -14,12 +14,16 @@ for(const slug of ['wagholi','kalyani-nagar','hadapsar'])for(const suffix of [''
 const journal=JSON.parse(fs.readFileSync(path.join(root,'content/journal.json'),'utf8'));
 assert.equal(journal.length,21,'Lexicon Journal post count changed');
 routes.push('/blog', ...journal.map(post=>'/blog/'+post.slug));
-const pages=[...new Set(routes)];assert.equal(pages.length,64,'Group route inventory changed; verify all routes before updating the baseline');
+const pages=[...new Set(routes)];assert.equal(pages.length,63,'Group route inventory changed; verify all routes before updating the baseline');
 const php=spawn('php',['-S','127.0.0.1:8768','-t','public','public/router.php'],{cwd:root,env:{...process.env,APP_BASE_PATH:base},stdio:'ignore'});
 const report=[],failures=[];
 let browser;
 try{
  for(let i=0;i<30;i++){try{if((await fetch(url+'/api/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,250))}
+ const retired=await fetch(url+'/virtual-tour',{redirect:'manual'});
+ assert.equal(retired.status,301,'Retired virtual tour should redirect');
+ assert.equal(retired.headers.get('location'),base+'/campus-tour');
+ assert.ok(!pages.includes('/virtual-tour'),'Retired route must not be audited as a page');
  browser=await chromium.launch({headless:true});
  for(const [device,viewport] of [['desktop',{width:1440,height:960}],['tablet',{width:820,height:1080}],['mobile',{width:390,height:844}]]){
   const context=await browser.newContext({viewport,reducedMotion:'reduce'});
