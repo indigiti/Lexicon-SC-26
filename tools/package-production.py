@@ -78,11 +78,13 @@ def group():
     if directory.exists():shutil.rmtree(directory)
     shutil.copytree("group-public-package/smoke",directory)
     shutil.copyfile("production/group-routing.php",directory/"app/Support/production-routing.php")
+    shutil.copyfile("production/group-next-serving.php",directory/"app/Support/group-next-serving.php")
     shutil.copyfile("production/group-faq.php",directory/"app/Views/pages/legacy-faq.php")
     shutil.copyfile("production/group-gallery.php",directory/"app/Views/pages/legacy-gallery.php")
     index=directory/"index.php"
-    replace(index,"require __DIR__ . '/app/bootstrap.php';","require __DIR__ . '/app/bootstrap.php';\nrequire __DIR__ . '/app/Support/production-routing.php';\nmigration_dispatch();")
+    replace(index,"require __DIR__ . '/app/bootstrap.php';","require __DIR__ . '/app/bootstrap.php';\nrequire __DIR__ . '/app/Support/production-routing.php';\nrequire __DIR__ . '/app/Support/group-next-serving.php';\nmigration_dispatch();")
     helpers=directory/"app/Support/helpers.php"
+    replace(helpers,"    extract($data, EXTR_SKIP);","    group_next_page();\n    extract($data, EXTR_SKIP);")
     replace(helpers,"return $path === '' ? '/' : $path;","return migration_path($path === '' ? '/' : $path);")
     replace(helpers,"return base_path() . $path;","return base_path() . migration_url($path);")
     replace(helpers,"$html = (string) ob_get_clean();","$html = (string) ob_get_clean();\n    $html = preg_replace_callback('~\\bhref=(\"|\\x27)(/(?!/)[^\"\\x27]*)\\1~i', static fn($m)=>'href='.$m[1].migration_url($m[2]).$m[1], $html) ?? $html;")
@@ -115,6 +117,7 @@ def group():
         html=subprocess.check_output(["php","-r",code,route],cwd=directory,env=env)
         assert b"<html" in html and b"Page not found" not in html,(route,html[:200])
     write(OUT/"group"/"legacy-report.json",json.dumps({"retained":retained,"removed":["/chatbot/","/49299-2/","/maintenance/","/test/","/demo/"],"thankYou":"informational only; legacy submission integration not verified"},indent=2))
+    subprocess.run([sys.executable,"tools/build-group-next.py",str(directory.resolve())],check=True)
     archive(directory,"group")
 
 def campus(key,workspace):
