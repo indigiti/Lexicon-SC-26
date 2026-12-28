@@ -15,3 +15,34 @@
 @media(max-width:1024px){.leadership-grid.lex-leader-track,.home-page #hear-from-us .home-leadership-grid.lex-leader-track{grid-auto-columns:30%;gap:16px}}
 @media(max-width:600px){.leadership-grid.lex-leader-track,.home-page #hear-from-us .home-leadership-grid.lex-leader-track{grid-auto-columns:43%;gap:12px}.page-leadership .leadership-list.lex-leader-track{grid-auto-columns:90%;gap:12px}}
 @media(prefers-reduced-motion:reduce){.lex-leader-track{scroll-behavior:auto!important}}
+
+/* Override the legacy About grid at its own specificity. Flex prevents
+   explicit grid columns from collapsing the first two portrait cards. */
+.page-about #leadership .leadership-grid.lex-leader-track,
+.home-page #hear-from-us .home-leadership-grid.lex-leader-track,
+.leadership-grid.lex-leader-track {
+  display:flex; flex-wrap:nowrap; grid-template-columns:none; gap:20px;
+  overflow-x:auto; overflow-y:hidden; align-items:flex-start; min-width:0;
+}
+.page-about #leadership .leadership-grid.lex-leader-track > .leader,
+.home-page #hear-from-us .home-leadership-grid.lex-leader-track > .leader,
+.leadership-grid.lex-leader-track > .leader {
+  flex:0 0 calc((100% - 80px)/5); width:auto; min-width:0; max-width:none;
+  box-sizing:border-box; overflow-wrap:anywhere;
+}
+@media(max-width:1024px){
+ .page-about #leadership .leadership-grid.lex-leader-track,
+ .home-page #hear-from-us .home-leadership-grid.lex-leader-track,
+ .leadership-grid.lex-leader-track{gap:16px}
+ .page-about #leadership .leadership-grid.lex-leader-track > .leader,
+ .home-page #hear-from-us .home-leadership-grid.lex-leader-track > .leader,
+ .leadership-grid.lex-leader-track > .leader{flex-basis:30%}
+}
+@media(max-width:600px){
+ .page-about #leadership .leadership-grid.lex-leader-track,
+ .home-page #hear-from-us .home-leadership-grid.lex-leader-track,
+ .leadership-grid.lex-leader-track{gap:12px}
+ .page-about #leadership .leadership-grid.lex-leader-track > .leader,
+ .home-page #hear-from-us .home-leadership-grid.lex-leader-track > .leader,
+ .leadership-grid.lex-leader-track > .leader{flex-basis:43%}
+}

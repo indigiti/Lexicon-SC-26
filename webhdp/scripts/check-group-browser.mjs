@@ -145,6 +145,30 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
       await page.waitForFunction(()=>document.querySelector('#hear-from-us .home-leadership-grid').scrollLeft<3);
       assert.ok(await leaders.evaluateAll(nodes=>nodes.every(n=>{const img=n.querySelector('img'),r=img.getBoundingClientRect();return r.width>0&&Math.abs(r.width-r.height)<3&&getComputedStyle(n.querySelector('span strong')).display==='block'})),'Leadership portraits and roles must be clearly laid out');
     }
+    if(route==='/'||route==='/about'){
+      const track=page.locator(route==='/'?'#hear-from-us .home-leadership-grid':'#leadership .leadership-grid');
+      await track.scrollIntoViewIfNeeded();
+      const layout=await track.evaluate(n=>{
+        n.scrollLeft=0;
+        const bounds=n.getBoundingClientRect();
+        const cards=[...n.querySelectorAll(':scope > .leader')].map(c=>{
+          const r=c.getBoundingClientRect(),img=c.querySelector('img'),ir=img.getBoundingClientRect();
+          return {name:c.querySelector('b').textContent,left:r.left-bounds.left,right:r.right-bounds.left,w:r.width,iw:ir.width,ih:ir.height,loaded:img.naturalWidth>0};
+        });
+        return {cards,width:n.clientWidth,overflow:n.scrollWidth-n.clientWidth};
+      });
+      assert.equal(layout.cards.length,7);
+      assert.equal(layout.cards[0].name,'S. D. Sharma');
+      assert.equal(layout.cards[1].name,'Late Mrs. Kamal Sharma');
+      assert.ok(layout.overflow>4);
+      const expected=device==='desktop'?.2:device==='tablet'?.3:.43;
+      for(const [i,c] of layout.cards.entries()){
+        assert.ok(Math.abs(c.w/layout.width-expected)<.06,'Collapsed leadership card '+JSON.stringify(c));
+        assert.ok(c.loaded&&c.iw>0&&Math.abs(c.iw-c.ih)<3,'Broken portrait '+JSON.stringify(c));
+        if(i>0)assert.ok(c.left>=layout.cards[i-1].right-1,'Overlapping leadership cards');
+      }
+      assert.ok(layout.cards[0].left>=-2&&layout.cards[1].right<=layout.width+2,'First two profiles must be fully visible initially');
+    }
     if(route==='/lexicon-edge'){
       assert.equal(await page.locator('main h2').count(),4);
       const edge=JSON.parse(fs.readFileSync(path.join(root,'content/lexicon-edge.json'),'utf8'));
