@@ -292,6 +292,26 @@ jobs:
           path: group-package/
           if-no-files-found: error
           retention-days: 30
+      - name: Package individual campus copy-paste overlays
+        run: python3 tools/package-campus-copy-paste.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-copy-paste
+          path: campus-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-copy-paste
+          path: campus-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-copy-paste
+          path: campus-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
       - name: Restore previous main release audit
         uses: actions/cache/restore@v4
         with:
