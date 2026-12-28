@@ -2,6 +2,8 @@
 """Assemble native PHP campuses using reviewed source JSON and compiled design CSS."""
 import json, pathlib, re, shutil, subprocess, sys, os, zipfile, hashlib
 from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
 P=pathlib.Path
 root=P(__file__).resolve().parents[1]
 os.chdir(root)
@@ -159,6 +161,22 @@ for p in dest.rglob('*.php'):subprocess.run(['php','-l',str(p)],check=True,stdou
 for p in dest.glob('assets/scripts/*.js'):
  if p.name in ('native-campus.js','compact-motion.js','production-tracking.js'):subprocess.run(['node','--check',str(p)],check=True)
 code='$_SERVER["REQUEST_URI"]=$argv[1];$_SERVER["REQUEST_METHOD"]="GET";$_SERVER["HTTP_HOST"]=$argv[2];require "index.php";'
+image_issues=[]
+class ImageAudit(HTMLParser):
+ def __init__(self,route):
+  super().__init__();self.route=route
+ def handle_starttag(self,tag,attrs):
+  if tag!='img':return
+  attr=dict(attrs);sources=[attr.get('src','')]
+  sources.extend(v.strip().split()[0] for v in attr.get('srcset','').split(',') if v.strip())
+  for url in sources:
+   if not url:continue
+   p=urlsplit(url)
+   if p.scheme=='data':continue
+   if p.netloc and p.netloc!=config['host']:
+    image_issues.append({'route':self.route,'url':url,'status':'external-not-verified'});continue
+   local=dest/unquote(p.path).lstrip('/')
+   if not local.is_file():image_issues.append({'route':self.route,'url':url,'status':'missing-local-file'})
 for slug,target in routes.items():
  if slug in preferred:continue
  route='/'+slug+'/' if slug else '/'
@@ -166,11 +184,13 @@ for slug,target in routes.items():
  assert b'<!doctype html>' in html and b'Page not found' not in html,(route,html[:300])
  assert b'Warning:' not in html and b'Fatal error' not in html,(route,html[:300])
  assert b'/_next/' not in html,route
+ ImageAudit(route).feed(html.decode('utf-8'))
 assert not list(dest.rglob('index.html'))
 # No Next.js payloads or complete pre-rendered pages.
 assert not (dest/'_next').exists()
 report={'architecture':'native PHP SSR','retained':sorted(set(legacy)&set(routes)),'unresolved':missing,'canonicalAliases':preferred,'launchBlocked':bool(missing),'routesRendered':len(routes)-len(preferred),'visualParity':'requires independent browser comparison'}
 dump(out/'legacy-report.json',report)
+dump(out/'image-audit.json',{'issues':image_issues,'missingLocal':sum(x['status']=='missing-local-file' for x in image_issues),'externalUnverified':sum(x['status']=='external-not-verified' for x in image_issues)})
 target=out/f'lexicon-{key}-php-production.zip'
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for p in sorted(dest.rglob('*')):
