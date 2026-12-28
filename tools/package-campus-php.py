@@ -105,8 +105,15 @@ subprocess.run(['node','-e','const fs=require("fs"),ts=require(process.argv[1]);
 home=src/'content/hero-home.html'
 if not home.exists():home=src/'content/compact-home.html'
 copy(home,dest/'content/home.fragment')
-legacy_home=(src/'content/home.html').read_text()
-stories=''.join(s for s in re.findall(r'<section\b[\s\S]*?</section>',legacy_home) if re.search(r'id="buzz"|<div class="eyebrow">ADMISSIONS</div>',s))
+# Some restored campuses store home content as structured experience JSON,
+# not home.html. The validated root export supplies the exact rendered
+# Buzz and admissions sections; extract only these fragments, not a full page.
+legacy_home_path=src/'content/home.html'
+legacy_home=legacy_home_path.read_text() if legacy_home_path.is_file() else homehtml
+stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',legacy_home) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\\s*)?ADMISSIONS</div>',section))
+if not stories and legacy_home_path.is_file():
+ stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',homehtml) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\\s*)?ADMISSIONS</div>',section))
+assert stories, f'{key}: no Buzz/admissions fragments in reviewed homepage or validated export'
 write(dest/'content/stories.fragment',stories)
 if not (dest/'content/admission-tools.json').exists():
  p=read(dest/'content/experience/admission-policy.json');rules={};docs=[]
