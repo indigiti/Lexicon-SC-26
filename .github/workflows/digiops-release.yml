@@ -312,6 +312,22 @@ jobs:
           path: campus-packages/kln/
           if-no-files-found: error
           retention-days: 30
+      - name: Package Group public_html-only overlay
+        run: |
+          python3 tools/package-group-public-html.py
+          find group-public-package/smoke -name '*.php' -print0 | xargs -0 -n1 php -l
+          cd group-public-package/smoke
+          php -r '$_SERVER["SCRIPT_NAME"]="/index.php"; $_SERVER["REQUEST_URI"]="/api/health"; $_SERVER["REQUEST_METHOD"]="GET"; require "index.php";' | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"] is True'
+          php -r '$_SERVER["SCRIPT_NAME"]="/index.php"; $_SERVER["REQUEST_URI"]="/"; $_SERVER["REQUEST_METHOD"]="GET"; require "index.php";' > /tmp/lexicon-group-home.html
+          test -s /tmp/lexicon-group-home.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-public-html
+          path: |
+            group-public-package/lexicon-group-public-html.zip
+            group-public-package/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
       - name: Restore previous main release audit
         uses: actions/cache/restore@v4
         with:
