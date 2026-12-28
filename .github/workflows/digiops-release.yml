@@ -284,6 +284,14 @@ jobs:
           php tools/package-digiops-release.php
           php tools/check-digiops-release.php
           php -l release/public/index.php
+      - name: Package Group-only copy-paste overlay
+        run: python3 tools/package-group-copy-paste.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-copy-paste
+          path: group-package/
+          if-no-files-found: error
+          retention-days: 30
       - name: Restore previous main release audit
         uses: actions/cache/restore@v4
         with:
