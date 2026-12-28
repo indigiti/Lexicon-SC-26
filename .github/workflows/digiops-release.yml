@@ -66,6 +66,8 @@ jobs:
           node-version: '22'
       - name: Verify all supplied media files
         run: node tools/import-approved-media.mjs
+      - name: Validate leadership carousel source
+        run: node --check public/assets/scripts/leadership-carousel.js
       - name: Compute immutable build fingerprints
         id: fingerprints
         shell: bash
@@ -237,6 +239,14 @@ jobs:
             echo '| Wagholi | ${{ steps.wag-export.outputs.cache-hit == 'true' }} |'
             echo '| Kalyani Nagar | ${{ steps.kln-export.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Install shared leadership carousel in campus exports
+        run: |
+          set -euo pipefail
+          for campus in webhdp webwag webkln; do
+            mkdir -p "$campus/out/assets/styles" "$campus/out/assets/scripts"
+            cp public/assets/styles/leadership-carousel.css "$campus/out/assets/styles/"
+            cp public/assets/scripts/leadership-carousel.js "$campus/out/assets/scripts/"
+          done
       - name: Import genuine campus gallery photos into Group website
         run: |
           node tools/prepare-group-media.mjs

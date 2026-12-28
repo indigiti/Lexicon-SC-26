@@ -1,0 +1,17 @@
+/* Leadership carousels retain all original cards and biographies. */
+.leadership-grid.lex-leader-track,.home-page #hear-from-us .home-leadership-grid.lex-leader-track,.page-leadership .leadership-list.lex-leader-track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 80px)/5);gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start;overscroll-behavior-x:contain;position:relative;padding-bottom:4px}
+.lex-leader-track::-webkit-scrollbar{display:none}
+.lex-leader-track>article{scroll-snap-align:start;min-width:0}
+.page-leadership .leadership-list.lex-leader-track{grid-auto-columns:min(85%,600px)}
+.page-leadership .lex-leader-track .leadership-card{display:flex;flex-direction:column;align-items:stretch;height:auto;min-width:0}
+.page-leadership .lex-leader-track .leadership-card .portrait{width:min(180px,100%);align-self:center}
+.lex-leader-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:14px 0;color:#173451}
+.lex-leader-controls[hidden]{display:none}
+.lex-leader-controls button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;font:inherit}
+.lex-leader-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lex-leader-dots button{width:12px;height:12px;min-width:12px;padding:0;opacity:.45}
+.lex-leader-dots button[aria-current=true]{background:currentColor;opacity:1}
+.lex-leader-controls button:focus-visible,.lex-leader-track:focus-visible{outline:2px solid #285488;outline-offset:3px}
+@media(max-width:1024px){.leadership-grid.lex-leader-track,.home-page #hear-from-us .home-leadership-grid.lex-leader-track{grid-auto-columns:30%;gap:16px}}
+@media(max-width:600px){.leadership-grid.lex-leader-track,.home-page #hear-from-us .home-leadership-grid.lex-leader-track{grid-auto-columns:43%;gap:12px}.page-leadership .leadership-list.lex-leader-track{grid-auto-columns:90%;gap:12px}}
+@media(prefers-reduced-motion:reduce){.lex-leader-track{scroll-behavior:auto!important}}
