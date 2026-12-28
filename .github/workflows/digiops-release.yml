@@ -437,10 +437,11 @@ jobs:
             cp "$campus/components/integrations/integration-manager.tsx" "/tmp/$campus-integration-manager.tsx"
             printf '%s\n' "'use client';" 'export function IntegrationManager({production}:{production:boolean}){return null;}' > "$campus/components/integrations/integration-manager.tsx"
             find "$campus/components" "$campus/app" -type f -name "*.tsx" -exec sed -i "s/Independent redesign preview · not the live school website\.//g" {} +
+            origin="$(node -p "require('./production/sites.json')['$key'].host")"
             (
               cd "$campus"
               npm install --no-audit --no-fund
-              NEXT_PUBLIC_BASE_PATH="" LEXICON_PRODUCTION_APPROVED=no npm run build
+              NEXT_PUBLIC_BASE_PATH="" LEXICON_PRODUCTION_ORIGIN="https://$origin" LEXICON_PRODUCTION_APPROVED=yes npm run build
             )
             mkdir -p "$campus/out/assets/styles" "$campus/out/assets/scripts"
             cp public/assets/styles/leadership-carousel.css "$campus/out/assets/styles/"
