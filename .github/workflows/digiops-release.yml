@@ -312,6 +312,26 @@ jobs:
           path: campus-packages/kln/
           if-no-files-found: error
           retention-days: 30
+      - name: Package campus public_html-only archives
+        run: python3 tools/package-campus-public-html.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-public-html
+          path: campus-public-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-public-html
+          path: campus-public-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-public-html
+          path: campus-public-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30
       - name: Package Group public_html-only overlay
         run: |
           python3 tools/package-group-public-html.py
