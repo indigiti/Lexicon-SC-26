@@ -1,0 +1,11 @@
+# Unified Next.js + React + PHP production release
+
+Four independent public_html ZIPs are generated for Group, Wagholi, Kalyani Nagar and Hadapsar. Node.js is used in CI only; the production frontend is a static Next.js export with browser React and PHP APIs/routing. The three campuses retain their original Next/React component trees, visual mega menus, category sidebars, icons and interactive features. The native PHP campus experiments are retained in source for rollback but are no longer primary release artifacts.
+
+Group uses a transitional React static page shell generated from reviewed PHP-rendered public pages, not a complete JSX component rewrite. Existing Group HTML, styling, browser interactions, metadata, articles and forms are preserved. The PHP router serves the protected Next snapshots for canonical query-free production GET/HEAD requests; dynamic/query-dependent pages, non-production hosts and API requests continue through the existing PHP implementation. No Node.js server is shipped. A successful Group build must verify that the public routes actually contain Next bootstrap data.
+
+Group retains approved legacy URLs and five approved removals. Campus legacy-report.json inventories unresolved paths; preserve missing legal/regulatory content and original WordPress media before launch. Do not silently retire unresolved URLs. Staging packages remain separate.
+
+GA4 and each independent sCRM embed initialize automatically on the designated HTTPS production domain without manual server variables. Optional Group advertising retains separate approval; Clarity remains suppressed when sCRM is configured. No visitor-facing consent banner. Verify applicable privacy requirements, delivery to the correct CRM campus, analytics collection, HTTPS and original media availability before deployment. Group first-party enquiry storage requires LEXICON_ENQUIRY_STORE outside the document root; the independent sCRM does not require that flag.
+
+Build success does not establish production readiness. Review route/media reports, check visual parity at mobile and desktop widths, retain domain verification records, confirm canonical URLs and live indexing headers, and test enquiry delivery before deployment.

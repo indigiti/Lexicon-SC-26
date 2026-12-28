@@ -1,0 +1,1 @@
+<section class="section"><div class="container"><h1>School gallery</h1><p>Explore photographs from our three campuses.</p><div class="group-photo-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px"><?php foreach(group_gallery() as $photo)group_photo_card($photo); ?></div></div></section>

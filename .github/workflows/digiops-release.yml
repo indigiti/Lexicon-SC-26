@@ -31,8 +31,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          find app public tools -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          find app public tools campus-php production -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l index.php
+          python3 -m py_compile tools/package-production.py tools/build-group-next.py tools/consolidate-campus-next.py
+          node --check production/tracking.js
       - name: Validate content, assets and build parity
         shell: bash
         run: |
@@ -66,6 +68,8 @@ jobs:
           node-version: '22'
       - name: Verify all supplied media files
         run: node tools/import-approved-media.mjs
+      - name: Validate leadership carousel source
+        run: node --check public/assets/scripts/leadership-carousel.js
       - name: Compute immutable build fingerprints
         id: fingerprints
         shell: bash
@@ -237,6 +241,14 @@ jobs:
             echo '| Wagholi | ${{ steps.wag-export.outputs.cache-hit == 'true' }} |'
             echo '| Kalyani Nagar | ${{ steps.kln-export.outputs.cache-hit == 'true' }} |'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Install shared leadership carousel in campus exports
+        run: |
+          set -euo pipefail
+          for campus in webhdp webwag webkln; do
+            mkdir -p "$campus/out/assets/styles" "$campus/out/assets/scripts"
+            cp public/assets/styles/leadership-carousel.css "$campus/out/assets/styles/"
+            cp public/assets/scripts/leadership-carousel.js "$campus/out/assets/scripts/"
+          done
       - name: Import genuine campus gallery photos into Group website
         run: |
           node tools/prepare-group-media.mjs
@@ -284,6 +296,80 @@ jobs:
           php tools/package-digiops-release.php
           php tools/check-digiops-release.php
           php -l release/public/index.php
+      - name: Package Group-only copy-paste overlay
+        run: python3 tools/package-group-copy-paste.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-copy-paste
+          path: group-package/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Package individual campus copy-paste overlays
+        run: python3 tools/package-campus-copy-paste.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-copy-paste
+          path: campus-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-copy-paste
+          path: campus-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-copy-paste
+          path: campus-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Package campus public_html-only archives
+        run: python3 tools/package-campus-public-html.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-public-html
+          path: campus-public-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-public-html
+          path: campus-public-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-public-html
+          path: campus-public-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Package Group public_html-only overlay
+        run: |
+          python3 tools/package-group-public-html.py
+          find group-public-package/smoke -name '*.php' -print0 | xargs -0 -n1 php -l
+          cd group-public-package/smoke
+          php -r '$_SERVER["SCRIPT_NAME"]="/index.php"; $_SERVER["REQUEST_URI"]="/api/health"; $_SERVER["REQUEST_METHOD"]="GET"; require "index.php";' | python3 -c 'import json,sys; assert json.load(sys.stdin)["ok"] is True'
+          php -r '$_SERVER["SCRIPT_NAME"]="/index.php"; $_SERVER["REQUEST_URI"]="/"; $_SERVER["REQUEST_METHOD"]="GET"; require "index.php";' > /tmp/lexicon-group-home.html
+          test -s /tmp/lexicon-group-home.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-public-html
+          path: |
+            group-public-package/lexicon-group-public-html.zip
+            group-public-package/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Install production icon generator
+        run: python3 -m pip install --user Pillow || python3 -c 'import PIL'
+      - name: Build Group Next.js React and PHP production package
+        run: python3 tools/package-production.py group
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-production
+          path: production-packages/group/
+          if-no-files-found: error
+          retention-days: 30
       - name: Restore previous main release audit
         uses: actions/cache/restore@v4
         with:
@@ -342,3 +428,51 @@ jobs:
           name: campus-parity-visual-audit
           path: campus-visual-audit/
           if-no-files-found: warn
+      - name: Build primary Next.js React and PHP campus production packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for spec in "wag:webwag" "kln:webkln" "hdp:webhdp"; do
+            key="${spec%%:*}"
+            campus="${spec##*:}"
+            if [ ! -f "$campus/package.json" ]; then node tools/prepare-campus.mjs "$campus"; fi
+            cp "$campus/components/integrations/integration-manager.tsx" "/tmp/$campus-integration-manager.tsx"
+            printf '%s\n' "'use client';" 'export function IntegrationManager({production}:{production:boolean}){return null;}' > "$campus/components/integrations/integration-manager.tsx"
+            find "$campus/components" "$campus/app" -type f -name "*.tsx" -exec sed -i "s/Independent redesign preview · not the live school website\.//g" {} +
+            origin="$(node -p "require('./production/sites.json')['$key'].host")"
+            (
+              cd "$campus"
+              npm install --no-audit --no-fund
+              NEXT_PUBLIC_BASE_PATH="" LEXICON_PRODUCTION_ORIGIN="https://$origin" LEXICON_PRODUCTION_APPROVED=yes npm run build
+            )
+            mkdir -p "$campus/out/assets/styles" "$campus/out/assets/scripts"
+            cp public/assets/styles/leadership-carousel.css "$campus/out/assets/styles/"
+            cp public/assets/scripts/leadership-carousel.js "$campus/out/assets/scripts/"
+            python3 tools/package-production.py "$key" "$campus"
+          done
+      - name: Verify consolidated PHP routing and React interactions
+        run: node tools/check-hybrid-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-browser-audit
+          path: hybrid-browser-audit.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-production
+          path: production-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-production
+          path: production-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-production
+          path: production-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,33 @@
+{
+  "group": {
+    "host": "lexiconedu.in",
+    "ga": [
+      "G-9HZQ0ZHCXK",
+      "G-73123C9CCF"
+    ],
+    "meta": "1470694544033895",
+    "clarity": "zd00e0vkui",
+    "scrm": "a8b5de5d-ac84-4169-9347-21144cedd39c"
+  },
+  "wag": {
+    "host": "wagholi.lexiconedu.in",
+    "ga": [
+      "G-73123C9CCF"
+    ],
+    "scrm": "c1ab860c-d342-4f21-908e-8db82b10595e"
+  },
+  "kln": {
+    "host": "kalyaninagar.lexiconedu.in",
+    "ga": [
+      "G-73123C9CCF"
+    ],
+    "scrm": "71be8d09-2fc1-4df5-a6dd-c2e87a1e5668"
+  },
+  "hdp": {
+    "host": "hadapsar.lexiconedu.in",
+    "ga": [
+      "G-73123C9CCF"
+    ],
+    "scrm": "a14b1cbb-8a03-462e-8a7c-da88197828da"
+  }
+}

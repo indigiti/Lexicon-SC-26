@@ -128,10 +128,46 @@ assert.equal(repeatedHeadings.length,0,route+' duplicate introductory headings: 
       const leaders=page.locator('#hear-from-us .leader');
       assert.equal(await leaders.count(),7);
       assert.equal(await page.locator('#hear-from-us .home-leadership-scroll').count(),0);
-      const layout=await page.locator('#hear-from-us .home-leadership-grid').evaluate(n=>({columns:getComputedStyle(n).gridTemplateColumns.split(' ').length,overflow:n.scrollWidth-n.clientWidth}));
-      assert.equal(layout.columns,device==='desktop'?7:device==='tablet'?4:2);
-      assert.ok(layout.overflow<=4,'Leadership grid must not scroll horizontally');
+      const track=page.locator('#hear-from-us .home-leadership-grid');
+      await track.scrollIntoViewIfNeeded();
+      const layout=await track.evaluate(n=>({overflow:n.scrollWidth-n.clientWidth,ratio:n.firstElementChild.getBoundingClientRect().width/n.clientWidth,snap:getComputedStyle(n).scrollSnapType,ready:n.dataset.carouselReady}));
+      assert.equal(layout.ready,'true');
+      assert.ok(layout.overflow>4,'Leadership carousel must scroll internally');
+      assert.ok(layout.snap.includes('mandatory'),'Leadership carousel must snap');
+      const expected=device==='desktop'?.2:device==='tablet'?.3:.43;
+      assert.ok(Math.abs(layout.ratio-expected)<.06,'Unexpected responsive card width: '+JSON.stringify(layout));
+      const controls=page.locator('#hear-from-us .lex-leader-controls');
+      assert.equal(await controls.locator('.lex-leader-dots button').count(),7);
+      assert.equal(await controls.getByRole('button',{name:'Play automatic leadership scrolling'}).count(),1,'Reduced motion must pause autoplay');
+      await controls.getByRole('button',{name:'Next leadership profile'}).click();
+      await page.waitForFunction(()=>document.querySelector('#hear-from-us .home-leadership-grid').scrollLeft>10);
+      await controls.getByRole('button',{name:'Previous leadership profile'}).click();
+      await page.waitForFunction(()=>document.querySelector('#hear-from-us .home-leadership-grid').scrollLeft<3);
       assert.ok(await leaders.evaluateAll(nodes=>nodes.every(n=>{const img=n.querySelector('img'),r=img.getBoundingClientRect();return r.width>0&&Math.abs(r.width-r.height)<3&&getComputedStyle(n.querySelector('span strong')).display==='block'})),'Leadership portraits and roles must be clearly laid out');
+    }
+    if(route==='/'||route==='/about'){
+      const track=page.locator(route==='/'?'#hear-from-us .home-leadership-grid':'#leadership .leadership-grid');
+      await track.scrollIntoViewIfNeeded();
+      const layout=await track.evaluate(n=>{
+        n.scrollLeft=0;
+        const bounds=n.getBoundingClientRect();
+        const cards=[...n.querySelectorAll(':scope > .leader')].map(c=>{
+          const r=c.getBoundingClientRect(),img=c.querySelector('img'),ir=img.getBoundingClientRect();
+          return {name:c.querySelector('b').textContent,left:r.left-bounds.left,right:r.right-bounds.left,w:r.width,iw:ir.width,ih:ir.height,loaded:img.naturalWidth>0};
+        });
+        return {cards,width:n.clientWidth,overflow:n.scrollWidth-n.clientWidth};
+      });
+      assert.equal(layout.cards.length,7);
+      assert.equal(layout.cards[0].name,'S. D. Sharma');
+      assert.equal(layout.cards[1].name,'Late Mrs. Kamal Sharma');
+      assert.ok(layout.overflow>4);
+      const expected=device==='desktop'?.2:device==='tablet'?.3:.43;
+      for(const [i,c] of layout.cards.entries()){
+        assert.ok(Math.abs(c.w/layout.width-expected)<.06,'Collapsed leadership card '+JSON.stringify(c));
+        assert.ok(c.loaded&&c.iw>0&&Math.abs(c.iw-c.ih)<3,'Broken portrait '+JSON.stringify(c));
+        if(i>0)assert.ok(c.left>=layout.cards[i-1].right-1,'Overlapping leadership cards');
+      }
+      assert.ok(layout.cards[0].left>=-2&&layout.cards[1].right<=layout.width+2,'First two profiles must be fully visible initially');
     }
     if(route==='/lexicon-edge'){
       assert.equal(await page.locator('main h2').count(),4);

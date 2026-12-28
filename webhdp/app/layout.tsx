@@ -1,3 +1,5 @@
+import {sitePath} from '@/lib/site-path';
+import Script from 'next/script';
 import type {Metadata} from 'next';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-600.css';
@@ -19,4 +21,4 @@ import {MobileActions} from '@/components/mobile-actions';
 import {Header} from '@/components/header';
 import {Footer} from '@/components/footer';
 export const metadata:Metadata={title:{default:'The Lexicon School, Hadapsar',template:'%s | The Lexicon School, Hadapsar'},description:'Explore academics, admissions, campus life and school information at The Lexicon School, Hadapsar.',...(productionOrigin?{metadataBase:new URL(productionOrigin)}:{}),robots:{index:!!productionOrigin,follow:!!productionOrigin},...(productionOrigin?{verification:{google:integrationConfig.verification.google||undefined,other:{...(integrationConfig.verification.bing?{'msvalidate.01':integrationConfig.verification.bing}:{}),...(integrationConfig.verification.meta?{'facebook-domain-verification':integrationConfig.verification.meta}:{})}}}:{}),openGraph:{type:'website',siteName:'The Lexicon School, Hadapsar'}};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main id="main-content">{children}</main><RecognitionStrip/><Footer/><MobileActions/><IntegrationManager production={!!productionOrigin}/></body></html>}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Header/><main id="main-content">{children}</main><RecognitionStrip/><Footer/><MobileActions/><IntegrationManager production={!!productionOrigin}/><link rel="stylesheet" href={sitePath('/assets/styles/leadership-carousel.css')}/><Script src={sitePath('/assets/scripts/leadership-carousel.js')} strategy="afterInteractive"/></body></html>}
