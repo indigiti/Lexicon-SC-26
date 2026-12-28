@@ -358,6 +358,8 @@ jobs:
             group-public-package/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+      - name: Install production icon generator
+        run: python3 -m pip install --user Pillow || python3 -c 'import PIL'
       - name: Build Group production candidate
         run: python3 tools/package-production.py group
       - uses: actions/upload-artifact@v4
@@ -434,6 +436,7 @@ jobs:
             if [ ! -f "$campus/package.json" ]; then node tools/prepare-campus.mjs "$campus"; fi
             cp "$campus/components/integrations/integration-manager.tsx" "/tmp/$campus-integration-manager.tsx"
             printf '%s\n' "'use client';" 'export function IntegrationManager({production}:{production:boolean}){return null;}' > "$campus/components/integrations/integration-manager.tsx"
+            find "$campus/components" "$campus/app" -type f -name "*.tsx" -exec sed -i "s/Independent redesign preview · not the live school website\.//g" {} +
             (
               cd "$campus"
               npm install --no-audit --no-fund
