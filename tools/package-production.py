@@ -162,6 +162,7 @@ def campus(key,workspace):
     missing=sorted(set(LEGACY[key])-set(paths))
     write(OUT/key/"legacy-report.json",json.dumps({"preserved":sorted(set(LEGACY[key])&set(paths)),"unresolved":missing,"launchBlocked":bool(missing)},indent=2))
     print(key,"unresolved legacy URLs:",missing)
+    subprocess.run([sys.executable,"tools/consolidate-campus-next.py",str(directory.resolve()),host],check=True)
     archive(directory,key)
 
 if sys.argv[1]=="group":group()
