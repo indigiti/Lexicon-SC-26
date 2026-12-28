@@ -110,9 +110,9 @@ copy(home,dest/'content/home.fragment')
 # Buzz and admissions sections; extract only these fragments, not a full page.
 legacy_home_path=src/'content/home.html'
 legacy_home=legacy_home_path.read_text() if legacy_home_path.is_file() else homehtml
-stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',legacy_home) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\\s*)?ADMISSIONS</div>',section))
+stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',legacy_home) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\s*)?ADMISSIONS</div>',section))
 if not stories and legacy_home_path.is_file():
- stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',homehtml) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\\s*)?ADMISSIONS</div>',section))
+ stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',homehtml) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\s*)?ADMISSIONS</div>',section))
 assert stories, f'{key}: no Buzz/admissions fragments in reviewed homepage or validated export'
 write(dest/'content/stories.fragment',stories)
 if not (dest/'content/admission-tools.json').exists():
