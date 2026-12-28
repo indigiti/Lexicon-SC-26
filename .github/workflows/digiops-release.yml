@@ -358,6 +358,14 @@ jobs:
             group-public-package/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+      - name: Build Group production candidate
+        run: python3 tools/package-production.py group
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-group-production
+          path: production-packages/group/
+          if-no-files-found: error
+          retention-days: 30
       - name: Restore previous main release audit
         uses: actions/cache/restore@v4
         with:
@@ -416,3 +424,41 @@ jobs:
           name: campus-parity-visual-audit
           path: campus-visual-audit/
           if-no-files-found: warn
+      - name: Build independent root-domain campus production candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          for spec in "wag:webwag" "kln:webkln" "hdp:webhdp"; do
+            key="${spec%%:*}"
+            campus="${spec##*:}"
+            if [ ! -f "$campus/package.json" ]; then node tools/prepare-campus.mjs "$campus"; fi
+            cp "$campus/components/integrations/integration-manager.tsx" "/tmp/$campus-integration-manager.tsx"
+            printf '%s\n' "'use client';" 'export function IntegrationManager({production}:{production:boolean}){return null;}' > "$campus/components/integrations/integration-manager.tsx"
+            (
+              cd "$campus"
+              npm install --no-audit --no-fund
+              NEXT_PUBLIC_BASE_PATH="" LEXICON_PRODUCTION_APPROVED=no npm run build
+            )
+            mkdir -p "$campus/out/assets/styles" "$campus/out/assets/scripts"
+            cp public/assets/styles/leadership-carousel.css "$campus/out/assets/styles/"
+            cp public/assets/scripts/leadership-carousel.js "$campus/out/assets/scripts/"
+            python3 tools/package-production.py "$key" "$campus"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-wag-production
+          path: production-packages/wag/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-kln-production
+          path: production-packages/kln/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lexicon-hdp-production
+          path: production-packages/hdp/
+          if-no-files-found: error
+          retention-days: 30
