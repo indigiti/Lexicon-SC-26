@@ -2,15 +2,18 @@
 // All rendered media is local WebP; a failed remote source must not break the build.
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import sharp from 'sharp';
 const review=JSON.parse(fs.readFileSync('content/page-review.json','utf8'));
-const urls=[...new Set(review.externalImageReferences)];const allowed=new Set(['hadapsar.lexiconedu.in','lexiconedu.in']);const dest='public/assets/images';fs.mkdirSync(dest,{recursive:true});
-const map={};const failures=[];const MAX_BYTES=8*1024*1024;const end=Date.now()+120000;let index=0;let cacheHits=0;
+const discovered=new Set(review.externalImageReferences||[]);
+function scan(value){if(typeof value==='string'){for(const m of value.matchAll(/https?:\/\/[a-z0-9.-]+\/wp-content\/uploads\/[^\s"'<>]+?\.(?:png|jpe?g|webp|gif|avif)(?=[\s"'<>?#]|$)/gi))discovered.add(m[0]);}else if(Array.isArray(value))value.forEach(scan);else if(value&&typeof value==='object')Object.values(value).forEach(scan);}
+function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.name.endsWith('.json')){try{scan(JSON.parse(fs.readFileSync(p,'utf8')));}catch{}}else if(e.name.endsWith('.html'))scan(fs.readFileSync(p,'utf8'));}}
+walk('content');const urls=[...discovered];const allowed=new Set(['hadapsar.lexiconedu.in','lexiconedu.in']);const dest='public/assets/images';fs.mkdirSync(dest,{recursive:true});
+const map={};const failures=[];const MAX_BYTES=8*1024*1024;const end=Date.now()+180000;let index=0;let cacheHits=0;
 const cache=path.resolve('../.media-cache',path.basename(process.cwd()));fs.mkdirSync(cache,{recursive:true});
 const cacheKey=url=>path.join(cache,crypto.createHash('sha256').update(url).digest('hex')+'.webp');
 
 function permitted(u){try{const p=new URL(u);return p.protocol==='https:'&&allowed.has(p.hostname)&&!p.port&&!p.username&&!p.password&&p.pathname.startsWith('/wp-content/uploads/')&&/\.(png|jpe?g|webp)$/i.test(p.pathname);}catch{return false}}
 async function recover(url){if(!permitted(url))throw Error('Source URL not on image allowlist');const cached=cacheKey(url);try{const stat=fs.lstatSync(cached);if(stat.isFile()&&stat.size<=MAX_BYTES&&Date.now()-stat.mtimeMs<7*86400000){const data=fs.readFileSync(cached);const info=await sharp(data,{limitInputPixels:24e6,failOn:'error'}).metadata();if(info.format==='webp'&&info.width<=1400&&info.height<=1400){const name=crypto.createHash('sha256').update(data).digest('hex').slice(0,20)+'.webp';fs.writeFileSync(path.join(dest,name),data);map[url]={src:'/assets/images/'+name,width:info.width,height:info.height};cacheHits++;return;}}}catch{}const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(6500),headers:{accept:'image/webp,image/png,image/jpeg','user-agent':'LexiconCampusPreview/1.0'}});if(!response.ok||!/^image\/(jpeg|png|webp)(;|$)/i.test(response.headers.get('content-type')||''))throw Error('Image not available');if(Number(response.headers.get('content-length')||0)>MAX_BYTES)throw Error('Image exceeds size limit');const reader=response.body?.getReader();if(!reader)throw Error('Missing body');const parts=[];let size=0;try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_BYTES)throw Error('Image exceeds size limit');parts.push(value);}}finally{await reader.cancel().catch(()=>{});}const input=Buffer.concat(parts);const {data,info}=await sharp(input,{limitInputPixels:24e6,failOn:'error'}).rotate().resize({width:1400,height:1400,fit:'inside',withoutEnlargement:true}).webp({quality:80,effort:4}).toBuffer({resolveWithObject:true});const name=crypto.createHash('sha256').update(data).digest('hex').slice(0,20)+'.webp';fs.writeFileSync(path.join(dest,name),data);try{fs.writeFileSync(cached,data);}catch{}map[url]={src:'/assets/images/'+name,width:info.width,height:info.height};}
-// Default: link original approved source media; retain explicit opt-in offline recovery.
-if(process.env.LEXICON_COPY_MEDIA!=='yes'){
+// Default: recover original approved images at build time; direct mode is explicit opt-out.
+if(process.env.LEXICON_COPY_MEDIA==='no'){
  const references=urls;
  fs.writeFileSync('content/recovered-media.json','{}');
  
