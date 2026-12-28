@@ -63,7 +63,7 @@ def group():
     index=directory/"index.php"
     replace(index,"require __DIR__ . '/app/bootstrap.php';","require __DIR__ . '/app/bootstrap.php';\nrequire __DIR__ . '/app/Support/production-routing.php';\nmigration_dispatch();")
     helpers=directory/"app/Support/helpers.php"
-    replace(helpers,"return $path === '/' ? '/' : $path;","return migration_path($path === '/' ? '/' : $path);")
+    replace(helpers,"return $path === '' ? '/' : $path;","return migration_path($path === '' ? '/' : $path);")
     replace(helpers,"return base_path() . $path;","return base_path() . migration_url($path);")
     replace(helpers,"$html = (string) ob_get_clean();","$html = (string) ob_get_clean();\n    $html = preg_replace_callback('~\\bhref=(\"|\\x27)(/(?!/)[^\"\\x27]*)\\1~i', static fn($m)=>'href='.$m[1].migration_url($m[2]).$m[1], $html) ?? $html;")
     replace(helpers,"$configured = rtrim(trim((string) (getenv('SITE_CANONICAL_ORIGIN') ?: '')), '/');","return migration_origin();\n    $configured = rtrim(trim((string) (getenv('SITE_CANONICAL_ORIGIN') ?: '')), '/');")
@@ -110,7 +110,7 @@ def campus(key,workspace):
         if route.startswith(("assets/","_next/","api/")):continue
         paths.append(route)
         html=p.read_text()
-        assert "/lexiconschoolgroup/" not in re.findall(r'<script[^>]+src="([^"]+)"',html),route
+        assert all("/lexiconschoolgroup/" not in src for src in re.findall(r'<script[^>]+src="([^"]+)"',html)),route
         # Existing source aliases must have only one preferred canonical URL.
         canonical="https://"+host+("/"+route+"/" if route else "/")
         html=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>',"",html)
