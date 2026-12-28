@@ -105,15 +105,29 @@ subprocess.run(['node','-e','const fs=require("fs"),ts=require(process.argv[1]);
 home=src/'content/hero-home.html'
 if not home.exists():home=src/'content/compact-home.html'
 copy(home,dest/'content/home.fragment')
-# Some restored campuses store home content as structured experience JSON,
-# not home.html. The validated root export supplies the exact rendered
-# Buzz and admissions sections; extract only these fragments, not a full page.
-legacy_home_path=src/'content/home.html'
-legacy_home=legacy_home_path.read_text() if legacy_home_path.is_file() else homehtml
-stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',legacy_home) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\s*)?ADMISSIONS</div>',section))
-if not stories and legacy_home_path.is_file():
- stories=''.join(section for section in re.findall(r'<section\b[\s\S]*?</section>',homehtml) if re.search(r'id="buzz"|<div class="eyebrow">(?:<span></span>\s*)?ADMISSIONS</div>',section))
-assert stories, f'{key}: no Buzz/admissions fragments in reviewed homepage or validated export'
+# Build the native homepage stories from approved campus data, rather
+# than depending on markup conventions in a generated React export.
+from html import escape
+buzz=read(dest/'content/experience/buzz.json')
+assert buzz.get('sections'),f'{key}: missing approved Buzz content'
+def valid_href(value):
+ return isinstance(value,str) and (value.startswith('/') and not value.startswith('//') or value.startswith('https://'))
+def link(value):
+ assert valid_href(value),f'{key}: invalid admissions link'
+ return escape(value,quote=True)
+cards=[]
+for section in buzz['sections']:
+ for item in section.get('items',[]):
+  if not isinstance(item,dict):continue
+  title=item.get('title') or item.get('alt') or 'Lexicon Buzz'
+  img=item.get('image') or item.get('src')
+  if isinstance(img,dict):img=img.get('src')
+  if valid_href(img):
+   cards.append('<a class="card" href="/buzz/"><div class="media"><img loading="lazy" decoding="async" src="'+link(img)+'" alt="'+escape(str(title),quote=True)+'"></div><div class="body"><h3>'+escape(str(title))+'</h3><p>Explore school updates</p></div></a>')
+  if len(cards)>=3:break
+ if len(cards)>=3:break
+stories='<section class="section" id="buzz"><div class="wrap"><div class="sectionhead"><h2>Buzz.</h2><a class="btn outline" href="/buzz/">All updates</a></div><div class="grid">'+''.join(cards)+'</div></div></section>'
+stories+='<section class="section"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">ADMISSIONS</div><h2>Believe in your next chapter.</h2></div><div class="actions"><a class="btn gold" href="'+link(site['admissions'])+'">Apply now</a><a class="btn outline" href="'+link(site['midterm'])+'">Mid-term admissions</a></div></div></div></section>'
 write(dest/'content/stories.fragment',stories)
 if not (dest/'content/admission-tools.json').exists():
  p=read(dest/'content/experience/admission-policy.json');rules={};docs=[]
