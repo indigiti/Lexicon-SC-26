@@ -428,7 +428,7 @@ jobs:
           name: campus-parity-visual-audit
           path: campus-visual-audit/
           if-no-files-found: warn
-      - name: Build independent root-domain campus production candidates
+      - name: Build primary Next.js React and PHP campus production packages
         shell: bash
         run: |
           set -euo pipefail
@@ -468,32 +468,3 @@ jobs:
           path: production-packages/hdp/
           if-no-files-found: error
           retention-days: 30
-      - name: Build independent native PHP campus candidates
-        run: |
-          python3 tools/package-campus-php.py wag webwag
-          python3 tools/package-campus-php.py kln webkln
-          python3 tools/package-campus-php.py hdp webhdp
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lexicon-wag-php-production
-          path: |
-            campus-php-packages/wag/*.zip
-            campus-php-packages/wag/*.txt
-            campus-php-packages/wag/legacy-report.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lexicon-kln-php-production
-          path: |
-            campus-php-packages/kln/*.zip
-            campus-php-packages/kln/*.txt
-            campus-php-packages/kln/legacy-report.json
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: lexicon-hdp-php-production
-          path: |
-            campus-php-packages/hdp/*.zip
-            campus-php-packages/hdp/*.txt
-            campus-php-packages/hdp/legacy-report.json
-          if-no-files-found: error
