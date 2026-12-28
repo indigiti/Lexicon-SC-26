@@ -31,8 +31,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          find app public tools -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+          find app public tools campus-php production -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l index.php
+          python3 -m py_compile tools/package-campus-php.py tools/package-production.py
+          node --check production/tracking.js
       - name: Validate content, assets and build parity
         shell: bash
         run: |
