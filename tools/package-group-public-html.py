@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Group-only public_html overlay; no private_html dependency."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib
 
 out = Path("group-public-package")
@@ -55,11 +55,22 @@ assert "app/bootstrap.php" in entries and "content/schools.json" in entries
 assert any(k.startswith("build/") for k in entries)
 assert not any(k.split("/")[0] in {"webwag","webhdp","webkln","private_html","storage"} for k in entries)
 with ZipFile(target, "w", ZIP_DEFLATED, compresslevel=6) as z:
+    directories = sorted({str(parent) + "/" for name in entries for parent in Path(name).parents if str(parent) != "."})
+    for directory in directories:
+        info = ZipInfo(directory)
+        info.create_system = 3
+        info.external_attr = (0o40755 << 16) | 0x10
+        z.writestr(info, b"")
     for name, data in sorted(entries.items()):
-        z.writestr(name, data)
+        info = ZipInfo(name)
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        info.compress_type = ZIP_DEFLATED
+        z.writestr(info, data)
 with ZipFile(target) as z:
     assert z.testzip() is None
-    assert set(z.namelist()) == set(entries)
+    assert {i.filename for i in z.infolist() if not i.is_dir()} == set(entries)
+    assert all((i.external_attr >> 16) & 0o777 == (0o755 if i.is_dir() else 0o644) for i in z.infolist())
     assert all(z.read(k) == v for k,v in entries.items())
     z.extractall(out / "smoke")
 (out / "SHA256SUMS.txt").write_text(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}\n")
