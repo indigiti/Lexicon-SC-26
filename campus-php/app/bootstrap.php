@@ -29,15 +29,38 @@ function link_to(string $url): string {
  }
  return safe_url($url);
 }
+function media_src(string $src): string {
+ $src=html_entity_decode($src,ENT_QUOTES,'UTF-8');
+ $rec=data('recovered-media');
+ $mapped=$rec[$src]['src']??'';
+ if(is_string($mapped)&&str_starts_with($mapped,'/assets/')&&is_file(ROOT.$mapped))return $mapped;
+ $path=parse_url($src,PHP_URL_PATH);
+ $host=parse_url($src,PHP_URL_HOST);
+ if(is_string($path)&&(!$host||$host===cfg()['host'])&&preg_match('~^/(assets/|wp-content/uploads/)~',$path)){
+  $decoded=rawurldecode($path);
+  if(!str_contains($decoded,'..')&&is_file(ROOT.$decoded))return $path;
+ }
+ if(preg_match('~^https://(?:[a-z-]+\.)?lexiconedu\.in/wp-content/uploads/[^?#]+\.(?:webp|png|jpe?g|gif|avif)$~iD',$src))return $src;
+ return '';
+}
 function markup(string $html): string {
- // Only build-time reviewed school content is loaded; no request data enters HTML.
+ // Reviewed content only; recover inline images as well as structured cards.
+ $html=preg_replace_callback('~<img\b[^>]*>~i',static function($m){
+  $tag=$m[0];
+  if(!preg_match('~\bsrc\s*=\s*(["\x27])([^"\x27]+)\1~i',$tag,$src))return $tag;
+  $resolved=media_src($src[2]);
+  if($resolved==='')return '';
+  if($resolved!==html_entity_decode($src[2],ENT_QUOTES,'UTF-8')){
+   $tag=str_replace($src[0],'src="'.esc($resolved).'"',$tag);
+   $tag=preg_replace('~\s+srcset\s*=\s*(["\x27]).*?\1~i','',$tag)??$tag;
+  }
+  return $tag;
+ },$html)??$html;
  return preg_replace_callback('~\bhref=(["\x27])([^"\x27]+)\1~i',static fn($m)=>'href='.$m[1].esc(link_to(html_entity_decode($m[2],ENT_QUOTES,'UTF-8'))).$m[1],$html)??$html;
 }
 function image(array $m,string $fallback=''): void {
- $src=(string)($m['src']??'');$rec=data('recovered-media');
- if(isset($rec[$src]['src'])&&is_file(ROOT.$rec[$src]['src']))$src=$rec[$src]['src'];
- if(!str_starts_with($src,'/assets/')&&!preg_match('~^https://(?:[a-z-]+\.)?lexiconedu\.in/wp-content/uploads/[^?#]+\.(?:webp|png|jpe?g|gif|avif)$~iD',$src))return;
- if(str_starts_with($src,'/')&&!is_file(ROOT.$src))return;
+ $src=media_src((string)($m['src']??''));
+ if($src==='')return;
  $dim=data('image-dimensions')[$src]??$m;
  ?><img src="<?=esc($src)?>" alt="<?=esc(($m['alt']??'')==='School image'?$fallback:($m['alt']??$fallback))?>" <?php if(!empty($dim['width'])&&!empty($dim['height'])):?>width="<?= (int)$dim['width']?>" height="<?= (int)$dim['height']?>"<?php endif;?> loading="lazy" decoding="async"><?php
 }
