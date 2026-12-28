@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           find app public tools campus-php production -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l index.php
-          python3 -m py_compile tools/package-production.py tools/build-group-next.py
+          python3 -m py_compile tools/package-production.py tools/build-group-next.py tools/consolidate-campus-next.py
           node --check production/tracking.js
       - name: Validate content, assets and build parity
         shell: bash
@@ -450,6 +450,14 @@ jobs:
             cp public/assets/scripts/leadership-carousel.js "$campus/out/assets/scripts/"
             python3 tools/package-production.py "$key" "$campus"
           done
+      - name: Verify consolidated PHP routing and React interactions
+        run: node tools/check-hybrid-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-browser-audit
+          path: hybrid-browser-audit.json
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: lexicon-wag-production
