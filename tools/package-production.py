@@ -32,6 +32,26 @@ def tracking(directory, key):
     (directory/"api").mkdir(exist_ok=True)
     shutil.copyfile("production/activation.php", directory/"api/production-integrations.php")
 
+
+def branding(directory,key):
+    from PIL import Image
+    logo=directory/("assets/images/brand/lexicon-schools-light.png" if key=="group" else "assets/images/brand/campus-official.png")
+    assert logo.is_file(),logo
+    img=Image.open(logo).convert("RGBA")
+    for size,name in [(96,"favicon-96x96.png"),(180,"apple-touch-icon.png"),(192,"icon-192.png"),(512,"icon-512.png")]:
+        copy=img.copy()
+        copy.thumbnail((int(size*.9),int(size*.9)),Image.Resampling.LANCZOS)
+        canvas=Image.new("RGBA",(size,size),(255,255,255,255))
+        canvas.alpha_composite(copy,((size-copy.width)//2,(size-copy.height)//2))
+        canvas.save(directory/name)
+    Image.open(directory/"favicon-96x96.png").save(directory/"favicon.ico",sizes=[(16,16),(32,32),(48,48)])
+    import base64
+    write(directory/"favicon.svg",'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><image width="96" height="96" href="data:image/png;base64,'+base64.b64encode((directory/"favicon-96x96.png").read_bytes()).decode()+'"/></svg>')
+    name={"group":"The Lexicon Schools","wag":"The Lexicon International School, Wagholi","kln":"The Lexicon International School, Kalyani Nagar","hdp":"The Lexicon School, Hadapsar"}[key]
+    write(directory/"site.webmanifest",json.dumps({"name":name,"short_name":"Lexicon","start_url":"/","display":"standalone","theme_color":"#ffffff","background_color":"#ffffff","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}))
+    schema={"@context":"https://schema.org","@type":"Organization" if key=="group" else "School","name":name,"url":"https://"+SITES[key]["host"]+"/","logo":"https://"+SITES[key]["host"]+"/favicon-96x96.png"}
+    return '<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="'+name+'"><script type="application/ld+json">'+json.dumps(schema)+'</script>'
+
 def archive(directory,key):
     target=OUT/key
     target.mkdir(exist_ok=True)
@@ -78,6 +98,9 @@ def group():
             s=s.replace("/lexiconschoolgroup/"+slug+"/",domain+"/").replace('"/'+slug+'/"','"'+domain+'/"').replace("'/"+slug+"/'","'"+domain+"/'")
         p.write_text(s)
     tracking(directory,"group")
+    replace(layout,"</head>",branding(directory,"group")+"</head>")
+    # Physical robots files would bypass the PHP domain-aware route.
+    if (directory/"robots.txt").exists(): (directory/"robots.txt").unlink()
     # Production tracking endpoint is a physical file, but group router dispatch
     # also handles it when a hosting configuration forwards all paths.
     for p in directory.rglob("*.php"):
@@ -99,23 +122,24 @@ def campus(key,workspace):
     assert (directory/"index.html").is_file()
     assert "/lexiconschoolgroup/" not in (directory/"index.html").read_text()
     tracking(directory,key)
+    branding_head=branding(directory,key)
     host=SITES[key]["host"]
     # Root export is built by Next, not by rewriting a nested JavaScript bundle.
-    # Keep launch candidate noindex until operator explicitly changes launch controls.
-    write(directory/"robots.txt","User-agent: *\nDisallow: /\n")
+    # Production root-domain output; staging remains a separate export.
+    write(directory/"robots.txt","User-agent: *\nDisallow: /api/\nSitemap: https://"+host+"/sitemap_index.xml\n")
     paths=[]
     for p in sorted(directory.rglob("index.html")):
         route=p.parent.relative_to(directory).as_posix()
         route="" if route=="." else route
         if route.startswith(("assets/","_next/","api/")):continue
         paths.append(route)
-        html=p.read_text()
+        html=p.read_text().replace("Independent redesign preview · not the live school website.","")
         assert all("/lexiconschoolgroup/" not in src for src in re.findall(r'<script[^>]+src="([^"]+)"',html)),route
         # Existing source aliases must have only one preferred canonical URL.
         canonical="https://"+host+("/"+route+"/" if route else "/")
         html=re.sub(r'<link\b[^>]*rel="canonical"[^>]*>',"",html)
         html=re.sub(r'<meta\b[^>]*name="robots"[^>]*>',"",html)
-        html=html.replace("</head>",'<meta name="robots" content="noindex, nofollow"><link rel="canonical" href="'+canonical+'"><script defer src="/assets/scripts/production-tracking.js"></script></head>',1)
+        html=html.replace("</head>",branding_head+'<meta name="robots" content="'+("noindex, follow" if route in ("ask","search") else "index, follow")+'"><link rel="canonical" href="'+canonical+'"><script defer src="/assets/scripts/production-tracking.js"></script></head>',1)
         p.write_text(html)
     urls=["https://"+host+("/"+x+"/" if x else "/") for x in paths if x not in ("ask","search")]
     xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+u+"</loc></url>" for u in urls)+"</urlset>"
@@ -124,6 +148,13 @@ def campus(key,workspace):
     write(directory/"sitemap.xml",index)
     write(directory/"sitemap_index.xml",index)
     write(directory/".htaccess","Options -Indexes -MultiViews\nDirectoryIndex index.html\nErrorDocument 404 /404.html\n<FilesMatch \"^(integration-defaults\\.json|integration-policy\\.php)$\">\nRequire all denied\n</FilesMatch>\n")
+    for p in directory.rglob("*.txt"):
+        if p.name=="robots.txt": continue
+        if p.stat().st_size < 5000000:
+            try: old=p.read_text()
+            except UnicodeDecodeError: continue
+            new=old.replace("Independent redesign preview · not the live school website.","")
+            if new!=old:p.write_text(new)
     # Report missing legacy pages without fabricating replacement content or retirement.
     missing=sorted(set(LEGACY[key])-set(paths))
     write(OUT/key/"legacy-report.json",json.dumps({"preserved":sorted(set(LEGACY[key])&set(paths)),"unresolved":missing,"launchBlocked":bool(missing)},indent=2))
