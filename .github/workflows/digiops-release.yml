@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           find app public tools campus-php production -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l index.php
-          python3 -m py_compile tools/package-campus-php.py tools/package-production.py
+          python3 -m py_compile tools/package-production.py tools/build-group-next.py
           node --check production/tracking.js
       - name: Validate content, assets and build parity
         shell: bash
@@ -362,7 +362,7 @@ jobs:
           retention-days: 30
       - name: Install production icon generator
         run: python3 -m pip install --user Pillow || python3 -c 'import PIL'
-      - name: Build Group production candidate
+      - name: Build Group Next.js React and PHP production package
         run: python3 tools/package-production.py group
       - uses: actions/upload-artifact@v4
         with:
