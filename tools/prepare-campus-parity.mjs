@@ -269,3 +269,12 @@ if(campus==='webkln'){
  cfg.midterm='https://entab.online/R-TLISKLN';
  write('content/site.json',JSON.stringify(cfg,null,2)+'\n');
 }
+
+
+// Production and staging share the same editorial navigation: keep source
+// provenance in data, but do not display a redundant legacy page link.
+edit('components/editorial-page.tsx',s=>{
+ const cleaned=s.replace(/\{[^{}]*&&<div className="editorial-source">[\s\S]*?Original school page[\s\S]*?<\/div>\}/g,'').replace(/<div className="editorial-source">[\s\S]*?Original school page[\s\S]*?<\/div>/g,'');
+ assert(!cleaned.includes('Original school page'),'Legacy editorial source link was not removed');
+ return cleaned;
+});
