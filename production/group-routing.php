@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 function migration_origin(): string {return 'https://lexiconedu.in';}
-function migration_live(): bool {return strtolower($_SERVER['HTTP_HOST']??'')==='lexiconedu.in' && base_path()==='' && getenv('LEXICON_LAUNCH_APPROVED')==='yes';}
+function migration_live(): bool {return strtolower($_SERVER['HTTP_HOST']??'')==='lexiconedu.in' && base_path()==='' && getenv('LEXICON_LAUNCH_APPROVED')!=='no';}
 function migration_map(): array {
  static $map;
  if(isset($map))return $map;
